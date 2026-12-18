@@ -1,62 +1,10 @@
 const OpenAI = require('openai');
 const { createFlashcardGenerationPrompt, createTranslationPrompt } = require('./prompts');
 
-const ASSISTANT_ID = 'asst_pxLVoUCoCbPCEapaHB9r0XbQ';
+// The retired assistant picked its own model. Responses calls have to name one.
+const MODEL = 'gpt-4o';
 
-let openaiClient;
-function client() {
-  if (!openaiClient) {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) throw new Error('OPENAI_API_KEY is not set');
-    openaiClient = new OpenAI({ apiKey });
-  }
-  return openaiClient;
-}
-
-function timeoutError() {
-  const error = new Error('OpenAI request timed out');
-  error.code = 'timeout';
-  return error;
-}
-
-function requestOptions(signal) {
-  return signal ? { signal } : undefined;
-}
-
-function sleep(ms, signal) {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      reject(timeoutError());
-      return;
-    }
-    const timer = setTimeout(() => {
-      signal?.removeEventListener('abort', onAbort);
-      resolve();
-    }, ms);
-    function onAbort() {
-      clearTimeout(timer);
-      reject(timeoutError());
-    }
-    signal?.addEventListener('abort', onAbort, { once: true });
-  });
-}
-
-async function createThread(signal) {
-  const threadResponse = await client().beta.threads.create({}, requestOptions(signal));
-  if (!threadResponse || !threadResponse.id) {
-    throw new Error('Failed to create thread: No thread ID returned');
-  }
-  return String(threadResponse.id);
-}
-
-async function executeAssistantRun(threadId, prompt, signal) {
-  if (signal?.aborted) throw timeoutError();
-  await client().beta.threads.messages.create(threadId, {
-    role: 'user',
-    content: prompt,
-  }, requestOptions(signal));
-
-  const additionalInstructions = `
+const ADDITIONAL_INSTRUCTIONS = `
     ⚠️ CRITICAL INSTRUCTIONS FOR LANGUAGE TRANSLATION - FOLLOW EXACTLY ⚠️
     
     1. FOR NOUNS - MANDATORY REQUIREMENTS:
@@ -113,42 +61,57 @@ async function executeAssistantRun(threadId, prompt, signal) {
     
     FAILURE TO FOLLOW THESE INSTRUCTIONS WILL RESULT IN REJECTION OF YOUR RESPONSE.
     THIS IS CRITICAL FOR LANGUAGE LEARNERS.
-  `;
+`;
 
-  const runResponse = await client().beta.threads.runs.create(threadId, {
-    assistant_id: ASSISTANT_ID,
-    instructions: additionalInstructions,
-  }, requestOptions(signal));
-
-  if (!runResponse || !runResponse.id) {
-    throw new Error('Failed to start run: No run ID returned');
+let openaiClient;
+function client() {
+  if (!openaiClient) {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) throw new Error('OPENAI_API_KEY is not set');
+    openaiClient = new OpenAI({ apiKey });
   }
+  return openaiClient;
+}
 
-  const runId = String(runResponse.id);
-  let runStatus;
-  do {
-    // The generate deadline aborts this wait so the function can refund before Netlify kills it.
-    await sleep(1000, signal);
-    runStatus = await client().beta.threads.runs.retrieve(
-      runId,
-      { thread_id: threadId },
-      requestOptions(signal)
-    );
-    if (runStatus.status === 'failed' || runStatus.status === 'cancelled') {
-      throw new Error('Run failed with status: ' + runStatus.status);
+function timeoutError() {
+  const error = new Error('OpenAI request timed out');
+  error.code = 'timeout';
+  return error;
+}
+
+function requestOptions(signal) {
+  return signal ? { signal } : undefined;
+}
+
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(timeoutError());
+      return;
     }
-  } while (runStatus.status !== 'completed');
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    function onAbort() {
+      clearTimeout(timer);
+      reject(timeoutError());
+    }
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
 
-  const messagesResponse = await client().beta.threads.messages.list(threadId, {}, requestOptions(signal));
-  if (!messagesResponse.data || !messagesResponse.data.length) {
-    throw new Error('No messages found in thread after completion');
-  }
-
-  const lastMessage = messagesResponse.data[0];
-  if (!lastMessage.content || !lastMessage.content.length || lastMessage.content[0].type !== 'text') {
-    throw new Error('Invalid message content structure');
-  }
-  return lastMessage.content[0].text.value;
+async function complete(input, signal) {
+  if (signal?.aborted) throw timeoutError();
+  const response = await client().responses.create({
+    model: MODEL,
+    instructions: ADDITIONAL_INSTRUCTIONS,
+    input,
+    store: false,
+  }, requestOptions(signal));
+  const text = response && response.output_text;
+  if (!text) throw new Error('No text in response');
+  return text;
 }
 
 const parseTranslationResponse = (responseText) => {
@@ -262,9 +225,7 @@ async function runGenerate(prompt, targetLanguage, signal) {
     try {
       console.log('Attempt ' + (retryCount + 1) + ' to generate 20 flashcards');
       const systemPrompt = createFlashcardGenerationPrompt(topic, targetLanguage);
-      if (signal?.aborted) throw timeoutError();
-      const threadId = await createThread(signal);
-      const responseText = await executeAssistantRun(threadId, systemPrompt, signal);
+      const responseText = await complete(systemPrompt, signal);
       const jsonMatch = responseText.match(/\[\s*\{[\s\S]*\}\s*\]/);
       if (!jsonMatch) throw new Error('No JSON array found in response');
 
@@ -314,9 +275,8 @@ async function runGenerate(prompt, targetLanguage, signal) {
 
 async function runTranslate(word, sentence, targetLanguage, siteLanguage) {
   try {
-    const threadId = await createThread();
     const prompt = createTranslationPrompt(word, sentence, targetLanguage, siteLanguage || 'English');
-    const responseText = await executeAssistantRun(threadId, prompt);
+    const responseText = await complete(prompt);
     return parseTranslationResponse(responseText);
   } catch (error) {
     console.error('Translation error:', error);
