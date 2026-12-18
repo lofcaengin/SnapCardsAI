@@ -1,0 +1,3516 @@
+[
+{
+    "word": "sicherheit",
+    "english_translation": "security, safety",
+    "example_sentence_native": "Die Sicherheit der Daten ist sehr wichtig.",
+    "example_sentence_english": "The security of the data is very important.",
+    "frequency_index": 1
+  },
+  {
+    "word": "spieler",
+    "english_translation": "player",
+    "example_sentence_native": "Der Spieler hat ein Tor geschossen.",
+    "example_sentence_english": "The player scored a goal.",
+    "frequency_index": 2
+  },
+  {
+    "word": "das Büro",
+    "english_translation": "office",
+    "example_sentence_native": "Ich arbeite in einem großen Büro im Stadtzentrum.",
+    "example_sentence_english": "I work in a large office in the city center.",
+    "frequency_index": 1
+  },
+  {
+    "word": "das Unternehmen",
+    "english_translation": "company",
+    "example_sentence_native": "Unser Unternehmen expandiert nach Asien.",
+    "example_sentence_english": "Our company is expanding to Asia.",
+    "frequency_index": 2
+  },
+  {
+    "word": "der Chef",
+    "english_translation": "boss",
+    "example_sentence_native": "Der Chef hat heute ein Meeting mit dem Team.",
+    "example_sentence_english": "The boss has a meeting with the team today.",
+    "frequency_index": 3
+  },
+  {
+    "word": "das Geld",
+    "english_translation": "money",
+    "example_sentence_native": "Wir müssen Geld für das neue Projekt sparen.",
+    "example_sentence_english": "We need to save money for the new project.",
+    "frequency_index": 4
+  },
+  {
+    "word": "der Kollege",
+    "english_translation": "colleague",
+    "example_sentence_native": "Mein Kollege hilft mir bei diesem Projekt.",
+    "example_sentence_english": "My colleague is helping me with this project.",
+    "frequency_index": 5
+  },
+  {
+    "word": "das Gehalt",
+    "english_translation": "salary",
+    "example_sentence_native": "Das Gehalt wird am Ende des Monats überwiesen.",
+    "example_sentence_english": "The salary is transferred at the end of the month.",
+    "frequency_index": 6
+  },
+  {
+    "word": "der Kunde",
+    "english_translation": "customer",
+    "example_sentence_native": "Unsere Kunden sind mit unserem Service zufrieden.",
+    "example_sentence_english": "Our customers are satisfied with our service.",
+    "frequency_index": 7
+  },
+  {
+    "word": "der Arbeitgeber",
+    "english_translation": "employer",
+    "example_sentence_native": "Mein Arbeitgeber bietet flexible Arbeitszeiten an.",
+    "example_sentence_english": "My employer offers flexible working hours.",
+    "frequency_index": 8
+  },
+  {
+    "word": "der Arbeitnehmer",
+    "english_translation": "employee",
+    "example_sentence_native": "Tina ist eine fleißige Arbeitnehmerin.",
+    "example_sentence_english": "Tina is a hard-working employee.",
+    "frequency_index": 9
+  },
+  {
+    "word": "das Produkt",
+    "english_translation": "product",
+    "example_sentence_native": "Wir entwickeln ein neues Produkt für den Markt.",
+    "example_sentence_english": "We are developing a new product for the market.",
+    "frequency_index": 10
+  },
+  {
+    "word": "der Schreibtisch",
+    "english_translation": "desk",
+    "example_sentence_native": "Auf meinem Schreibtisch liegen viele Dokumente.",
+    "example_sentence_english": "There are many documents on my desk.",
+    "frequency_index": 11
+  },
+  {
+    "word": "der Drucker",
+    "english_translation": "printer",
+    "example_sentence_native": "Der Drucker funktioniert heute nicht.",
+    "example_sentence_english": "The printer is not working today.",
+    "frequency_index": 12
+  },
+  {
+    "word": "der Anzug",
+    "english_translation": "suit",
+    "example_sentence_native": "Er trägt immer einen Anzug im Büro.",
+    "example_sentence_english": "He always wears a suit in the office.",
+    "frequency_index": 13
+  },
+  {
+    "word": "die Krawatte",
+    "english_translation": "tie",
+    "example_sentence_native": "Die Krawatte passt gut zu seinem Anzug.",
+    "example_sentence_english": "The tie matches his suit well.",
+    "frequency_index": 14
+  },
+  {
+    "word": "das Hemd",
+    "english_translation": "shirt",
+    "example_sentence_native": "Das weiße Hemd ist für formelle Meetings.",
+    "example_sentence_english": "The white shirt is for formal meetings.",
+    "frequency_index": 15
+  },
+  {
+    "word": "der Beruf",
+    "english_translation": "profession",
+    "example_sentence_native": "Sein Beruf erfordert viel Reisen.",
+    "example_sentence_english": "His profession requires a lot of travel.",
+    "frequency_index": 16
+  },
+  {
+    "word": "die Karriere",
+    "english_translation": "career",
+    "example_sentence_native": "Sie möchte ihre Karriere im Marketing fortsetzen.",
+    "example_sentence_english": "She wants to continue her career in marketing.",
+    "frequency_index": 17
+  },
+  {
+    "word": "der Preis",
+    "english_translation": "price",
+    "example_sentence_native": "Der Preis für diese Dienstleistung ist zu hoch.",
+    "example_sentence_english": "The price for this service is too high.",
+    "frequency_index": 18
+  },
+  {
+    "word": "der Arbeiter",
+    "english_translation": "worker",
+    "example_sentence_native": "Die Arbeiter in der Fabrik streiken für bessere Bedingungen.",
+    "example_sentence_english": "The workers in the factory are striking for better conditions.",
+    "frequency_index": 19
+  },
+  {
+    "word": "der Kredit",
+    "english_translation": "loan",
+    "example_sentence_native": "Die Bank hat uns einen Kredit für die Expansion bewilligt.",
+    "example_sentence_english": "The bank approved a loan for our expansion.",
+    "frequency_index": 20
+  },
+  {
+    "word": "die Marke",
+    "english_translation": "brand",
+    "example_sentence_native": "Unsere Marke ist weltweit bekannt.",
+    "example_sentence_english": "Our brand is known worldwide.",
+    "frequency_index": 21
+  },
+  {
+    "word": "der Briefumschlag",
+    "english_translation": "envelope",
+    "example_sentence_native": "Bitte stecken Sie das Dokument in einen Briefumschlag.",
+    "example_sentence_english": "Please put the document in an envelope.",
+    "frequency_index": 22
+  },
+  {
+    "word": "der Brief",
+    "english_translation": "letter",
+    "example_sentence_native": "Ich habe einen Brief an unseren Lieferanten geschrieben.",
+    "example_sentence_english": "I wrote a letter to our supplier.",
+    "frequency_index": 23
+  },
+  {
+    "word": "die Versicherung",
+    "english_translation": "insurance",
+    "example_sentence_native": "Die Versicherung deckt alle Geschäftsrisiken ab.",
+    "example_sentence_english": "The insurance covers all business risks.",
+    "frequency_index": 24
+  },
+  {
+    "word": "der Anruf",
+    "english_translation": "call",
+    "example_sentence_native": "Ich erwarte einen wichtigen Anruf von einem Kunden.",
+    "example_sentence_english": "I'm expecting an important call from a customer.",
+    "frequency_index": 25
+  },
+  {
+    "word": "die Zahlung",
+    "english_translation": "payment",
+    "example_sentence_native": "Die Zahlung muss bis Ende der Woche erfolgen.",
+    "example_sentence_english": "The payment must be made by the end of the week.",
+    "frequency_index": 26
+  },
+  {
+    "word": "der Vertrag",
+    "english_translation": "contract",
+    "example_sentence_native": "Wir müssen den Vertrag vor dem Treffen überprüfen.",
+    "example_sentence_english": "We need to review the contract before the meeting.",
+    "frequency_index": 27
+  },
+  {
+    "word": "der Auftrag",
+    "english_translation": "order",
+    "example_sentence_native": "Wir haben einen großen Auftrag aus Deutschland erhalten.",
+    "example_sentence_english": "We received a large order from Germany.",
+    "frequency_index": 28
+  },
+  {
+    "word": "die Industrie",
+    "english_translation": "industry",
+    "example_sentence_native": "Die Automobilindustrie ist sehr wichtig für die deutsche Wirtschaft.",
+    "example_sentence_english": "The automotive industry is very important for the German economy.",
+    "frequency_index": 29
+  },
+  {
+    "word": "die Dienstleistung",
+    "english_translation": "service",
+    "example_sentence_native": "Unsere Firma bietet verschiedene Dienstleistungen an.",
+    "example_sentence_english": "Our company offers various services.",
+    "frequency_index": 30
+  },
+  {
+    "word": "das Konto",
+    "english_translation": "account",
+    "example_sentence_native": "Bitte überweisen Sie das Geld auf unser Geschäftskonto.",
+    "example_sentence_english": "Please transfer the money to our business account.",
+    "frequency_index": 31
+  },
+  {
+    "word": "der Termin",
+    "english_translation": "appointment",
+    "example_sentence_native": "Ich habe morgen einen wichtigen Termin mit einem Kunden.",
+    "example_sentence_english": "I have an important appointment with a customer tomorrow.",
+    "frequency_index": 32
+  },
+  {
+    "word": "der Gewinn",
+    "english_translation": "profit",
+    "example_sentence_native": "Unser Gewinn ist dieses Quartal gestiegen.",
+    "example_sentence_english": "Our profit increased this quarter.",
+    "frequency_index": 33
+  },
+  {
+    "word": "der Verlust",
+    "english_translation": "loss",
+    "example_sentence_native": "Das Unternehmen hat im letzten Jahr einen Verlust gemacht.",
+    "example_sentence_english": "The company made a loss last year.",
+    "frequency_index": 34
+  },
+  {
+    "word": "der Umsatz",
+    "english_translation": "sales / turnover",
+    "example_sentence_native": "Der Umsatz ist im Vergleich zum Vorjahr gestiegen.",
+    "example_sentence_english": "Sales have increased compared to last year.",
+    "frequency_index": 35
+  },
+  {
+    "word": "die Arbeit",
+    "english_translation": "work",
+    "example_sentence_native": "Die Arbeit muss bis Freitag fertig sein.",
+    "example_sentence_english": "The work must be finished by Friday.",
+    "frequency_index": 36
+  },
+  {
+    "word": "der Wert",
+    "english_translation": "value",
+    "example_sentence_native": "Der Wert unserer Aktien ist gestiegen.",
+    "example_sentence_english": "The value of our shares has increased.",
+    "frequency_index": 37
+  },
+  {
+    "word": "die Steuer",
+    "english_translation": "tax",
+    "example_sentence_native": "Wir müssen die Steuer bis zum Ende des Monats zahlen.",
+    "example_sentence_english": "We have to pay the tax by the end of the month.",
+    "frequency_index": 38
+  },
+  {
+    "word": "die Bewerbung",
+    "english_translation": "job application",
+    "example_sentence_native": "Er hat seine Bewerbung an mehrere Unternehmen geschickt.",
+    "example_sentence_english": "He sent his application to several companies.",
+    "frequency_index": 39
+  },
+  {
+    "word": "die Währung",
+    "english_translation": "currency",
+    "example_sentence_native": "Der Euro ist die Währung in Deutschland.",
+    "example_sentence_english": "The Euro is the currency in Germany.",
+    "frequency_index": 40
+  },
+  {
+    "word": "der Lebenslauf",
+    "english_translation": "CV / resume",
+    "example_sentence_native": "Bitte fügen Sie Ihrem Lebenslauf ein Anschreiben bei.",
+    "example_sentence_english": "Please attach a cover letter to your CV.",
+    "frequency_index": 41
+  },
+  {
+    "word": "das Wachstum",
+    "english_translation": "growth",
+    "example_sentence_native": "Das Unternehmen plant ein starkes Wachstum im nächsten Jahr.",
+    "example_sentence_english": "The company is planning strong growth next year.",
+    "frequency_index": 42
+  },
+  {
+    "word": "die Bank",
+    "english_translation": "bank",
+    "example_sentence_native": "Ich muss zur Bank gehen, um einen Kredit zu beantragen.",
+    "example_sentence_english": "I need to go to the bank to apply for a loan.",
+    "frequency_index": 43
+  },
+  {
+    "word": "die Nachfrage",
+    "english_translation": "demand",
+    "example_sentence_native": "Die Nachfrage nach unseren Produkten steigt ständig.",
+    "example_sentence_english": "The demand for our products is constantly increasing.",
+    "frequency_index": 44
+  },
+  {
+    "word": "die Möglichkeit",
+    "english_translation": "opportunity",
+    "example_sentence_native": "Diese Zusammenarbeit bietet viele Möglichkeiten für beide Unternehmen.",
+    "example_sentence_english": "This collaboration offers many opportunities for both companies.",
+    "frequency_index": 45
+  },
+  {
+    "word": "das Netzwerk",
+    "english_translation": "network",
+    "example_sentence_native": "Ein gutes berufliches Netzwerk ist sehr wichtig.",
+    "example_sentence_english": "A good professional network is very important.",
+    "frequency_index": 46
+  },
+  {
+    "word": "verdienen",
+    "english_translation": "to earn",
+    "example_sentence_native": "Sie verdient mehr als ihre Kollegen.",
+    "example_sentence_english": "She earns more than her colleagues.",
+    "frequency_index": 47
+  },
+  {
+    "word": "kaufen",
+    "english_translation": "to buy",
+    "example_sentence_native": "Wir müssen neue Computer für das Büro kaufen.",
+    "example_sentence_english": "We need to buy new computers for the office.",
+    "frequency_index": 48
+  },
+  {
+    "word": "verkaufen",
+    "english_translation": "to sell",
+    "example_sentence_native": "Das Unternehmen verkauft seine Produkte weltweit.",
+    "example_sentence_english": "The company sells its products worldwide.",
+    "frequency_index": 49
+  },
+  {
+    "word": "bezahlen",
+    "english_translation": "to pay",
+    "example_sentence_native": "Wir müssen die Lieferanten pünktlich bezahlen.",
+    "example_sentence_english": "We need to pay the suppliers on time.",
+    "frequency_index": 50
+  },
+  {
+    "word": "verhandeln",
+    "english_translation": "to negotiate",
+    "example_sentence_native": "Wir verhandeln gerade über einen neuen Vertrag.",
+    "example_sentence_english": "We are currently negotiating a new contract.",
+    "frequency_index": 51
+  },
+  {
+    "word": "präsentieren",
+    "english_translation": "to present",
+    "example_sentence_native": "Er wird die Ergebnisse morgen präsentieren.",
+    "example_sentence_english": "He will present the results tomorrow.",
+    "frequency_index": 52
+  },
+  {
+    "word": "verstehen",
+    "english_translation": "to understand",
+    "example_sentence_native": "Ich verstehe die Anforderungen des Projekts.",
+    "example_sentence_english": "I understand the requirements of the project.",
+    "frequency_index": 53
+  },
+  {
+    "word": "erklären",
+    "english_translation": "to explain",
+    "example_sentence_native": "Können Sie mir die Strategie erklären?",
+    "example_sentence_english": "Can you explain the strategy to me?",
+    "frequency_index": 54
+  },
+  {
+    "word": "entwickeln",
+    "english_translation": "to develop",
+    "example_sentence_native": "Wir entwickeln eine neue Software für Kundenmanagement.",
+    "example_sentence_english": "We are developing new customer management software.",
+    "frequency_index": 55
+  },
+  {
+    "word": "erreichen",
+    "english_translation": "to achieve, reach",
+    "example_sentence_native": "Wir müssen unsere Ziele bis Ende des Jahres erreichen.",
+    "example_sentence_english": "We need to achieve our goals by the end of the year.",
+    "frequency_index": 56
+  },
+  {
+    "word": "erlauben",
+    "english_translation": "to allow, permit",
+    "example_sentence_native": "Die Vorschriften erlauben keine Überstunden.",
+    "example_sentence_english": "The regulations do not allow overtime.",
+    "frequency_index": 57
+  },
+  {
+    "word": "entstehen",
+    "english_translation": "to arise, originate",
+    "example_sentence_native": "Durch die Zusammenarbeit entstehen neue Geschäftsmöglichkeiten.",
+    "example_sentence_english": "New business opportunities arise through collaboration.",
+    "frequency_index": 58
+  },
+  {
+    "word": "bedeuten",
+    "english_translation": "to mean, signify",
+    "example_sentence_native": "Was bedeutet diese Klausel im Vertrag?",
+    "example_sentence_english": "What does this clause in the contract mean?",
+    "frequency_index": 59
+  },
+  {
+    "word": "beschreiben",
+    "english_translation": "to describe",
+    "example_sentence_native": "Bitte beschreiben Sie Ihre Aufgaben in der Firma.",
+    "example_sentence_english": "Please describe your responsibilities in the company.",
+    "frequency_index": 60
+  },
+  {
+    "word": "entdecken",
+    "english_translation": "to discover",
+    "example_sentence_native": "Wir haben einen Fehler in der Buchhaltung entdeckt.",
+    "example_sentence_english": "We discovered an error in the accounting.",
+    "frequency_index": 61
+  },
+  {
+    "word": "verbessern",
+    "english_translation": "to improve",
+    "example_sentence_native": "Wir müssen unsere Prozesse verbessern.",
+    "example_sentence_english": "We need to improve our processes.",
+    "frequency_index": 62
+  },
+  {
+    "word": "die Gesellschaft",
+    "english_translation": "society",
+    "example_sentence_native": "Unsere Gesellschaft hat Niederlassungen in drei Ländern.",
+    "example_sentence_english": "Our company has branches in three countries.",
+    "frequency_index": 63
+  },
+  {
+    "word": "die Erfahrung",
+    "english_translation": "experience",
+    "example_sentence_native": "Sie hat viel Erfahrung im Projektmanagement.",
+    "example_sentence_english": "She has a lot of experience in project management.",
+    "frequency_index": 64
+  },
+  {
+    "word": "die Entwicklung",
+    "english_translation": "development",
+    "example_sentence_native": "Die Entwicklung neuer Produkte ist teuer.",
+    "example_sentence_english": "The development of new products is expensive.",
+    "frequency_index": 65
+  },
+  {
+    "word": "die Bedeutung",
+    "english_translation": "meaning, significance",
+    "example_sentence_native": "Die Bedeutung dieses Vertrags ist sehr groß für uns.",
+    "example_sentence_english": "The significance of this contract is very important for us.",
+    "frequency_index": 66
+  },
+  {
+    "word": "die Verantwortung",
+    "english_translation": "responsibility",
+    "example_sentence_native": "Er trägt die Verantwortung für das gesamte Projekt.",
+    "example_sentence_english": "He bears responsibility for the entire project.",
+    "frequency_index": 67
+  },
+  {
+    "word": "das Verständnis",
+    "english_translation": "understanding",
+    "example_sentence_native": "Ein gutes Verständnis des Marktes ist wichtig.",
+    "example_sentence_english": "A good understanding of the market is important.",
+    "frequency_index": 68
+  },
+  {
+    "word": "die Beziehung",
+    "english_translation": "relationship",
+    "example_sentence_native": "Wir pflegen gute Beziehungen zu unseren Kunden.",
+    "example_sentence_english": "We maintain good relationships with our customers.",
+    "frequency_index": 69
+  },
+  {
+    "word": "die Entscheidung",
+    "english_translation": "decision",
+    "example_sentence_native": "Diese Entscheidung wird Auswirkungen auf das ganze Unternehmen haben.",
+    "example_sentence_english": "This decision will have implications for the entire company.",
+    "frequency_index": 70
+  },
+  {
+    "word": "die Herausforderung",
+    "english_translation": "challenge",
+    "example_sentence_native": "Die Integration der neuen Software ist eine große Herausforderung.",
+    "example_sentence_english": "The integration of the new software is a big challenge.",
+    "frequency_index": 71
+  },
+  {
+    "word": "wichtig",
+    "english_translation": "important",
+    "example_sentence_native": "Pünktlichkeit ist in unserem Unternehmen sehr wichtig.",
+    "example_sentence_english": "Punctuality is very important in our company.",
+    "frequency_index": 72
+  },
+  {
+    "word": "möglich",
+    "english_translation": "possible",
+    "example_sentence_native": "Ist es möglich, den Termin zu verschieben?",
+    "example_sentence_english": "Is it possible to reschedule the appointment?",
+    "frequency_index": 73
+  },
+  {
+    "word": "verantwortlich",
+    "english_translation": "responsible",
+    "example_sentence_native": "Wer ist verantwortlich für dieses Projekt?",
+    "example_sentence_english": "Who is responsible for this project?",
+    "frequency_index": 74
+  },
+  {
+    "word": "erfolgreich",
+    "english_translation": "successful",
+    "example_sentence_native": "Das war ein sehr erfolgreiches Geschäftsjahr.",
+    "example_sentence_english": "That was a very successful business year.",
+    "frequency_index": 75
+  },
+  {
+    "word": "zufrieden",
+    "english_translation": "satisfied, content",
+    "example_sentence_native": "Die Kunden sind mit unserem Service zufrieden.",
+    "example_sentence_english": "The customers are satisfied with our service.",
+    "frequency_index": 76
+  },
+  {
+    "word": "unabhängig",
+    "english_translation": "independent",
+    "example_sentence_native": "Wir arbeiten als unabhängige Berater.",
+    "example_sentence_english": "We work as independent consultants.",
+    "frequency_index": 77
+  },
+  {
+    "word": "kompliziert",
+    "english_translation": "complicated",
+    "example_sentence_native": "Der Prozess ist zu kompliziert und muss vereinfacht werden.",
+    "example_sentence_english": "The process is too complicated and needs to be simplified.",
+    "frequency_index": 78
+  },
+  {
+    "word": "verfügbar",
+    "english_translation": "available",
+    "example_sentence_native": "Sind die Ressourcen für dieses Projekt verfügbar?",
+    "example_sentence_english": "Are the resources available for this project?",
+    "frequency_index": 79
+  },
+  {
+    "word": "notwendig",
+    "english_translation": "necessary",
+    "example_sentence_native": "Diese Änderungen sind für den Erfolg notwendig.",
+    "example_sentence_english": "These changes are necessary for success.",
+    "frequency_index": 80
+  },
+  {
+    "word": "wegen",
+    "english_translation": "because of, due to",
+    "example_sentence_native": "Wegen der Wirtschaftskrise müssen wir Kosten sparen.",
+    "example_sentence_english": "Due to the economic crisis, we need to save costs.",
+    "frequency_index": 81
+  },
+  {
+    "word": "trotz",
+    "english_translation": "despite, in spite of",
+    "example_sentence_native": "Trotz der Schwierigkeiten haben wir unsere Ziele erreicht.",
+    "example_sentence_english": "Despite the difficulties, we achieved our goals.",
+    "frequency_index": 82
+  },
+  {
+    "word": "außerhalb",
+    "english_translation": "outside of",
+    "example_sentence_native": "Das liegt außerhalb meines Zuständigkeitsbereichs.",
+    "example_sentence_english": "That is outside my area of responsibility.",
+    "frequency_index": 83
+  },
+  {
+    "word": "innerhalb",
+    "english_translation": "inside of, within",
+    "example_sentence_native": "Das Projekt muss innerhalb von drei Monaten abgeschlossen sein.",
+    "example_sentence_english": "The project must be completed within three months.",
+    "frequency_index": 84
+  },
+  {
+    "word": "anstatt",
+    "english_translation": "instead of",
+    "example_sentence_native": "Anstatt einer E-Mail sollten wir telefonieren.",
+    "example_sentence_english": "Instead of an email, we should call.",
+    "frequency_index": 85
+  },
+  {
+    "word": "während",
+    "english_translation": "during",
+    "example_sentence_native": "Während der Besprechung wurden wichtige Entscheidungen getroffen.",
+    "example_sentence_english": "Important decisions were made during the meeting.",
+    "frequency_index": 86
+  },
+  {
+    "word": "durch",
+    "english_translation": "through, by",
+    "example_sentence_native": "Durch effiziente Prozesse können wir Kosten sparen.",
+    "example_sentence_english": "We can save costs through efficient processes.",
+    "frequency_index": 87
+  },
+  {
+    "word": "gegenüber",
+    "english_translation": "opposite, across from",
+    "example_sentence_native": "Unser Büro liegt gegenüber der Bank.",
+    "example_sentence_english": "Our office is opposite the bank.",
+    "frequency_index": 88
+  },
+  {
+    "word": "entlang",
+    "english_translation": "along",
+    "example_sentence_native": "Die Firma hat Filialen entlang der Hauptstraße.",
+    "example_sentence_english": "The company has branches along the main street.",
+    "frequency_index": 89
+  },
+  {
+    "word": "gemäß",
+    "english_translation": "according to",
+    "example_sentence_native": "Gemäß unserem Vertrag müssen wir monatlich abrechnen.",
+    "example_sentence_english": "According to our contract, we must bill monthly.",
+    "frequency_index": 90
+  },
+  {
+    "word": "obwohl",
+    "english_translation": "although",
+    "example_sentence_native": "Obwohl der Markt schwierig ist, wachsen wir weiter.",
+    "example_sentence_english": "Although the market is difficult, we continue to grow.",
+    "frequency_index": 91
+  },
+  {
+    "word": "sobald",
+    "english_translation": "as soon as",
+    "example_sentence_native": "Wir beginnen mit dem Projekt, sobald die Finanzierung gesichert ist.",
+    "example_sentence_english": "We will start the project as soon as the funding is secured.",
+    "frequency_index": 92
+  },
+  {
+    "word": "solange",
+    "english_translation": "as long as",
+    "example_sentence_native": "Sie können im Unternehmen bleiben, solange Sie gute Leistungen erbringen.",
+    "example_sentence_english": "You can stay in the company as long as you perform well.",
+    "frequency_index": 93
+  },
+  {
+    "word": "sowohl … als auch",
+    "english_translation": "both … and",
+    "example_sentence_native": "Wir bieten sowohl Produkte als auch Dienstleistungen an.",
+    "example_sentence_english": "We offer both products and services.",
+    "frequency_index": 94
+  },
+  {
+    "word": "entweder … oder",
+    "english_translation": "either … or",
+    "example_sentence_native": "Sie müssen entweder die Kosten senken oder die Preise erhöhen.",
+    "example_sentence_english": "You must either reduce costs or increase prices.",
+    "frequency_index": 95
+  },
+  {
+    "word": "weder … noch",
+    "english_translation": "neither … nor",
+    "example_sentence_native": "Weder der Preis noch die Qualität sind verhandelbar.",
+    "example_sentence_english": "Neither the price nor the quality are negotiable.",
+    "frequency_index": 96
+  },
+  {
+    "word": "stattdessen",
+    "english_translation": "instead",
+    "example_sentence_native": "Wir werden den Vertrag nicht verlängern, stattdessen suchen wir einen neuen Anbieter.",
+    "example_sentence_english": "We will not renew the contract; instead, we are looking for a new provider.",
+    "frequency_index": 97
+  },
+  {
+    "word": "deshalb",
+    "english_translation": "therefore",
+    "example_sentence_native": "Die Kosten sind gestiegen, deshalb müssen wir die Preise anpassen.",
+    "example_sentence_english": "Costs have increased; therefore, we need to adjust prices.",
+    "frequency_index": 98
+  },
+  {
+    "word": "trotzdem",
+    "english_translation": "nevertheless",
+    "example_sentence_native": "Der Markt ist schwierig, trotzdem sind wir profitabel.",
+    "example_sentence_english": "The market is difficult; nevertheless, we are profitable.",
+    "frequency_index": 99
+  },
+  {
+    "word": "die Arbeitgeberin",
+    "english_translation": "the employer (female)",
+    "example_sentence_native": "Die Arbeitgeberin hat neue Richtlinien eingeführt.",
+    "example_sentence_english": "The employer has introduced new guidelines.",
+    "frequency_index": 100
+  },
+  {
+    "word": "die Arbeitnehmerin",
+    "english_translation": "the employee (female)",
+    "example_sentence_native": "Die Arbeitnehmerin hat um eine Gehaltserhöhung gebeten.",
+    "example_sentence_english": "The employee has asked for a salary increase.",
+    "frequency_index": 101
+  },
+  {
+    "word": "die Aufgabe",
+    "english_translation": "the task",
+    "example_sentence_native": "Diese Aufgabe muss bis Freitag erledigt werden.",
+    "example_sentence_english": "This task must be completed by Friday.",
+    "frequency_index": 102
+  },
+  {
+    "word": "der Bericht",
+    "english_translation": "the report",
+    "example_sentence_native": "Er hat den Bericht an den Chef gesendet.",
+    "example_sentence_english": "He sent the report to the boss.",
+    "frequency_index": 103
+  },
+  {
+    "word": "die Beförderung",
+    "english_translation": "the promotion",
+    "example_sentence_native": "Sie hofft auf eine Beförderung im nächsten Jahr.",
+    "example_sentence_english": "She hopes for a promotion next year.",
+    "frequency_index": 104
+  },
+  {
+    "word": "die Besprechung",
+    "english_translation": "the meeting",
+    "example_sentence_native": "Die Besprechung findet um 10 Uhr im Konferenzraum statt.",
+    "example_sentence_english": "The meeting takes place at 10 o'clock in the conference room.",
+    "frequency_index": 105
+  },
+  {
+    "word": "das Budget",
+    "english_translation": "the budget",
+    "example_sentence_native": "Wir müssen das Budget für das Projekt planen.",
+    "example_sentence_english": "We need to plan the budget for the project.",
+    "frequency_index": 106
+  },
+  {
+    "word": "die Chefin",
+    "english_translation": "the boss (female)",
+    "example_sentence_native": "Die Chefin hat heute ein Meeting mit dem Team.",
+    "example_sentence_english": "The boss has a meeting with the team today.",
+    "frequency_index": 107
+  },
+  {
+    "word": "die Fortbildung",
+    "english_translation": "the further training",
+    "example_sentence_native": "Die Fortbildung hilft uns, neue Fähigkeiten zu erlernen.",
+    "example_sentence_english": "The further training helps us to learn new skills.",
+    "frequency_index": 108
+  },
+  {
+    "word": "die Frist",
+    "english_translation": "the deadline",
+    "example_sentence_native": "Die Frist für die Abgabe des Berichts ist morgen.",
+    "example_sentence_english": "The deadline for submitting the report is tomorrow.",
+    "frequency_index": 109
+  },
+  {
+    "word": "die Investition",
+    "english_translation": "the investment",
+    "example_sentence_native": "Das Unternehmen plant eine Investition in neue Technologien.",
+    "example_sentence_english": "The company plans an investment in new technologies.",
+    "frequency_index": 110
+  },
+  {
+    "word": "die Kündigungsfrist",
+    "english_translation": "the notice period",
+    "example_sentence_native": "Die Kündigungsfrist beträgt zwei Wochen.",
+    "example_sentence_english": "The notice period is two weeks.",
+    "frequency_index": 111
+  },
+  {
+    "word": "die Kundin",
+    "english_translation": "the customer (female)",
+    "example_sentence_native": "Die Kundin hat eine Beschwerde eingereicht.",
+    "example_sentence_english": "The customer has filed a complaint.",
+    "frequency_index": 112
+  },
+  {
+    "word": "die Leiterin",
+    "english_translation": "the leader (female)",
+    "example_sentence_native": "Die Projektleiterin hat das Meeting geleitet.",
+    "example_sentence_english": "The project leader led the meeting.",
+    "frequency_index": 113
+  },
+  {
+    "word": "der Lieferant",
+    "english_translation": "the supplier",
+    "example_sentence_native": "Wir warten auf die Lieferung vom Lieferanten.",
+    "example_sentence_english": "We are waiting for the delivery from the supplier.",
+    "frequency_index": 114
+  },
+  {
+    "word": "das Marketing",
+    "english_translation": "the marketing",
+    "example_sentence_native": "Die Marketingabteilung hat eine neue Kampagne gestartet.",
+    "example_sentence_english": "The marketing department launched a new campaign.",
+    "frequency_index": 115
+  },
+  {
+    "word": "die Präsentation",
+    "english_translation": "the presentation",
+    "example_sentence_native": "Er bereitet eine Präsentation für die Konferenz vor.",
+    "example_sentence_english": "He is preparing a presentation for the conference.",
+    "frequency_index": 116
+  },
+  {
+    "word": "das Projekt",
+    "english_translation": "the project",
+    "example_sentence_native": "Das Projekt wird nächsten Monat abgeschlossen.",
+    "example_sentence_english": "The project will be completed next month.",
+    "frequency_index": 117
+  },
+  {
+    "word": "die Rechnung",
+    "english_translation": "the invoice",
+    "example_sentence_native": "Bitte senden Sie die Rechnung an unsere Buchhaltung.",
+    "example_sentence_english": "Please send the invoice to our accounting department.",
+    "frequency_index": 118
+  },
+  {
+    "word": "die Schulung",
+    "english_translation": "the training",
+    "example_sentence_native": "Die Schulung für die neue Software findet nächste Woche statt.",
+    "example_sentence_english": "The training for the new software will take place next week.",
+    "frequency_index": 119
+  },
+  {
+    "word": "das Team",
+    "english_translation": "the team",
+    "example_sentence_native": "Das Team arbeitet an einem wichtigen Projekt.",
+    "example_sentence_english": "The team is working on an important project.",
+    "frequency_index": 120
+  },
+  {
+    "word": "die Vereinbarung",
+    "english_translation": "the agreement",
+    "example_sentence_native": "Beide Parteien haben die Vereinbarung unterzeichnet.",
+    "example_sentence_english": "Both parties have signed the agreement.",
+    "frequency_index": 121
+  },
+  {
+    "word": "die Verhandlung",
+    "english_translation": "the negotiation",
+    "example_sentence_native": "Die Verhandlung mit dem Kunden war erfolgreich.",
+    "example_sentence_english": "The negotiation with the customer was successful.",
+    "frequency_index": 122
+  },
+  {
+    "word": "der Verkauf",
+    "english_translation": "the sale",
+    "example_sentence_native": "Der Verkauf unserer Produkte ist im letzten Quartal gestiegen.",
+    "example_sentence_english": "The sale of our products increased in the last quarter.",
+    "frequency_index": 123
+  },
+  {
+    "word": "das Ziel",
+    "english_translation": "the goal",
+    "example_sentence_native": "Unser Ziel ist es, den Umsatz zu verdoppeln.",
+    "example_sentence_english": "Our goal is to double the revenue.",
+    "frequency_index": 124
+  },
+  {
+    "word": "die Aktie",
+    "english_translation": "the share/stock",
+    "example_sentence_native": "Die Aktien des Unternehmens sind im Wert gestiegen.",
+    "example_sentence_english": "The company's shares have increased in value.",
+    "frequency_index": 125
+  },
+  {
+    "word": "die Abteilung",
+    "english_translation": "the department",
+    "example_sentence_native": "Sie arbeitet in der Finanzabteilung.",
+    "example_sentence_english": "She works in the finance department.",
+    "frequency_index": 126
+  },
+  {
+    "word": "die Analyse",
+    "english_translation": "the analysis",
+    "example_sentence_native": "Die Marktanalyse zeigt positive Trends.",
+    "example_sentence_english": "The market analysis shows positive trends.",
+    "frequency_index": 127
+  },
+  {
+    "word": "der Antrag",
+    "english_translation": "the application/request",
+    "example_sentence_native": "Der Antrag auf Finanzierung wurde genehmigt.",
+    "example_sentence_english": "The application for financing was approved.",
+    "frequency_index": 128
+  },
+  {
+    "word": "die Bilanz",
+    "english_translation": "the balance sheet",
+    "example_sentence_native": "Die Bilanz zeigt ein gesundes Wachstum.",
+    "example_sentence_english": "The balance sheet shows healthy growth.",
+    "frequency_index": 129
+  },
+  {
+    "word": "die Börse",
+    "english_translation": "the stock exchange",
+    "example_sentence_native": "Die Aktien werden an der Frankfurter Börse gehandelt.",
+    "example_sentence_english": "The shares are traded on the Frankfurt Stock Exchange.",
+    "frequency_index": 130
+  },
+  {
+    "word": "die Buchhaltung",
+    "english_translation": "the accounting",
+    "example_sentence_native": "Die Buchhaltung muss bis Ende des Monats abgeschlossen sein.",
+    "example_sentence_english": "The accounting must be completed by the end of the month.",
+    "frequency_index": 131
+  },
+  {
+    "word": "der Datenschutz",
+    "english_translation": "data protection",
+    "example_sentence_native": "Der Datenschutz ist für unser Unternehmen sehr wichtig.",
+    "example_sentence_english": "Data protection is very important for our company.",
+    "frequency_index": 132
+  },
+  {
+    "word": "die Dividende",
+    "english_translation": "the dividend",
+    "example_sentence_native": "Die Aktionäre erhalten eine höhere Dividende dieses Jahr.",
+    "example_sentence_english": "Shareholders will receive a higher dividend this year.",
+    "frequency_index": 133
+  },
+  {
+    "word": "die E-Mail",
+    "english_translation": "the email",
+    "example_sentence_native": "Ich habe eine wichtige E-Mail an den Kunden geschickt.",
+    "example_sentence_english": "I sent an important email to the customer.",
+    "frequency_index": 134
+  },
+  {
+    "word": "die Effizienz",
+    "english_translation": "the efficiency",
+    "example_sentence_native": "Wir müssen die Effizienz unserer Prozesse verbessern.",
+    "example_sentence_english": "We need to improve the efficiency of our processes.",
+    "frequency_index": 135
+  },
+  {
+    "word": "die Entlassung",
+    "english_translation": "the dismissal",
+    "example_sentence_native": "Die Entlassung mehrerer Mitarbeiter war unvermeidlich.",
+    "example_sentence_english": "The dismissal of several employees was unavoidable.",
+    "frequency_index": 136
+  },
+  {
+    "word": "die Exportabteilung",
+    "english_translation": "the export department",
+    "example_sentence_native": "Sie leitet die Exportabteilung seit drei Jahren.",
+    "example_sentence_english": "She has been managing the export department for three years.",
+    "frequency_index": 137
+  },
+  {
+    "word": "das Fax",
+    "english_translation": "the fax",
+    "example_sentence_native": "Bitte senden Sie das Dokument per Fax.",
+    "example_sentence_english": "Please send the document by fax.",
+    "frequency_index": 138
+  },
+  {
+    "word": "die Filiale",
+    "english_translation": "the branch",
+    "example_sentence_native": "Unsere Firma hat Filialen in ganz Europa.",
+    "example_sentence_english": "Our company has branches throughout Europe.",
+    "frequency_index": 139
+  },
+  {
+    "word": "die Finanzierung",
+    "english_translation": "the financing",
+    "example_sentence_native": "Die Finanzierung des Projekts ist gesichert.",
+    "example_sentence_english": "The financing of the project is secured.",
+    "frequency_index": 140
+  },
+  {
+    "word": "der Geschäftsführer",
+    "english_translation": "the managing director",
+    "example_sentence_native": "Der Geschäftsführer hat eine neue Strategie vorgestellt.",
+    "example_sentence_english": "The managing director presented a new strategy.",
+    "frequency_index": 141
+  },
+  {
+    "word": "die Geschäftsreise",
+    "english_translation": "the business trip",
+    "example_sentence_native": "Er ist auf Geschäftsreise in Berlin.",
+    "example_sentence_english": "He is on a business trip in Berlin.",
+    "frequency_index": 142
+  },
+  {
+    "word": "das Gespräch",
+    "english_translation": "the conversation",
+    "example_sentence_native": "Das Gespräch mit dem Kunden verlief sehr positiv.",
+    "example_sentence_english": "The conversation with the customer was very positive.",
+    "frequency_index": 143
+  },
+  {
+    "word": "die Handelskammer",
+    "english_translation": "the chamber of commerce",
+    "example_sentence_native": "Die Handelskammer bietet Unterstützung für Exporteure.",
+    "example_sentence_english": "The chamber of commerce offers support for exporters.",
+    "frequency_index": 144
+  },
+  {
+    "word": "die Hauptversammlung",
+    "english_translation": "the annual general meeting",
+    "example_sentence_native": "Die Hauptversammlung findet im Mai statt.",
+    "example_sentence_english": "The annual general meeting takes place in May.",
+    "frequency_index": 145
+  },
+  {
+    "word": "die Immobilie",
+    "english_translation": "the real estate",
+    "example_sentence_native": "Das Unternehmen investiert in Gewerbeimmobilien.",
+    "example_sentence_english": "The company invests in commercial real estate.",
+    "frequency_index": 146
+  },
+  {
+    "word": "die Inflation",
+    "english_translation": "the inflation",
+    "example_sentence_native": "Die Inflation beeinflusst unsere Preisgestaltung.",
+    "example_sentence_english": "Inflation affects our pricing.",
+    "frequency_index": 147
+  },
+  {
+    "word": "die Innovation",
+    "english_translation": "the innovation",
+    "example_sentence_native": "Innovation ist ein Schlüsselfaktor für unseren Erfolg.",
+    "example_sentence_english": "Innovation is a key factor for our success.",
+    "frequency_index": 148
+  },
+  {
+    "word": "die Kapazität",
+    "english_translation": "the capacity",
+    "example_sentence_native": "Wir müssen unsere Produktionskapazität erhöhen.",
+    "example_sentence_english": "We need to increase our production capacity.",
+    "frequency_index": 149
+  },
+  {
+    "word": "die Konkurrenz",
+    "english_translation": "the competition",
+    "example_sentence_native": "Die Konkurrenz hat ein ähnliches Produkt auf den Markt gebracht.",
+    "example_sentence_english": "The competition has launched a similar product.",
+    "frequency_index": 150
+  },
+  {
+    "word": "die Konjunktur",
+    "english_translation": "the economic situation",
+    "example_sentence_native": "Die Konjunktur hat sich in den letzten Monaten verbessert.",
+    "example_sentence_english": "The economic situation has improved in recent months.",
+    "frequency_index": 151
+  },
+  {
+    "word": "die Kooperation",
+    "english_translation": "the cooperation",
+    "example_sentence_native": "Die Kooperation mit dem Partner hat sich bewährt.",
+    "example_sentence_english": "The cooperation with the partner has proven successful.",
+    "frequency_index": 152
+  },
+  {
+    "word": "die Krise",
+    "english_translation": "the crisis",
+    "example_sentence_native": "Das Unternehmen hat die Finanzkrise gut überstanden.",
+    "example_sentence_english": "The company weathered the financial crisis well.",
+    "frequency_index": 153
+  },
+  {
+    "word": "die Kundenbindung",
+    "english_translation": "customer loyalty",
+    "example_sentence_native": "Kundenbindung ist wichtiger als Neukundengewinnung.",
+    "example_sentence_english": "Customer loyalty is more important than acquiring new customers.",
+    "frequency_index": 154
+  },
+  {
+    "word": "die Lieferung",
+    "english_translation": "the delivery",
+    "example_sentence_native": "Die Lieferung wird nächste Woche erwartet.",
+    "example_sentence_english": "The delivery is expected next week.",
+    "frequency_index": 155
+  },
+  {
+    "word": "die Liquidität",
+    "english_translation": "the liquidity",
+    "example_sentence_native": "Die Liquidität des Unternehmens ist gesichert.",
+    "example_sentence_english": "The liquidity of the company is secured.",
+    "frequency_index": 156
+  },
+  {
+    "word": "das Management",
+    "english_translation": "the management",
+    "example_sentence_native": "Das Management hat eine neue Strategie entwickelt.",
+    "example_sentence_english": "The management has developed a new strategy.",
+    "frequency_index": 157
+  },
+  {
+    "word": "die Maßnahme",
+    "english_translation": "the measure",
+    "example_sentence_native": "Wir müssen Maßnahmen zur Kostensenkung ergreifen.",
+    "example_sentence_english": "We need to take measures to reduce costs.",
+    "frequency_index": 158
+  },
+  {
+    "word": "die Mehrwertsteuer",
+    "english_translation": "the value-added tax",
+    "example_sentence_native": "Die Mehrwertsteuer beträgt in Deutschland 19%.",
+    "example_sentence_english": "The value-added tax in Germany is 19%.",
+    "frequency_index": 159
+  },
+  {
+    "word": "die Messe",
+    "english_translation": "the trade fair",
+    "example_sentence_native": "Wir präsentieren unsere Produkte auf der Messe in Frankfurt.",
+    "example_sentence_english": "We present our products at the trade fair in Frankfurt.",
+    "frequency_index": 160
+  },
+  {
+    "word": "die Niederlassung",
+    "english_translation": "the branch office",
+    "example_sentence_native": "Unsere Niederlassung in München wurde letztes Jahr eröffnet.",
+    "example_sentence_english": "Our branch office in Munich was opened last year.",
+    "frequency_index": 161
+  },
+  {
+    "word": "die Planung",
+    "english_translation": "the planning",
+    "example_sentence_native": "Die strategische Planung ist für den Erfolg entscheidend.",
+    "example_sentence_english": "Strategic planning is crucial for success.",
+    "frequency_index": 162
+  },
+  {
+    "word": "die Provision",
+    "english_translation": "the commission",
+    "example_sentence_native": "Verkäufer erhalten eine Provision für jeden Abschluss.",
+    "example_sentence_english": "Salespeople receive a commission for each deal.",
+    "frequency_index": 163
+  },
+  {
+    "word": "die Qualitätskontrolle",
+    "english_translation": "quality control",
+    "example_sentence_native": "Die Qualitätskontrolle ist ein wichtiger Teil unseres Prozesses.",
+    "example_sentence_english": "Quality control is an important part of our process.",
+    "frequency_index": 164
+  },
+  {
+    "word": "die Rendite",
+    "english_translation": "the return",
+    "example_sentence_native": "Die Investition verspricht eine hohe Rendite.",
+    "example_sentence_english": "The investment promises a high return.",
+    "frequency_index": 165
+  },
+  {
+    "word": "die Ressource",
+    "english_translation": "the resource",
+    "example_sentence_native": "Wir müssen unsere Ressourcen effizient einsetzen.",
+    "example_sentence_english": "We need to use our resources efficiently.",
+    "frequency_index": 166
+  },
+  {
+    "word": "die Rezession",
+    "english_translation": "the recession",
+    "example_sentence_native": "Während der Rezession mussten wir Personal abbauen.",
+    "example_sentence_english": "During the recession, we had to reduce staff.",
+    "frequency_index": 167
+  },
+  {
+    "word": "die Rückmeldung",
+    "english_translation": "the feedback",
+    "example_sentence_native": "Wir warten auf die Rückmeldung des Kunden.",
+    "example_sentence_english": "We are waiting for the customer's feedback.",
+    "frequency_index": 168
+  },
+  {
+    "word": "die Sitzung",
+    "english_translation": "the meeting",
+    "example_sentence_native": "Die Sitzung des Vorstands findet monatlich statt.",
+    "example_sentence_english": "The board meeting takes place monthly.",
+    "frequency_index": 169
+  },
+  {
+    "word": "die Statistik",
+    "english_translation": "the statistics",
+    "example_sentence_native": "Die Statistik zeigt einen positiven Trend.",
+    "example_sentence_english": "The statistics show a positive trend.",
+    "frequency_index": 170
+  },
+  {
+    "word": "die Stelle",
+    "english_translation": "the position",
+    "example_sentence_native": "Wir haben eine offene Stelle in der Marketingabteilung.",
+    "example_sentence_english": "We have an open position in the marketing department.",
+    "frequency_index": 171
+  },
+  {
+    "word": "die Steuererklärung",
+    "english_translation": "the tax return",
+    "example_sentence_native": "Die Steuererklärung muss bis Ende Mai eingereicht werden.",
+    "example_sentence_english": "The tax return must be submitted by the end of May.",
+    "frequency_index": 172
+  },
+  {
+    "word": "die Strategie",
+    "english_translation": "the strategy",
+    "example_sentence_native": "Die neue Strategie zielt auf internationale Expansion.",
+    "example_sentence_english": "The new strategy aims at international expansion.",
+    "frequency_index": 173
+  },
+  {
+    "word": "die Telefonkonferenz",
+    "english_translation": "the conference call",
+    "example_sentence_native": "Die Telefonkonferenz ist für 14 Uhr geplant.",
+    "example_sentence_english": "The conference call is scheduled for 2 PM.",
+    "frequency_index": 174
+  },
+  {
+    "word": "die Überstunde",
+    "english_translation": "the overtime hour",
+    "example_sentence_native": "Er macht viele Überstunden, um das Projekt abzuschließen.",
+    "example_sentence_english": "He is working a lot of overtime to complete the project.",
+    "frequency_index": 175
+  },
+  {
+    "word": "die Umstrukturierung",
+    "english_translation": "the restructuring",
+    "example_sentence_native": "Die Umstrukturierung des Unternehmens war erfolgreich.",
+    "example_sentence_english": "The restructuring of the company was successful.",
+    "frequency_index": 176
+  },
+  {
+    "word": "die Verbesserung",
+    "english_translation": "the improvement",
+    "example_sentence_native": "Wir arbeiten ständig an der Verbesserung unserer Prozesse.",
+    "example_sentence_english": "We are constantly working on improving our processes.",
+    "frequency_index": 177
+  },
+  {
+    "word": "die Veröffentlichung",
+    "english_translation": "the publication",
+    "example_sentence_native": "Die Veröffentlichung der Quartalszahlen ist nächste Woche.",
+    "example_sentence_english": "The publication of the quarterly figures is next week.",
+    "frequency_index": 178
+  },
+  {
+    "word": "die Versicherungspolice",
+    "english_translation": "the insurance policy",
+    "example_sentence_native": "Die Versicherungspolice deckt alle Geschäftsrisiken ab.",
+    "example_sentence_english": "The insurance policy covers all business risks.",
+    "frequency_index": 179
+  },
+  {
+    "word": "die Vertriebsabteilung",
+    "english_translation": "the sales department",
+    "example_sentence_native": "Sie arbeitet in der Vertriebsabteilung.",
+    "example_sentence_english": "She works in the sales department.",
+    "frequency_index": 180
+  },
+  {
+    "word": "die Vorschrift",
+    "english_translation": "the regulation",
+    "example_sentence_native": "Wir müssen alle gesetzlichen Vorschriften einhalten.",
+    "example_sentence_english": "We must comply with all legal regulations.",
+    "frequency_index": 181
+  },
+  {
+    "word": "die Werbung",
+    "english_translation": "the advertising",
+    "example_sentence_native": "Die Werbung für das neue Produkt beginnt nächste Woche.",
+    "example_sentence_english": "The advertising for the new product starts next week.",
+    "frequency_index": 182
+  },
+  {
+    "word": "die Wirtschaft",
+    "english_translation": "the economy",
+    "example_sentence_native": "Die deutsche Wirtschaft wächst stetig.",
+    "example_sentence_english": "The German economy is growing steadily.",
+    "frequency_index": 183
+  },
+  {
+    "word": "die Zusammenarbeit",
+    "english_translation": "the collaboration",
+    "example_sentence_native": "Die Zusammenarbeit mit unserem Partner ist sehr erfolgreich.",
+    "example_sentence_english": "The collaboration with our partner is very successful.",
+    "frequency_index": 184
+  },
+  {
+    "word": "der Zoll",
+    "english_translation": "customs",
+    "example_sentence_native": "Die Waren müssen durch den Zoll.",
+    "example_sentence_english": "The goods have to go through customs.",
+    "frequency_index": 185
+  },
+  {
+    "word": "die Zukunft",
+    "english_translation": "the future",
+    "example_sentence_native": "Die Zukunft des Unternehmens sieht vielversprechend aus.",
+    "example_sentence_english": "The future of the company looks promising.",
+    "frequency_index": 186
+  },
+  {
+    "word": "der Zuschuss",
+    "english_translation": "the grant/subsidy",
+    "example_sentence_native": "Das Projekt wird durch einen staatlichen Zuschuss gefördert.",
+    "example_sentence_english": "The project is supported by a government grant.",
+    "frequency_index": 187
+  },
+  {
+    "word": "das Geschäft",
+    "english_translation": "business or trade",
+    "example_sentence_native": "Das Geschäft läuft sehr gut dieses Jahr.",
+    "example_sentence_english": "Business is going very well this year.",
+    "frequency_index": 188
+  },
+  {
+    "word": "der Markt",
+    "english_translation": "market",
+    "example_sentence_native": "Wir müssen unseren Marktanteil erhöhen.",
+    "example_sentence_english": "We need to increase our market share.",
+    "frequency_index": 189
+  },
+  {
+    "word": "die Kosten",
+    "english_translation": "costs",
+    "example_sentence_native": "Die Kosten für das Projekt sind zu hoch.",
+    "example_sentence_english": "The costs for the project are too high.",
+    "frequency_index": 190
+  },
+  {
+    "word": "der Ertrag",
+    "english_translation": "profit",
+    "example_sentence_native": "Der Ertrag ist im Vergleich zum Vorjahr gestiegen.",
+    "example_sentence_english": "The profit has increased compared to last year.",
+    "frequency_index": 191
+  },
+  {
+    "word": "der Wettbewerb",
+    "english_translation": "competition",
+    "example_sentence_native": "Der Wettbewerb in dieser Branche ist sehr stark.",
+    "example_sentence_english": "The competition in this industry is very strong.",
+    "frequency_index": 192
+  },
+  {
+    "word": "die Technologie",
+    "english_translation": "technology",
+    "example_sentence_native": "Wir investieren viel in neue Technologie.",
+    "example_sentence_english": "We invest a lot in new technology.",
+    "frequency_index": 193
+  },
+  {
+    "word": "die Aktiengesellschaft",
+    "english_translation": "corporation/stock company",
+    "example_sentence_native": "Die Aktiengesellschaft hat ihre Dividende erhöht.",
+    "example_sentence_english": "The corporation has increased its dividend.",
+    "frequency_index": 194
+  },
+  {
+    "word": "die Angestellte",
+    "english_translation": "female employee",
+    "example_sentence_native": "Die Angestellte hat eine Gehaltserhöhung bekommen.",
+    "example_sentence_english": "The employee received a salary increase.",
+    "frequency_index": 195
+  },
+  {
+    "word": "die Anlage",
+    "english_translation": "investment/facility",
+    "example_sentence_native": "Die Anlage in neue Maschinen war notwendig.",
+    "example_sentence_english": "The investment in new machines was necessary.",
+    "frequency_index": 196
+  },
+  {
+    "word": "der Anteil",
+    "english_translation": "share/portion",
+    "example_sentence_native": "Unser Anteil am Markt wächst stetig.",
+    "example_sentence_english": "Our market share is growing steadily.",
+    "frequency_index": 197
+  },
+  {
+    "word": "der Aufsichtsrat",
+    "english_translation": "supervisory board",
+    "example_sentence_native": "Der Aufsichtsrat trifft sich vierteljährlich.",
+    "example_sentence_english": "The supervisory board meets quarterly.",
+    "frequency_index": 198
+  },
+  {
+    "word": "die Ausbildung",
+    "english_translation": "training/education",
+    "example_sentence_native": "Die Ausbildung neuer Mitarbeiter ist sehr wichtig.",
+    "example_sentence_english": "The training of new employees is very important.",
+    "frequency_index": 199
+  },
+  {
+    "word": "die Ausschreibung",
+    "english_translation": "tender/bid invitation",
+    "example_sentence_native": "Die Ausschreibung für das Projekt endet nächste Woche.",
+    "example_sentence_english": "The tender for the project ends next week.",
+    "frequency_index": 200
+  },
+  {
+    "word": "die Beratung",
+    "english_translation": "consultation/advice",
+    "example_sentence_native": "Die Beratung durch Experten war sehr hilfreich.",
+    "example_sentence_english": "The consultation by experts was very helpful.",
+    "frequency_index": 201
+  },
+  {
+    "word": "die Beschaffung",
+    "english_translation": "procurement",
+    "example_sentence_native": "Die Beschaffung neuer Materialien ist eine Herausforderung.",
+    "example_sentence_english": "The procurement of new materials is a challenge.",
+    "frequency_index": 202
+  },
+  {
+    "word": "die Bestellung",
+    "english_translation": "order",
+    "example_sentence_native": "Die Bestellung wurde gestern aufgegeben.",
+    "example_sentence_english": "The order was placed yesterday.",
+    "frequency_index": 203
+  },
+  {
+    "word": "die Bilanzierung",
+    "english_translation": "accounting",
+    "example_sentence_native": "Die Bilanzierung muss nach internationalen Standards erfolgen.",
+    "example_sentence_english": "The accounting must follow international standards.",
+    "frequency_index": 204
+  },
+  {
+    "word": "der Börsengang",
+    "english_translation": "IPO (initial public offering)",
+    "example_sentence_native": "Der Börsengang war ein großer Erfolg.",
+    "example_sentence_english": "The IPO was a great success.",
+    "frequency_index": 205
+  },
+  {
+    "word": "die Branche",
+    "english_translation": "industry/sector",
+    "example_sentence_native": "Unsere Branche wächst schnell.",
+    "example_sentence_english": "Our industry is growing rapidly.",
+    "frequency_index": 206
+  },
+  {
+    "word": "die Einfuhr",
+    "english_translation": "import",
+    "example_sentence_native": "Die Einfuhr von Rohstoffen ist teurer geworden.",
+    "example_sentence_english": "The import of raw materials has become more expensive.",
+    "frequency_index": 207
+  },
+  {
+    "word": "die Einnahme",
+    "english_translation": "revenue/income",
+    "example_sentence_native": "Die Einnahmen sind im letzten Quartal gestiegen.",
+    "example_sentence_english": "Revenues increased in the last quarter.",
+    "frequency_index": 208
+  },
+  {
+    "word": "die Entscheidungsfindung",
+    "english_translation": "decision-making",
+    "example_sentence_native": "Die Entscheidungsfindung dauert oft zu lange.",
+    "example_sentence_english": "Decision-making often takes too long.",
+    "frequency_index": 209
+  },
+  {
+    "word": "die Entwicklungsabteilung",
+    "english_translation": "development department",
+    "example_sentence_native": "Die Entwicklungsabteilung arbeitet an einem neuen Produkt.",
+    "example_sentence_english": "The development department is working on a new product.",
+    "frequency_index": 210
+  },
+  {
+    "word": "die Erfolgsquote",
+    "english_translation": "success rate",
+    "example_sentence_native": "Die Erfolgsquote unserer Kampagnen ist hoch.",
+    "example_sentence_english": "The success rate of our campaigns is high.",
+    "frequency_index": 211
+  },
+  {
+    "word": "die Expansion",
+    "english_translation": "expansion",
+    "example_sentence_native": "Die Expansion in neue Märkte ist geplant.",
+    "example_sentence_english": "The expansion into new markets is planned.",
+    "frequency_index": 212
+  },
+  {
+    "word": "die Exportquote",
+    "english_translation": "export quota",
+    "example_sentence_native": "Die Exportquote des Unternehmens liegt bei 60%.",
+    "example_sentence_english": "The company's export quota is 60%.",
+    "frequency_index": 213
+  },
+  {
+    "word": "die Fabrik",
+    "english_translation": "factory",
+    "example_sentence_native": "Die Fabrik produziert rund um die Uhr.",
+    "example_sentence_english": "The factory produces around the clock.",
+    "frequency_index": 214
+  },
+  {
+    "word": "die Fachkraft",
+    "english_translation": "specialist/skilled worker",
+    "example_sentence_native": "Wir suchen qualifizierte Fachkräfte.",
+    "example_sentence_english": "We are looking for qualified specialists.",
+    "frequency_index": 215
+  },
+  {
+    "word": "die Fertigung",
+    "english_translation": "production/manufacturing",
+    "example_sentence_native": "Die Fertigung wurde automatisiert.",
+    "example_sentence_english": "Production has been automated.",
+    "frequency_index": 216
+  },
+  {
+    "word": "die Firmengründung",
+    "english_translation": "company foundation",
+    "example_sentence_native": "Die Firmengründung erfolgte vor zehn Jahren.",
+    "example_sentence_english": "The company was founded ten years ago.",
+    "frequency_index": 217
+  },
+  {
+    "word": "die Förderung",
+    "english_translation": "promotion/funding",
+    "example_sentence_native": "Die Förderung durch staatliche Programme ist wichtig.",
+    "example_sentence_english": "Funding through government programs is important.",
+    "frequency_index": 218
+  },
+  {
+    "word": "die Fusion",
+    "english_translation": "merger",
+    "example_sentence_native": "Die Fusion der beiden Unternehmen wurde genehmigt.",
+    "example_sentence_english": "The merger of the two companies was approved.",
+    "frequency_index": 219
+  },
+  {
+    "word": "die Garantie",
+    "english_translation": "guarantee/warranty",
+    "example_sentence_native": "Die Garantie gilt für zwei Jahre.",
+    "example_sentence_english": "The warranty is valid for two years.",
+    "frequency_index": 220
+  },
+  {
+    "word": "das Gewerbe",
+    "english_translation": "trade/business",
+    "example_sentence_native": "Das Gewerbe muss angemeldet werden.",
+    "example_sentence_english": "The business must be registered.",
+    "frequency_index": 221
+  },
+  {
+    "word": "die Gewerkschaft",
+    "english_translation": "labor union",
+    "example_sentence_native": "Die Gewerkschaft verhandelt über höhere Löhne.",
+    "example_sentence_english": "The union is negotiating for higher wages.",
+    "frequency_index": 222
+  },
+  {
+    "word": "die Großhandel",
+    "english_translation": "wholesale",
+    "example_sentence_native": "Der Großhandel bietet bessere Preise.",
+    "example_sentence_english": "Wholesale offers better prices.",
+    "frequency_index": 223
+  },
+  {
+    "word": "die Handelsbilanz",
+    "english_translation": "trade balance",
+    "example_sentence_native": "Die Handelsbilanz des Landes ist positiv.",
+    "example_sentence_english": "The country's trade balance is positive.",
+    "frequency_index": 224
+  },
+  {
+    "word": "die Infrastruktur",
+    "english_translation": "infrastructure",
+    "example_sentence_native": "Die Infrastruktur muss verbessert werden.",
+    "example_sentence_english": "The infrastructure needs to be improved.",
+    "frequency_index": 225
+  },
+  {
+    "word": "die Insolvenz",
+    "english_translation": "insolvency/bankruptcy",
+    "example_sentence_native": "Die Insolvenz konnte durch schnelles Handeln vermieden werden.",
+    "example_sentence_english": "Bankruptcy was avoided through quick action.",
+    "frequency_index": 226
+  },
+  {
+    "word": "die Inventur",
+    "english_translation": "inventory",
+    "example_sentence_native": "Die jährliche Inventur findet im Dezember statt.",
+    "example_sentence_english": "The annual inventory takes place in December.",
+    "frequency_index": 227
+  },
+  {
+    "word": "die Jahresbilanz",
+    "english_translation": "annual balance sheet",
+    "example_sentence_native": "Die Jahresbilanz zeigt ein positives Ergebnis.",
+    "example_sentence_english": "The annual balance sheet shows a positive result.",
+    "frequency_index": 228
+  },
+  {
+    "word": "die Kapitalanlage",
+    "english_translation": "capital investment",
+    "example_sentence_native": "Die Kapitalanlage sollte langfristig geplant werden.",
+    "example_sentence_english": "The capital investment should be planned for the long term.",
+    "frequency_index": 229
+  },
+  {
+    "word": "die Konzession",
+    "english_translation": "concession/license",
+    "example_sentence_native": "Die Konzession für den Betrieb wurde erteilt.",
+    "example_sentence_english": "The license for operation was granted.",
+    "frequency_index": 230
+  },
+  {
+    "word": "die Kreditwürdigkeit",
+    "english_translation": "creditworthiness",
+    "example_sentence_native": "Die Kreditwürdigkeit des Unternehmens ist ausgezeichnet.",
+    "example_sentence_english": "The company's creditworthiness is excellent.",
+    "frequency_index": 231
+  },
+  {
+    "word": "die Lagerhaltung",
+    "english_translation": "inventory management",
+    "example_sentence_native": "Die Lagerhaltung verursacht hohe Kosten.",
+    "example_sentence_english": "Inventory management causes high costs.",
+    "frequency_index": 232
+  },
+  {
+    "word": "die Leistung",
+    "english_translation": "performance/service",
+    "example_sentence_native": "Die Leistung des Teams war hervorragend.",
+    "example_sentence_english": "The team's performance was excellent.",
+    "frequency_index": 233
+  },
+  {
+    "word": "die Logistik",
+    "english_translation": "logistics",
+    "example_sentence_native": "Die Logistik spielt eine wichtige Rolle in unserem Geschäft.",
+    "example_sentence_english": "Logistics plays an important role in our business.",
+    "frequency_index": 234
+  },
+  {
+    "word": "die Lohnkosten",
+    "english_translation": "labor costs",
+    "example_sentence_native": "Die Lohnkosten sind in den letzten Jahren gestiegen.",
+    "example_sentence_english": "Labor costs have increased in recent years.",
+    "frequency_index": 235
+  },
+  {
+    "word": "die Mitarbeiterbindung",
+    "english_translation": "employee retention",
+    "example_sentence_native": "Die Mitarbeiterbindung ist ein wichtiges Thema für uns.",
+    "example_sentence_english": "Employee retention is an important issue for us.",
+    "frequency_index": 236
+  },
+  {
+    "word": "die Nachhaltigkeit",
+    "english_translation": "sustainability",
+    "example_sentence_native": "Nachhaltigkeit ist ein zentraler Wert unseres Unternehmens.",
+    "example_sentence_english": "Sustainability is a central value of our company.",
+    "frequency_index": 237
+  },
+  {
+    "word": "die Öffentlichkeitsarbeit",
+    "english_translation": "public relations",
+    "example_sentence_native": "Die Öffentlichkeitsarbeit ist wichtig für unser Image.",
+    "example_sentence_english": "Public relations are important for our image.",
+    "frequency_index": 238
+  },
+  {
+    "word": "die Outsourcing",
+    "english_translation": "outsourcing",
+    "example_sentence_native": "Das Outsourcing bestimmter Aufgaben spart Kosten.",
+    "example_sentence_english": "Outsourcing certain tasks saves costs.",
+    "frequency_index": 239
+  },
+  {
+    "word": "die Personalentwicklung",
+    "english_translation": "personnel development",
+    "example_sentence_native": "Die Personalentwicklung ist ein wichtiger Teil unserer Strategie.",
+    "example_sentence_english": "Personnel development is an important part of our strategy.",
+    "frequency_index": 240
+  },
+  {
+    "word": "die Preisgestaltung",
+    "english_translation": "pricing",
+    "example_sentence_native": "Die Preisgestaltung muss wettbewerbsfähig sein.",
+    "example_sentence_english": "Pricing must be competitive.",
+    "frequency_index": 241
+  },
+  {
+    "word": "die Produktivität",
+    "english_translation": "productivity",
+    "example_sentence_native": "Die Produktivität der Mitarbeiter hat sich verbessert.",
+    "example_sentence_english": "The productivity of employees has improved.",
+    "frequency_index": 242
+  },
+  {
+    "word": "die Quartalszahlen",
+    "english_translation": "quarterly figures",
+    "example_sentence_native": "Die Quartalszahlen werden nächste Woche veröffentlicht.",
+    "example_sentence_english": "The quarterly figures will be published next week.",
+    "frequency_index": 243
+  },
+  {
+    "word": "die Rationalisierung",
+    "english_translation": "rationalization",
+    "example_sentence_native": "Die Rationalisierung der Prozesse führte zu Kosteneinsparungen.",
+    "example_sentence_english": "The rationalization of processes led to cost savings.",
+    "frequency_index": 244
+  },
+  {
+    "word": "die Sonderangebot",
+    "english_translation": "special offer",
+    "example_sentence_native": "Das Sonderangebot gilt nur noch diese Woche.",
+    "example_sentence_english": "The special offer is only valid this week.",
+    "frequency_index": 245
+  },
+  {
+    "word": "die Spedition",
+    "english_translation": "forwarding agency",
+    "example_sentence_native": "Die Spedition liefert unsere Waren weltweit.",
+    "example_sentence_english": "The forwarding agency delivers our goods worldwide.",
+    "frequency_index": 246
+  },
+  {
+    "word": "die Spesen",
+    "english_translation": "expenses",
+    "example_sentence_native": "Die Spesen für Geschäftsreisen werden erstattet.",
+    "example_sentence_english": "Expenses for business trips are reimbursed.",
+    "frequency_index": 247
+  },
+  {
+    "word": "die Steuersatz",
+    "english_translation": "tax rate",
+    "example_sentence_native": "Der Steuersatz für Unternehmen wurde gesenkt.",
+    "example_sentence_english": "The tax rate for companies has been reduced.",
+    "frequency_index": 248
+  },
+  {
+    "word": "die Tarifverhandlung",
+    "english_translation": "collective bargaining",
+    "example_sentence_native": "Die Tarifverhandlungen beginnen nächsten Monat.",
+    "example_sentence_english": "Collective bargaining begins next month.",
+    "frequency_index": 249
+  },
+  {
+    "word": "der Absatz",
+    "english_translation": "sales",
+    "example_sentence_native": "Der Absatz ist im letzten Quartal gestiegen.",
+    "example_sentence_english": "Sales increased in the last quarter.",
+    "frequency_index": 250
+  },
+  {
+    "word": "die Abschreibung",
+    "english_translation": "depreciation",
+    "example_sentence_native": "Die Abschreibung wird über fünf Jahre verteilt.",
+    "example_sentence_english": "The depreciation is spread over five years.",
+    "frequency_index": 251
+  },
+  {
+    "word": "die Aktionär",
+    "english_translation": "shareholder",
+    "example_sentence_native": "Die Aktionäre erhalten eine Dividende.",
+    "example_sentence_english": "The shareholders receive a dividend.",
+    "frequency_index": 252
+  },
+  {
+    "word": "die Anschaffung",
+    "english_translation": "acquisition/purchase",
+    "example_sentence_native": "Die Anschaffung neuer Geräte ist geplant.",
+    "example_sentence_english": "The acquisition of new equipment is planned.",
+    "frequency_index": 253
+  },
+  {
+    "word": "die Arbeitszeit",
+    "english_translation": "working hours",
+    "example_sentence_native": "Die flexible Arbeitszeit ist ein Vorteil.",
+    "example_sentence_english": "Flexible working hours are an advantage.",
+    "frequency_index": 254
+  },
+  {
+    "word": "der Auftragsbestand",
+    "english_translation": "order backlog",
+    "example_sentence_native": "Der Auftragsbestand ist sehr gut.",
+    "example_sentence_english": "The order backlog is very good.",
+    "frequency_index": 255
+  },
+  {
+    "word": "die Auslandserfahrung",
+    "english_translation": "international experience",
+    "example_sentence_native": "Auslandserfahrung ist für diese Position wichtig.",
+    "example_sentence_english": "International experience is important for this position.",
+    "frequency_index": 256
+  },
+  {
+    "word": "die Befugnis",
+    "english_translation": "authority",
+    "example_sentence_native": "Er hat die Befugnis, Verträge zu unterzeichnen.",
+    "example_sentence_english": "He has the authority to sign contracts.",
+    "frequency_index": 257
+  },
+  {
+    "word": "die Beratungsfirma",
+    "english_translation": "consulting firm",
+    "example_sentence_native": "Die Beratungsfirma hat uns geholfen.",
+    "example_sentence_english": "The consulting firm helped us.",
+    "frequency_index": 258
+  },
+  {
+    "word": "die Betriebskosten",
+    "english_translation": "operating costs",
+    "example_sentence_native": "Die Betriebskosten müssen gesenkt werden.",
+    "example_sentence_english": "Operating costs need to be reduced.",
+    "frequency_index": 259
+  },
+  {
+    "word": "die Bonuszahlung",
+    "english_translation": "bonus payment",
+    "example_sentence_native": "Die Bonuszahlung erfolgt im Dezember.",
+    "example_sentence_english": "The bonus payment is made in December.",
+    "frequency_index": 260
+  },
+  {
+    "word": "die Büroausstattung",
+    "english_translation": "office equipment",
+    "example_sentence_native": "Die Büroausstattung muss erneuert werden.",
+    "example_sentence_english": "The office equipment needs to be renewed.",
+    "frequency_index": 261
+  },
+  {
+    "word": "die Datenanalyse",
+    "english_translation": "data analysis",
+    "example_sentence_native": "Die Datenanalyse zeigt interessante Trends.",
+    "example_sentence_english": "The data analysis shows interesting trends.",
+    "frequency_index": 262
+  },
+  {
+    "word": "die Dienstleistungsbranche",
+    "english_translation": "service industry",
+    "example_sentence_native": "Die Dienstleistungsbranche wächst schnell.",
+    "example_sentence_english": "The service industry is growing rapidly.",
+    "frequency_index": 263
+  },
+  {
+    "word": "die Digitalisierung",
+    "english_translation": "digitalization",
+    "example_sentence_native": "Die Digitalisierung verändert unsere Arbeitswelt.",
+    "example_sentence_english": "Digitalization is changing our working world.",
+    "frequency_index": 264
+  },
+  {
+    "word": "die Einstellung",
+    "english_translation": "hiring/attitude",
+    "example_sentence_native": "Die Einstellung neuer Mitarbeiter ist geplant.",
+    "example_sentence_english": "The hiring of new employees is planned.",
+    "frequency_index": 265
+  },
+  {
+    "word": "die Entlohnung",
+    "english_translation": "remuneration",
+    "example_sentence_native": "Die Entlohnung ist leistungsabhängig.",
+    "example_sentence_english": "The remuneration is performance-based.",
+    "frequency_index": 266
+  },
+  {
+    "word": "die Ergebnisse",
+    "english_translation": "results",
+    "example_sentence_native": "Die Ergebnisse übertreffen unsere Erwartungen.",
+    "example_sentence_english": "The results exceed our expectations.",
+    "frequency_index": 267
+  },
+  {
+    "word": "die Fachkenntnisse",
+    "english_translation": "expertise",
+    "example_sentence_native": "Ihre Fachkenntnisse sind beeindruckend.",
+    "example_sentence_english": "Your expertise is impressive.",
+    "frequency_index": 268
+  },
+  {
+    "word": "die Firmenkultur",
+    "english_translation": "corporate culture",
+    "example_sentence_native": "Die Firmenkultur ist sehr wichtig für uns.",
+    "example_sentence_english": "Corporate culture is very important to us.",
+    "frequency_index": 269
+  },
+  {
+    "word": "die Führungskraft",
+    "english_translation": "executive/manager",
+    "example_sentence_native": "Sie ist eine erfahrene Führungskraft.",
+    "example_sentence_english": "She is an experienced executive.",
+    "frequency_index": 270
+  },
+  {
+    "word": "die Gehaltserhöhung",
+    "english_translation": "salary increase",
+    "example_sentence_native": "Er hat eine Gehaltserhöhung bekommen.",
+    "example_sentence_english": "He received a salary increase.",
+    "frequency_index": 271
+  },
+  {
+    "word": "die Geschäftsbeziehung",
+    "english_translation": "business relationship",
+    "example_sentence_native": "Wir pflegen gute Geschäftsbeziehungen zu unseren Partnern.",
+    "example_sentence_english": "We maintain good business relationships with our partners.",
+    "frequency_index": 272
+  },
+  {
+    "word": "die Geschäftsidee",
+    "english_translation": "business idea",
+    "example_sentence_native": "Seine Geschäftsidee ist innovativ.",
+    "example_sentence_english": "His business idea is innovative.",
+    "frequency_index": 273
+  },
+  {
+    "word": "die Geschäftsleitung",
+    "english_translation": "management",
+    "example_sentence_native": "Die Geschäftsleitung hat eine neue Strategie entwickelt.",
+    "example_sentence_english": "The management has developed a new strategy.",
+    "frequency_index": 274
+  },
+  {
+    "word": "die Gewinnmarge",
+    "english_translation": "profit margin",
+    "example_sentence_native": "Die Gewinnmarge ist zu niedrig.",
+    "example_sentence_english": "The profit margin is too low.",
+    "frequency_index": 275
+  },
+  {
+    "word": "die Großkunde",
+    "english_translation": "major customer",
+    "example_sentence_native": "Dieser Großkunde ist sehr wichtig für uns.",
+    "example_sentence_english": "This major customer is very important for us.",
+    "frequency_index": 276
+  },
+  {
+    "word": "die Handelsbeziehungen",
+    "english_translation": "trade relations",
+    "example_sentence_native": "Die Handelsbeziehungen zwischen den Ländern sind gut.",
+    "example_sentence_english": "Trade relations between the countries are good.",
+    "frequency_index": 277
+  },
+  {
+    "word": "die Karrierechancen",
+    "english_translation": "career opportunities",
+    "example_sentence_native": "Die Karrierechancen in diesem Unternehmen sind ausgezeichnet.",
+    "example_sentence_english": "The career opportunities in this company are excellent.",
+    "frequency_index": 278
+  },
+  {
+    "word": "die Kernkompetenz",
+    "english_translation": "core competency",
+    "example_sentence_native": "Das ist unsere Kernkompetenz.",
+    "example_sentence_english": "That is our core competency.",
+    "frequency_index": 279
+  },
+  {
+    "word": "die Kostenrechnung",
+    "english_translation": "cost accounting",
+    "example_sentence_native": "Die Kostenrechnung muss genau sein.",
+    "example_sentence_english": "Cost accounting must be accurate.",
+    "frequency_index": 280
+  },
+  {
+    "word": "die Lieferkette",
+    "english_translation": "supply chain",
+    "example_sentence_native": "Die Lieferkette muss optimiert werden.",
+    "example_sentence_english": "The supply chain needs to be optimized.",
+    "frequency_index": 281
+  },
+  {
+    "word": "die Marktanalyse",
+    "english_translation": "market analysis",
+    "example_sentence_native": "Die Marktanalyse zeigt positive Trends.",
+    "example_sentence_english": "The market analysis shows positive trends.",
+    "frequency_index": 282
+  },
+  {
+    "word": "die Marktforschung",
+    "english_translation": "market research",
+    "example_sentence_native": "Marktforschung ist wichtig für neue Produkte.",
+    "example_sentence_english": "Market research is important for new products.",
+    "frequency_index": 283
+  },
+  {
+    "word": "die Mitarbeitermotivation",
+    "english_translation": "employee motivation",
+    "example_sentence_native": "Die Mitarbeitermotivation ist ein wichtiger Faktor.",
+    "example_sentence_english": "Employee motivation is an important factor.",
+    "frequency_index": 284
+  },
+  {
+    "word": "die Produktentwicklung",
+    "english_translation": "product development",
+    "example_sentence_native": "Die Produktentwicklung dauert etwa ein Jahr.",
+    "example_sentence_english": "Product development takes about a year.",
+    "frequency_index": 285
+  },
+  {
+    "word": "die Projektleitung",
+    "english_translation": "project management",
+    "example_sentence_native": "Sie hat die Projektleitung übernommen.",
+    "example_sentence_english": "She has taken over the project management.",
+    "frequency_index": 286
+  },
+  {
+    "word": "die Qualitätssicherung",
+    "english_translation": "quality assurance",
+    "example_sentence_native": "Die Qualitätssicherung ist ein wichtiger Prozess.",
+    "example_sentence_english": "Quality assurance is an important process.",
+    "frequency_index": 287
+  },
+  {
+    "word": "die Rentabilität",
+    "english_translation": "profitability",
+    "example_sentence_native": "Die Rentabilität des Unternehmens hat sich verbessert.",
+    "example_sentence_english": "The profitability of the company has improved.",
+    "frequency_index": 288
+  },
+  {
+    "word": "die Risikoanalyse",
+    "english_translation": "risk analysis",
+    "example_sentence_native": "Eine gründliche Risikoanalyse ist notwendig.",
+    "example_sentence_english": "A thorough risk analysis is necessary.",
+    "frequency_index": 289
+  },
+  {
+    "word": "die Stellenanzeige",
+    "english_translation": "job advertisement",
+    "example_sentence_native": "Die Stellenanzeige wurde online veröffentlicht.",
+    "example_sentence_english": "The job advertisement was published online.",
+    "frequency_index": 290
+  },
+  {
+    "word": "die Teamarbeit",
+    "english_translation": "teamwork",
+    "example_sentence_native": "Teamarbeit ist in unserem Unternehmen sehr wichtig.",
+    "example_sentence_english": "Teamwork is very important in our company.",
+    "frequency_index": 291
+  },
+  {
+    "word": "die Umsatzsteigerung",
+    "english_translation": "increase in sales",
+    "example_sentence_native": "Die Umsatzsteigerung beträgt 15%.",
+    "example_sentence_english": "The increase in sales is 15%.",
+    "frequency_index": 292
+  },
+  {
+    "word": "die Unternehmensberatung",
+    "english_translation": "business consulting",
+    "example_sentence_native": "Die Unternehmensberatung hat gute Vorschläge gemacht.",
+    "example_sentence_english": "The business consulting made good suggestions.",
+    "frequency_index": 293
+  },
+  {
+    "word": "die Verhandlungsfähigkeit",
+    "english_translation": "negotiation skills",
+    "example_sentence_native": "Gute Verhandlungsfähigkeiten sind wichtig.",
+    "example_sentence_english": "Good negotiation skills are important.",
+    "frequency_index": 294
+  },
+  {
+    "word": "die Wachstumsstrategie",
+    "english_translation": "growth strategy",
+    "example_sentence_native": "Unsere Wachstumsstrategie ist aggressiv.",
+    "example_sentence_english": "Our growth strategy is aggressive.",
+    "frequency_index": 295
+  },
+  {
+    "word": "die Wettbewerbsfähigkeit",
+    "english_translation": "competitiveness",
+    "example_sentence_native": "Die Wettbewerbsfähigkeit muss verbessert werden.",
+    "example_sentence_english": "Competitiveness needs to be improved.",
+    "frequency_index": 296
+  },
+  {
+    "word": "die Wirtschaftskrise",
+    "english_translation": "economic crisis",
+    "example_sentence_native": "Die Wirtschaftskrise hat viele Unternehmen betroffen.",
+    "example_sentence_english": "The economic crisis has affected many companies.",
+    "frequency_index": 297
+  },
+  {
+    "word": "die Zielgruppe",
+    "english_translation": "target group",
+    "example_sentence_native": "Unsere Zielgruppe sind junge Berufstätige.",
+    "example_sentence_english": "Our target group is young professionals.",
+    "frequency_index": 298
+  },
+  {
+    "word": "die Zulieferer",
+    "english_translation": "supplier",
+    "example_sentence_native": "Wir arbeiten mit zuverlässigen Zulieferern.",
+    "example_sentence_english": "We work with reliable suppliers.",
+    "frequency_index": 299
+  },
+  {
+    "word": "zufällig",
+    "english_translation": "random, by chance",
+    "example_sentence_native": "",
+    "example_sentence_english": "",
+    "frequency_index": 300
+  },
+  {
+    "word": "verstehen",
+    "english_translation": "to understand",
+    "example_sentence_native": "Ich verstehe die Anforderungen des Projekts.",
+    "example_sentence_english": "I understand the requirements of the project.",
+    "frequency_index": 1
+  },
+  {
+    "word": "erklären",
+    "english_translation": "to explain",
+    "example_sentence_native": "Können Sie das Konzept erklären?",
+    "example_sentence_english": "Can you explain the concept?",
+    "frequency_index": 2
+  },
+  {
+    "word": "entwickeln",
+    "english_translation": "to develop",
+    "example_sentence_native": "Wir müssen eine neue Strategie entwickeln.",
+    "example_sentence_english": "We need to develop a new strategy.",
+    "frequency_index": 3
+  },
+  {
+    "word": "erreichen",
+    "english_translation": "to achieve, reach",
+    "example_sentence_native": "Wir müssen unsere Ziele erreichen.",
+    "example_sentence_english": "We need to achieve our goals.",
+    "frequency_index": 4
+  },
+  {
+    "word": "erlauben",
+    "english_translation": "to allow, permit",
+    "example_sentence_native": "Die Vorschriften erlauben diese Geschäftspraktik nicht.",
+    "example_sentence_english": "The regulations do not allow this business practice.",
+    "frequency_index": 5
+  },
+  {
+    "word": "entstehen",
+    "english_translation": "to arise, originate",
+    "example_sentence_native": "Durch die Zusammenarbeit entstehen neue Ideen.",
+    "example_sentence_english": "New ideas arise through collaboration.",
+    "frequency_index": 6
+  },
+  {
+    "word": "bedeuten",
+    "english_translation": "to mean, signify",
+    "example_sentence_native": "Was bedeutet diese Klausel im Vertrag?",
+    "example_sentence_english": "What does this clause in the contract mean?",
+    "frequency_index": 7
+  },
+  {
+    "word": "beschreiben",
+    "english_translation": "to describe",
+    "example_sentence_native": "Bitte beschreiben Sie Ihre Berufserfahrung.",
+    "example_sentence_english": "Please describe your professional experience.",
+    "frequency_index": 8
+  },
+  {
+    "word": "entdecken",
+    "english_translation": "to discover",
+    "example_sentence_native": "Wir haben eine Marktlücke entdeckt.",
+    "example_sentence_english": "We discovered a gap in the market.",
+    "frequency_index": 9
+  },
+  {
+    "word": "verbessern",
+    "english_translation": "to improve",
+    "example_sentence_native": "Wir müssen unsere Prozesse verbessern.",
+    "example_sentence_english": "We need to improve our processes.",
+    "frequency_index": 10
+  },
+  {
+    "word": "anbieten",
+    "english_translation": "to offer",
+    "example_sentence_native": "Wir bieten unseren Kunden erstklassigen Service an.",
+    "example_sentence_english": "We offer our customers first-class service.",
+    "frequency_index": 11
+  },
+  {
+    "word": "ändern",
+    "english_translation": "to change",
+    "example_sentence_native": "Wir müssen unseren Marketingplan ändern.",
+    "example_sentence_english": "We need to change our marketing plan.",
+    "frequency_index": 12
+  },
+  {
+    "word": "anfangen",
+    "english_translation": "to begin",
+    "example_sentence_native": "Die Besprechung fängt um 9 Uhr an.",
+    "example_sentence_english": "The meeting begins at 9 o'clock.",
+    "frequency_index": 13
+  },
+  {
+    "word": "ansehen",
+    "english_translation": "to look at",
+    "example_sentence_native": "Bitte sehen Sie sich die Quartalszahlen an.",
+    "example_sentence_english": "Please look at the quarterly figures.",
+    "frequency_index": 14
+  },
+  {
+    "word": "antworten",
+    "english_translation": "to answer, reply",
+    "example_sentence_native": "Bitte antworten Sie auf die E-Mail des Kunden.",
+    "example_sentence_english": "Please reply to the customer's email.",
+    "frequency_index": 15
+  },
+  {
+    "word": "arbeiten",
+    "english_translation": "to work",
+    "example_sentence_native": "Sie arbeitet in der Finanzabteilung.",
+    "example_sentence_english": "She works in the finance department.",
+    "frequency_index": 16
+  },
+  {
+    "word": "aussehen",
+    "english_translation": "to look, appear",
+    "example_sentence_native": "Die Prognose sieht positiv aus.",
+    "example_sentence_english": "The forecast looks positive.",
+    "frequency_index": 17
+  },
+  {
+    "word": "beginnen",
+    "english_translation": "to begin, start",
+    "example_sentence_native": "Die Konferenz beginnt pünktlich.",
+    "example_sentence_english": "The conference begins on time.",
+    "frequency_index": 18
+  },
+  {
+    "word": "bekommen",
+    "english_translation": "to get",
+    "example_sentence_native": "Sie bekommen eine Gehaltserhöhung.",
+    "example_sentence_english": "You will get a salary increase.",
+    "frequency_index": 19
+  },
+  {
+    "word": "bestellen",
+    "english_translation": "to order",
+    "example_sentence_native": "Wir müssen neue Büromaterialien bestellen.",
+    "example_sentence_english": "We need to order new office supplies.",
+    "frequency_index": 20
+  },
+  {
+    "word": "besuchen",
+    "english_translation": "to visit",
+    "example_sentence_native": "Nächste Woche besuchen wir unsere Niederlassung in Berlin.",
+    "example_sentence_english": "Next week we will visit our branch in Berlin.",
+    "frequency_index": 21
+  },
+  {
+    "word": "betreffen",
+    "english_translation": "to concern, affect",
+    "example_sentence_native": "Diese Änderung betrifft alle Abteilungen.",
+    "example_sentence_english": "This change affects all departments.",
+    "frequency_index": 22
+  },
+  {
+    "word": "bieten",
+    "english_translation": "to offer",
+    "example_sentence_native": "Wir bieten wettbewerbsfähige Preise.",
+    "example_sentence_english": "We offer competitive prices.",
+    "frequency_index": 23
+  },
+  {
+    "word": "bilden",
+    "english_translation": "to form, shape",
+    "example_sentence_native": "Wir bilden ein neues Team für dieses Projekt.",
+    "example_sentence_english": "We are forming a new team for this project.",
+    "frequency_index": 24
+  },
+  {
+    "word": "bleiben",
+    "english_translation": "to stay",
+    "example_sentence_native": "Der Preis bleibt unverändert.",
+    "example_sentence_english": "The price remains unchanged.",
+    "frequency_index": 25
+  },
+  {
+    "word": "brauchen",
+    "english_translation": "to need",
+    "example_sentence_native": "Wir brauchen mehr Ressourcen für dieses Projekt.",
+    "example_sentence_english": "We need more resources for this project.",
+    "frequency_index": 26
+  },
+  {
+    "word": "bringen",
+    "english_translation": "to bring",
+    "example_sentence_native": "Diese Innovation bringt uns Wettbewerbsvorteile.",
+    "example_sentence_english": "This innovation brings us competitive advantages.",
+    "frequency_index": 27
+  },
+  {
+    "word": "danken",
+    "english_translation": "to thank",
+    "example_sentence_native": "Ich danke Ihnen für Ihre Zusammenarbeit.",
+    "example_sentence_english": "I thank you for your cooperation.",
+    "frequency_index": 28
+  },
+  {
+    "word": "denken",
+    "english_translation": "to think",
+    "example_sentence_native": "Was denken Sie über diesen Vorschlag?",
+    "example_sentence_english": "What do you think about this proposal.",
+    "frequency_index": 29
+  },
+  {
+    "word": "ergeben",
+    "english_translation": "to yield, result in",
+    "example_sentence_native": "Die Analyse ergab interessante Erkenntnisse.",
+    "example_sentence_english": "The analysis yielded interesting insights.",
+    "frequency_index": 30
+  },
+  {
+    "word": "erinnern",
+    "english_translation": "to recall, remember",
+    "example_sentence_native": "Ich erinnere Sie an den Abgabetermin.",
+    "example_sentence_english": "I remind you of the deadline.",
+    "frequency_index": 31
+  },
+  {
+    "word": "erkennen",
+    "english_translation": "to recognize, detect",
+    "example_sentence_native": "Wir müssen Markttrends frühzeitig erkennen.",
+    "example_sentence_english": "We need to recognize market trends early.",
+    "frequency_index": 32
+  },
+  {
+    "word": "erscheinen",
+    "english_translation": "to appear",
+    "example_sentence_native": "Der Jahresbericht erscheint nächste Woche.",
+    "example_sentence_english": "The annual report will appear next week.",
+    "frequency_index": 33
+  },
+  {
+    "word": "erwarten",
+    "english_translation": "to expect, await",
+    "example_sentence_native": "Wir erwarten eine Steigerung des Umsatzes.",
+    "example_sentence_english": "We expect an increase in sales.",
+    "frequency_index": 34
+  },
+  {
+    "word": "führen",
+    "english_translation": "to lead",
+    "example_sentence_native": "Sie führt ein Team von 20 Mitarbeitern.",
+    "example_sentence_english": "She leads a team of 20 employees.",
+    "frequency_index": 35
+  },
+  {
+    "word": "geben",
+    "english_translation": "to give",
+    "example_sentence_native": "Können Sie mir Feedback zu meiner Präsentation geben?",
+    "example_sentence_english": "Can you give me feedback on my presentation?",
+    "frequency_index": 36
+  },
+  {
+    "word": "gehen",
+    "english_translation": "to go",
+    "example_sentence_native": "Die Verhandlungen gehen gut voran.",
+    "example_sentence_english": "The negotiations are going well.",
+    "frequency_index": 37
+  },
+  {
+    "word": "gewinnen",
+    "english_translation": "to win",
+    "example_sentence_native": "Wir müssen neue Kunden gewinnen.",
+    "example_sentence_english": "We need to win new customers.",
+    "frequency_index": 38
+  },
+  {
+    "word": "glauben",
+    "english_translation": "to believe",
+    "example_sentence_native": "Ich glaube an das Potenzial dieses Projekts.",
+    "example_sentence_english": "I believe in the potential of this project.",
+    "frequency_index": 39
+  },
+  {
+    "word": "halten",
+    "english_translation": "to hold",
+    "example_sentence_native": "Wir halten die Preise stabil.",
+    "example_sentence_english": "We are keeping the prices stable.",
+    "frequency_index": 40
+  },
+  {
+    "word": "handeln",
+    "english_translation": "to act, trade",
+    "example_sentence_native": "Wir handeln mit verschiedenen Produkten.",
+    "example_sentence_english": "We trade in various products.",
+    "frequency_index": 41
+  },
+  {
+    "word": "helfen",
+    "english_translation": "to help",
+    "example_sentence_native": "Diese Maßnahmen helfen, Kosten zu sparen.",
+    "example_sentence_english": "These measures help to save costs.",
+    "frequency_index": 42
+  },
+  {
+    "word": "hören",
+    "english_translation": "to hear, listen",
+    "example_sentence_native": "Wir müssen auf die Bedürfnisse unserer Kunden hören.",
+    "example_sentence_english": "We need to listen to the needs of our customers.",
+    "frequency_index": 43
+  },
+  {
+    "word": "informieren",
+    "english_translation": "to inform",
+    "example_sentence_native": "Bitte informieren Sie das Team über die Änderungen.",
+    "example_sentence_english": "Please inform the team about the changes.",
+    "frequency_index": 44
+  },
+  {
+    "word": "investieren",
+    "english_translation": "to invest",
+    "example_sentence_native": "Wir investieren in neue Technologien.",
+    "example_sentence_english": "We are investing in new technologies.",
+    "frequency_index": 45
+  },
+  {
+    "word": "kaufen",
+    "english_translation": "to buy",
+    "example_sentence_native": "Wir kaufen neue Ausrüstung für das Büro.",
+    "example_sentence_english": "We are buying new equipment for the office.",
+    "frequency_index": 46
+  },
+  {
+    "word": "kommunizieren",
+    "english_translation": "to communicate",
+    "example_sentence_native": "Wir müssen klar kommunizieren.",
+    "example_sentence_english": "We need to communicate clearly.",
+    "frequency_index": 47
+  },
+  {
+    "word": "kontrollieren",
+    "english_translation": "to control, check",
+    "example_sentence_native": "Bitte kontrollieren Sie die Zahlen.",
+    "example_sentence_english": "Please check the figures.",
+    "frequency_index": 48
+  },
+  {
+    "word": "kooperieren",
+    "english_translation": "to cooperate",
+    "example_sentence_native": "Wir kooperieren mit verschiedenen Partnern.",
+    "example_sentence_english": "We cooperate with various partners.",
+    "frequency_index": 49
+  },
+  {
+    "word": "koordinieren",
+    "english_translation": "to coordinate",
+    "example_sentence_native": "Sie koordiniert das Projekt.",
+    "example_sentence_english": "She coordinates the project.",
+    "frequency_index": 50
+  },
+  {
+    "word": "kündigen",
+    "english_translation": "to give notice, terminate",
+    "example_sentence_native": "Er hat seinen Vertrag gekündigt.",
+    "example_sentence_english": "He has terminated his contract.",
+    "frequency_index": 51
+  },
+  {
+    "word": "leiten",
+    "english_translation": "to lead, manage",
+    "example_sentence_native": "Sie leitet die Marketingabteilung.",
+    "example_sentence_english": "She manages the marketing department.",
+    "frequency_index": 52
+  },
+  {
+    "word": "liefern",
+    "english_translation": "to deliver",
+    "example_sentence_native": "Wir liefern pünktlich.",
+    "example_sentence_english": "We deliver on time.",
+    "frequency_index": 53
+  },
+  {
+    "word": "managen",
+    "english_translation": "to manage",
+    "example_sentence_native": "Er managt das Team erfolgreich.",
+    "example_sentence_english": "He manages the team successfully.",
+    "frequency_index": 54
+  },
+  {
+    "word": "melden",
+    "english_translation": "to report",
+    "example_sentence_native": "Bitte melden Sie alle Probleme sofort.",
+    "example_sentence_english": "Please report all problems immediately.",
+    "frequency_index": 55
+  },
+  {
+    "word": "mitteilen",
+    "english_translation": "to inform, communicate",
+    "example_sentence_native": "Ich muss Ihnen etwas Wichtiges mitteilen.",
+    "example_sentence_english": "I need to inform you about something important.",
+    "frequency_index": 56
+  },
+  {
+    "word": "motivieren",
+    "english_translation": "to motivate",
+    "example_sentence_native": "Ein guter Chef motiviert sein Team.",
+    "example_sentence_english": "A good boss motivates his team.",
+    "frequency_index": 57
+  },
+  {
+    "word": "nutzen",
+    "english_translation": "to use, utilize",
+    "example_sentence_native": "Wir nutzen alle verfügbaren Ressourcen.",
+    "example_sentence_english": "We utilize all available resources.",
+    "frequency_index": 58
+  },
+  {
+    "word": "optimieren",
+    "english_translation": "to optimize",
+    "example_sentence_native": "Wir müssen unsere Prozesse optimieren.",
+    "example_sentence_english": "We need to optimize our processes.",
+    "frequency_index": 59
+  },
+  {
+    "word": "organisieren",
+    "english_translation": "to organize",
+    "example_sentence_native": "Sie organisiert die Konferenz.",
+    "example_sentence_english": "She organizes the conference.",
+    "frequency_index": 60
+  },
+  {
+    "word": "planen",
+    "english_translation": "to plan",
+    "example_sentence_native": "Wir planen die nächste Marketingkampagne.",
+    "example_sentence_english": "We are planning the next marketing campaign.",
+    "frequency_index": 61
+  },
+  {
+    "word": "präsentieren",
+    "english_translation": "to present",
+    "example_sentence_native": "Er präsentiert die Ergebnisse morgen.",
+    "example_sentence_english": "He will present the results tomorrow.",
+    "frequency_index": 62
+  },
+  {
+    "word": "produzieren",
+    "english_translation": "to produce",
+    "example_sentence_native": "Wir produzieren umweltfreundlich.",
+    "example_sentence_english": "We produce in an environmentally friendly way.",
+    "frequency_index": 63
+  },
+  {
+    "word": "profitieren",
+    "english_translation": "to profit, benefit",
+    "example_sentence_native": "Alle Beteiligten profitieren von dieser Zusammenarbeit.",
+    "example_sentence_english": "All parties benefit from this cooperation.",
+    "frequency_index": 64
+  },
+  {
+    "word": "prüfen",
+    "english_translation": "to check, examine",
+    "example_sentence_native": "Bitte prüfen Sie den Vertrag sorgfältig.",
+    "example_sentence_english": "Please examine the contract carefully.",
+    "frequency_index": 65
+  },
+  {
+    "word": "realisieren",
+    "english_translation": "to realize, implement",
+    "example_sentence_native": "Wir realisieren das Projekt in drei Phasen.",
+    "example_sentence_english": "We implement the project in three phases.",
+    "frequency_index": 66
+  },
+  {
+    "word": "rechnen",
+    "english_translation": "to calculate, expect",
+    "example_sentence_native": "Wir rechnen mit steigenden Umsätzen.",
+    "example_sentence_english": "We expect increasing sales.",
+    "frequency_index": 67
+  },
+  {
+    "word": "reduzieren",
+    "english_translation": "to reduce",
+    "example_sentence_native": "Wir müssen die Kosten reduzieren.",
+    "example_sentence_english": "We need to reduce costs.",
+    "frequency_index": 68
+  },
+  {
+    "word": "repräsentieren",
+    "english_translation": "to represent",
+    "example_sentence_native": "Sie repräsentiert unser Unternehmen auf der Messe.",
+    "example_sentence_english": "She represents our company at the trade fair.",
+    "frequency_index": 69
+  },
+  {
+    "word": "reservieren",
+    "english_translation": "to reserve",
+    "example_sentence_native": "Ich habe einen Konferenzraum reserviert.",
+    "example_sentence_english": "I have reserved a conference room.",
+    "frequency_index": 70
+  },
+  {
+    "word": "schätzen",
+    "english_translation": "to estimate, appreciate",
+    "example_sentence_native": "Wir schätzen Ihre Arbeit sehr.",
+    "example_sentence_english": "We greatly appreciate your work.",
+    "frequency_index": 71
+  },
+  {
+    "word": "schulen",
+    "english_translation": "to train",
+    "example_sentence_native": "Wir schulen unsere Mitarbeiter regelmäßig.",
+    "example_sentence_english": "We regularly train our employees.",
+    "frequency_index": 72
+  },
+  {
+    "word": "sichern",
+    "english_translation": "to secure, ensure",
+    "example_sentence_native": "Diese Maßnahmen sichern unsere Qualitätsstandards.",
+    "example_sentence_english": "These measures ensure our quality standards.",
+    "frequency_index": 73
+  },
+  {
+    "word": "spezialisieren",
+    "english_translation": "to specialize",
+    "example_sentence_native": "Unser Unternehmen spezialisiert sich auf Datenanalyse.",
+    "example_sentence_english": "Our company specializes in data analysis.",
+    "frequency_index": 74
+  },
+  {
+    "word": "sparen",
+    "english_translation": "to save",
+    "example_sentence_native": "Diese Maßnahme spart Zeit und Geld.",
+    "example_sentence_english": "This measure saves time and money.",
+    "frequency_index": 75
+  },
+  {
+    "word": "steigern",
+    "english_translation": "to increase",
+    "example_sentence_native": "Wir müssen die Produktivität steigern.",
+    "example_sentence_english": "We need to increase productivity.",
+    "frequency_index": 76
+  },
+  {
+    "word": "steuern",
+    "english_translation": "to steer, control",
+    "example_sentence_native": "Er steuert das Projekt erfolgreich.",
+    "example_sentence_english": "He successfully steers the project.",
+    "frequency_index": 77
+  },
+  {
+    "word": "strukturieren",
+    "english_translation": "to structure",
+    "example_sentence_native": "Wir müssen unsere Arbeit besser strukturieren.",
+    "example_sentence_english": "We need to structure our work better.",
+    "frequency_index": 78
+  },
+  {
+    "word": "testen",
+    "english_translation": "to test",
+    "example_sentence_native": "Wir testen das neue Produkt gründlich.",
+    "example_sentence_english": "We thoroughly test the new product.",
+    "frequency_index": 79
+  },
+  {
+    "word": "überprüfen",
+    "english_translation": "to check, verify",
+    "example_sentence_native": "Bitte überprüfen Sie die Daten.",
+    "example_sentence_english": "Please verify the data.",
+    "frequency_index": 80
+  },
+  {
+    "word": "überzeugen",
+    "english_translation": "to convince",
+    "example_sentence_native": "Seine Argumente haben den Kunden überzeugt.",
+    "example_sentence_english": "His arguments convinced the customer.",
+    "frequency_index": 81
+  },
+  {
+    "word": "umsetzen",
+    "english_translation": "to implement",
+    "example_sentence_native": "Wir setzen die neue Strategie sofort um.",
+    "example_sentence_english": "We are implementing the new strategy immediately.",
+    "frequency_index": 82
+  },
+  {
+    "word": "unterstützen",
+    "english_translation": "to support",
+    "example_sentence_native": "Wir unterstützen unsere Kunden bei allen Fragen.",
+    "example_sentence_english": "We support our customers with all questions.",
+    "frequency_index": 83
+  },
+  {
+    "word": "verändern",
+    "english_translation": "to change, alter",
+    "example_sentence_native": "Wir müssen unsere Arbeitsweise verändern.",
+    "example_sentence_english": "We need to change our way of working.",
+    "frequency_index": 84
+  },
+  {
+    "word": "verantworten",
+    "english_translation": "to be responsible for",
+    "example_sentence_native": "Sie verantwortet das gesamte Projekt.",
+    "example_sentence_english": "She is responsible for the entire project.",
+    "frequency_index": 85
+  },
+  {
+    "word": "vereinbaren",
+    "english_translation": "to agree upon, arrange",
+    "example_sentence_native": "Können wir einen Termin vereinbaren?",
+    "example_sentence_english": "Can we arrange an appointment?",
+    "frequency_index": 86
+  },
+  {
+    "word": "vergleichen",
+    "english_translation": "to compare",
+    "example_sentence_native": "Bitte vergleichen Sie die verschiedenen Angebote.",
+    "example_sentence_english": "Please compare the different offers.",
+    "frequency_index": 87
+  },
+  {
+    "word": "verhandeln",
+    "english_translation": "to negotiate",
+    "example_sentence_native": "Wir verhandeln über bessere Konditionen.",
+    "example_sentence_english": "We are negotiating better terms.",
+    "frequency_index": 88
+  },
+  {
+    "word": "verkaufen",
+    "english_translation": "to sell",
+    "example_sentence_native": "Wir verkaufen unsere Produkte weltweit.",
+    "example_sentence_english": "We sell our products worldwide.",
+    "frequency_index": 89
+  },
+  {
+    "word": "verlängern",
+    "english_translation": "to extend, prolong",
+    "example_sentence_native": "Wir möchten den Vertrag verlängern.",
+    "example_sentence_english": "We would like to extend the contract.",
+    "frequency_index": 90
+  },
+  {
+    "word": "vermeiden",
+    "english_translation": "to avoid",
+    "example_sentence_native": "Wir müssen Fehler vermeiden.",
+    "example_sentence_english": "We must avoid mistakes.",
+    "frequency_index": 91
+  },
+  {
+    "word": "vermitteln",
+    "english_translation": "to mediate, convey",
+    "example_sentence_native": "Sie vermittelt zwischen den Abteilungen.",
+    "example_sentence_english": "She mediates between the departments.",
+    "frequency_index": 92
+  },
+  {
+    "word": "veröffentlichen",
+    "english_translation": "to publish",
+    "example_sentence_native": "Wir veröffentlichen die Ergebnisse nächste Woche.",
+    "example_sentence_english": "We will publish the results next week.",
+    "frequency_index": 93
+  },
+  {
+    "word": "verschieben",
+    "english_translation": "to postpone",
+    "example_sentence_native": "Wir müssen das Meeting verschieben.",
+    "example_sentence_english": "We need to postpone the meeting.",
+    "frequency_index": 94
+  },
+  {
+    "word": "verstärken",
+    "english_translation": "to strengthen, reinforce",
+    "example_sentence_native": "Wir verstärken unser Team mit neuen Mitarbeitern.",
+    "example_sentence_english": "We are strengthening our team with new employees.",
+    "frequency_index": 95
+  },
+  {
+    "word": "vertreten",
+    "english_translation": "to represent",
+    "example_sentence_native": "Er vertritt die Firma bei Verhandlungen.",
+    "example_sentence_english": "He represents the company in negotiations.",
+    "frequency_index": 96
+  },
+  {
+    "word": "verwalten",
+    "english_translation": "to manage, administer",
+    "example_sentence_native": "Sie verwaltet das Budget.",
+    "example_sentence_english": "She manages the budget.",
+    "frequency_index": 97
+  },
+  {
+    "word": "verwenden",
+    "english_translation": "to use",
+    "example_sentence_native": "Wir verwenden modernste Technologie.",
+    "example_sentence_english": "We use the most modern technology.",
+    "frequency_index": 98
+  },
+  {
+    "word": "vorschlagen",
+    "english_translation": "to suggest, propose",
+    "example_sentence_native": "Ich schlage eine alternative Lösung vor.",
+    "example_sentence_english": "I propose an alternative solution.",
+    "frequency_index": 99
+  },
+  {
+    "word": "wachsen",
+    "english_translation": "to grow",
+    "example_sentence_native": "Unser Unternehmen wächst schnell.",
+    "example_sentence_english": "Our company is growing rapidly.",
+    "frequency_index": 100
+  },
+  {
+    "word": "wichtig",
+    "english_translation": "important",
+    "example_sentence_native": "Das ist ein wichtiger Geschäftstermin.",
+    "example_sentence_english": "This is an important business appointment.",
+    "frequency_index": 1
+  },
+  {
+    "word": "möglich",
+    "english_translation": "possible",
+    "example_sentence_native": "Ist es möglich, den Liefertermin zu verschieben?",
+    "example_sentence_english": "Is it possible to postpone the delivery date?",
+    "frequency_index": 2
+  },
+  {
+    "word": "verantwortlich",
+    "english_translation": "responsible",
+    "example_sentence_native": "Sie ist verantwortlich für das Marketing.",
+    "example_sentence_english": "She is responsible for marketing.",
+    "frequency_index": 3
+  },
+  {
+    "word": "erfolgreich",
+    "english_translation": "successful",
+    "example_sentence_native": "Das war ein erfolgreiches Geschäftsjahr.",
+    "example_sentence_english": "That was a successful business year.",
+    "frequency_index": 4
+  },
+  {
+    "word": "zufrieden",
+    "english_translation": "satisfied, content",
+    "example_sentence_native": "Die Kunden sind mit dem Service zufrieden.",
+    "example_sentence_english": "The customers are satisfied with the service.",
+    "frequency_index": 5
+  },
+  {
+    "word": "unabhängig",
+    "english_translation": "independent",
+    "example_sentence_native": "Wir brauchen eine unabhängige Bewertung.",
+    "example_sentence_english": "We need an independent assessment.",
+    "frequency_index": 6
+  },
+  {
+    "word": "kompliziert",
+    "english_translation": "complicated",
+    "example_sentence_native": "Der Vertrag ist sehr kompliziert.",
+    "example_sentence_english": "The contract is very complicated.",
+    "frequency_index": 7
+  },
+  {
+    "word": "verfügbar",
+    "english_translation": "available",
+    "example_sentence_native": "Sind die Ressourcen verfügbar?",
+    "example_sentence_english": "Are the resources available?",
+    "frequency_index": 8
+  },
+  {
+    "word": "notwendig",
+    "english_translation": "necessary",
+    "example_sentence_native": "Diese Änderungen sind notwendig für den Erfolg.",
+    "example_sentence_english": "These changes are necessary for success.",
+    "frequency_index": 9
+  },
+  {
+    "word": "zufällig",
+    "english_translation": "random, by chance",
+    "example_sentence_native": "Das war keine zufällige Entscheidung.",
+    "example_sentence_english": "That was not a random decision.",
+    "frequency_index": 10
+  },
+  {
+    "word": "ähnlich",
+    "english_translation": "similar",
+    "example_sentence_native": "Unsere Produkte sind ähnlich, aber nicht identisch.",
+    "example_sentence_english": "Our products are similar, but not identical.",
+    "frequency_index": 11
+  },
+  {
+    "word": "angenehm",
+    "english_translation": "enjoyable, pleasant",
+    "example_sentence_native": "Das Arbeitsklima ist sehr angenehm.",
+    "example_sentence_english": "The working atmosphere is very pleasant.",
+    "frequency_index": 12
+  },
+  {
+    "word": "bekannt",
+    "english_translation": "known, famous",
+    "example_sentence_native": "Unsere Marke ist weltweit bekannt.",
+    "example_sentence_english": "Our brand is known worldwide.",
+    "frequency_index": 13
+  },
+  {
+    "word": "bestimmt",
+    "english_translation": "specific, definite, certain",
+    "example_sentence_native": "Wir brauchen bestimmte Qualifikationen für diese Stelle.",
+    "example_sentence_english": "We need specific qualifications for this position.",
+    "frequency_index": 14
+  },
+  {
+    "word": "deutlich",
+    "english_translation": "clear, distinct, obvious",
+    "example_sentence_native": "Die Vorteile sind deutlich erkennbar.",
+    "example_sentence_english": "The advantages are clearly visible.",
+    "frequency_index": 15
+  },
+  {
+    "word": "direkt",
+    "english_translation": "direct, straight",
+    "example_sentence_native": "Wir bevorzugen direkte Kommunikation.",
+    "example_sentence_english": "We prefer direct communication.",
+    "frequency_index": 16
+  },
+  {
+    "word": "ehrlich",
+    "english_translation": "honest",
+    "example_sentence_native": "Ehrliches Feedback ist wichtig für unsere Entwicklung.",
+    "example_sentence_english": "Honest feedback is important for our development.",
+    "frequency_index": 17
+  },
+  {
+    "word": "effizient",
+    "english_translation": "efficient",
+    "example_sentence_native": "Wir suchen nach effizienten Lösungen.",
+    "example_sentence_english": "We are looking for efficient solutions.",
+    "frequency_index": 18
+  },
+  {
+    "word": "erfahren",
+    "english_translation": "experienced",
+    "example_sentence_native": "Sie ist eine erfahrene Managerin.",
+    "example_sentence_english": "She is an experienced manager.",
+    "frequency_index": 19
+  },
+  {
+    "word": "flexibel",
+    "english_translation": "flexible",
+    "example_sentence_native": "Unsere Arbeitszeiten sind flexibel.",
+    "example_sentence_english": "Our working hours are flexible.",
+    "frequency_index": 20
+  },
+  {
+    "word": "freundlich",
+    "english_translation": "friendly",
+    "example_sentence_native": "Ein freundlicher Umgang mit Kunden ist wichtig.",
+    "example_sentence_english": "A friendly approach to customers is important.",
+    "frequency_index": 21
+  },
+  {
+    "word": "genau",
+    "english_translation": "exact, accurate, precise",
+    "example_sentence_native": "Wir brauchen genaue Zahlen für die Präsentation.",
+    "example_sentence_english": "We need exact figures for the presentation.",
+    "frequency_index": 22
+  },
+  {
+    "word": "geschickt",
+    "english_translation": "clever, skillful, adept",
+    "example_sentence_native": "Er ist ein geschickter Verhandlungsführer.",
+    "example_sentence_english": "He is a skillful negotiator.",
+    "frequency_index": 23
+  },
+  {
+    "word": "glücklich",
+    "english_translation": "happy",
+    "example_sentence_native": "Wir sind glücklich über den Vertragsabschluss.",
+    "example_sentence_english": "We are happy about the contract conclusion.",
+    "frequency_index": 24
+  },
+  {
+    "word": "gut",
+    "english_translation": "good",
+    "example_sentence_native": "Die Quartalszahlen sind gut.",
+    "example_sentence_english": "The quarterly figures are good.",
+    "frequency_index": 25
+  },
+  {
+    "word": "höflich",
+    "english_translation": "polite",
+    "example_sentence_native": "Höfliche Kommunikation ist ein Muss.",
+    "example_sentence_english": "Polite communication is a must.",
+    "frequency_index": 26
+  },
+  {
+    "word": "interessant",
+    "english_translation": "interesting",
+    "example_sentence_native": "Das ist ein interessantes Angebot.",
+    "example_sentence_english": "That is an interesting offer.",
+    "frequency_index": 27
+  },
+  {
+    "word": "klar",
+    "english_translation": "clear",
+    "example_sentence_native": "Die Anweisungen müssen klar sein.",
+    "example_sentence_english": "The instructions must be clear.",
+    "frequency_index": 28
+  },
+  {
+    "word": "kompetent",
+    "english_translation": "competent",
+    "example_sentence_native": "Sie ist eine kompetente Beraterin.",
+    "example_sentence_english": "She is a competent consultant.",
+    "frequency_index": 29
+  },
+  {
+    "word": "kreativ",
+    "english_translation": "creative",
+    "example_sentence_native": "Wir brauchen kreative Lösungen für dieses Problem.",
+    "example_sentence_english": "We need creative solutions for this problem.",
+    "frequency_index": 30
+  },
+  {
+    "word": "langfristig",
+    "english_translation": "long-term",
+    "example_sentence_native": "Wir verfolgen eine langfristige Strategie.",
+    "example_sentence_english": "We pursue a long-term strategy.",
+    "frequency_index": 31
+  },
+  {
+    "word": "nützlich",
+    "english_translation": "useful",
+    "example_sentence_native": "Diese Software ist sehr nützlich für unser Team.",
+    "example_sentence_english": "This software is very useful for our team.",
+    "frequency_index": 32
+  },
+  {
+    "word": "offen",
+    "english_translation": "open, open-minded",
+    "example_sentence_native": "Wir sind offen für neue Ideen.",
+    "example_sentence_english": "We are open to new ideas.",
+    "frequency_index": 33
+  },
+  {
+    "word": "öffentlich",
+    "english_translation": "public",
+    "example_sentence_native": "Das ist eine öffentliche Ausschreibung.",
+    "example_sentence_english": "This is a public tender.",
+    "frequency_index": 34
+  },
+  {
+    "word": "praktisch",
+    "english_translation": "practical, handy, useful",
+    "example_sentence_native": "Diese Lösung ist sehr praktisch.",
+    "example_sentence_english": "This solution is very practical.",
+    "frequency_index": 35
+  },
+  {
+    "word": "pünktlich",
+    "english_translation": "punctual, prompt, on time",
+    "example_sentence_native": "Pünktliche Lieferung ist uns wichtig.",
+    "example_sentence_english": "Punctual delivery is important to us.",
+    "frequency_index": 36
+  },
+  {
+    "word": "relevant",
+    "english_translation": "relevant",
+    "example_sentence_native": "Diese Information ist für unsere Entscheidung relevant.",
+    "example_sentence_english": "This information is relevant for our decision.",
+    "frequency_index": 37
+  },
+  {
+    "word": "aktuell",
+    "english_translation": "current, up-to-date",
+    "example_sentence_native": "Wir brauchen aktuelle Marktdaten.",
+    "example_sentence_english": "We need current market data.",
+    "frequency_index": 38
+  },
+  {
+    "word": "attraktiv",
+    "english_translation": "attractive",
+    "example_sentence_native": "Das ist ein attraktives Angebot.",
+    "example_sentence_english": "That is an attractive offer.",
+    "frequency_index": 39
+  },
+  {
+    "word": "beruflich",
+    "english_translation": "professional, career-related",
+    "example_sentence_native": "Seine berufliche Entwicklung ist beeindruckend.",
+    "example_sentence_english": "His professional development is impressive.",
+    "frequency_index": 40
+  },
+  {
+    "word": "digital",
+    "english_translation": "digital",
+    "example_sentence_native": "Die digitale Transformation ist wichtig für unser Unternehmen.",
+    "example_sentence_english": "Digital transformation is important for our company.",
+    "frequency_index": 41
+  },
+  {
+    "word": "dynamisch",
+    "english_translation": "dynamic",
+    "example_sentence_native": "Wir suchen nach dynamischen Mitarbeitern.",
+    "example_sentence_english": "We are looking for dynamic employees.",
+    "frequency_index": 42
+  },
+  {
+    "word": "effektiv",
+    "english_translation": "effective",
+    "example_sentence_native": "Diese Methode ist sehr effektiv.",
+    "example_sentence_english": "This method is very effective.",
+    "frequency_index": 43
+  },
+  {
+    "word": "einzigartig",
+    "english_translation": "unique",
+    "example_sentence_native": "Unser Produkt hat einzigartige Eigenschaften.",
+    "example_sentence_english": "Our product has unique features.",
+    "frequency_index": 44
+  },
+  {
+    "word": "erforderlich",
+    "english_translation": "necessary, required",
+    "example_sentence_native": "Diese Qualifikationen sind für die Stelle erforderlich.",
+    "example_sentence_english": "These qualifications are required for the position.",
+    "frequency_index": 45
+  },
+  {
+    "word": "erheblich",
+    "english_translation": "considerable, significant",
+    "example_sentence_native": "Die Kosten sind erheblich gestiegen.",
+    "example_sentence_english": "The costs have increased significantly.",
+    "frequency_index": 46
+  },
+  {
+    "word": "finanziell",
+    "english_translation": "financial",
+    "example_sentence_native": "Die finanzielle Lage des Unternehmens ist stabil.",
+    "example_sentence_english": "The financial situation of the company is stable.",
+    "frequency_index": 47
+  },
+  {
+    "word": "führend",
+    "english_translation": "leading",
+    "example_sentence_native": "Wir sind führend in diesem Markt.",
+    "example_sentence_english": "We are leading in this market.",
+    "frequency_index": 48
+  },
+  {
+    "word": "gemeinsam",
+    "english_translation": "together, joint",
+    "example_sentence_native": "Wir arbeiten gemeinsam an diesem Projekt.",
+    "example_sentence_english": "We are working together on this project.",
+    "frequency_index": 49
+  },
+  {
+    "word": "global",
+    "english_translation": "global",
+    "example_sentence_native": "Wir agieren auf dem globalen Markt.",
+    "example_sentence_english": "We operate in the global market.",
+    "frequency_index": 50
+  },
+  {
+    "word": "günstig",
+    "english_translation": "favorable, affordable",
+    "example_sentence_native": "Das sind günstige Bedingungen.",
+    "example_sentence_english": "These are favorable conditions.",
+    "frequency_index": 51
+  },
+  {
+    "word": "hervorragend",
+    "english_translation": "excellent",
+    "example_sentence_native": "Sie leistet hervorragende Arbeit.",
+    "example_sentence_english": "She does excellent work.",
+    "frequency_index": 52
+  },
+  {
+    "word": "innovativ",
+    "english_translation": "innovative",
+    "example_sentence_native": "Wir entwickeln innovative Lösungen.",
+    "example_sentence_english": "We develop innovative solutions.",
+    "frequency_index": 53
+  },
+  {
+    "word": "international",
+    "english_translation": "international",
+    "example_sentence_native": "Wir haben internationale Kunden.",
+    "example_sentence_english": "We have international customers.",
+    "frequency_index": 54
+  },
+  {
+    "word": "jährlich",
+    "english_translation": "annual, yearly",
+    "example_sentence_native": "Der jährliche Umsatz ist gestiegen.",
+    "example_sentence_english": "The annual turnover has increased.",
+    "frequency_index": 55
+  },
+  {
+    "word": "kommerziell",
+    "english_translation": "commercial",
+    "example_sentence_native": "Das ist ein kommerzielles Projekt.",
+    "example_sentence_english": "This is a commercial project.",
+    "frequency_index": 56
+  },
+  {
+    "word": "konkurrenzfähig",
+    "english_translation": "competitive",
+    "example_sentence_native": "Unsere Preise sind konkurrenzfähig.",
+    "example_sentence_english": "Our prices are competitive.",
+    "frequency_index": 57
+  },
+  {
+    "word": "kontinuierlich",
+    "english_translation": "continuous",
+    "example_sentence_native": "Wir streben nach kontinuierlicher Verbesserung.",
+    "example_sentence_english": "We strive for continuous improvement.",
+    "frequency_index": 58
+  },
+  {
+    "word": "kostengünstig",
+    "english_translation": "cost-effective",
+    "example_sentence_native": "Wir suchen nach kostengünstigen Lösungen.",
+    "example_sentence_english": "We are looking for cost-effective solutions.",
+    "frequency_index": 59
+  },
+  {
+    "word": "kundenorientiert",
+    "english_translation": "customer-oriented",
+    "example_sentence_native": "Unser Service ist kundenorientiert.",
+    "example_sentence_english": "Our service is customer-oriented.",
+    "frequency_index": 60
+  },
+  {
+    "word": "leistungsfähig",
+    "english_translation": "efficient, high-performance",
+    "example_sentence_native": "Das ist ein leistungsfähiges Team.",
+    "example_sentence_english": "This is a high-performance team.",
+    "frequency_index": 61
+  },
+  {
+    "word": "lokal",
+    "english_translation": "local",
+    "example_sentence_native": "Wir unterstützen lokale Unternehmen.",
+    "example_sentence_english": "We support local businesses.",
+    "frequency_index": 62
+  },
+  {
+    "word": "lukrativ",
+    "english_translation": "lucrative",
+    "example_sentence_native": "Das ist ein lukratives Angebot.",
+    "example_sentence_english": "This is a lucrative offer.",
+    "frequency_index": 63
+  },
+  {
+    "word": "nachhaltig",
+    "english_translation": "sustainable",
+    "example_sentence_native": "Wir setzen auf nachhaltige Entwicklung.",
+    "example_sentence_english": "We focus on sustainable development.",
+    "frequency_index": 64
+  },
+  {
+    "word": "optimal",
+    "english_translation": "optimal",
+    "example_sentence_native": "Das ist die optimale Lösung für unser Problem.",
+    "example_sentence_english": "This is the optimal solution for our problem.",
+    "frequency_index": 65
+  },
+  {
+    "word": "professionell",
+    "english_translation": "professional",
+    "example_sentence_native": "Sein Auftreten ist sehr professionell.",
+    "example_sentence_english": "His demeanor is very professional.",
+    "frequency_index": 66
+  },
+  {
+    "word": "profitabel",
+    "english_translation": "profitable",
+    "example_sentence_native": "Das Geschäft ist profitabel.",
+    "example_sentence_english": "The business is profitable.",
+    "frequency_index": 67
+  },
+  {
+    "word": "qualifiziert",
+    "english_translation": "qualified",
+    "example_sentence_native": "Wir suchen qualifizierte Mitarbeiter.",
+    "example_sentence_english": "We are looking for qualified employees.",
+    "frequency_index": 68
+  },
+  {
+    "word": "realistisch",
+    "english_translation": "realistic",
+    "example_sentence_native": "Das sind realistische Ziele.",
+    "example_sentence_english": "These are realistic goals.",
+    "frequency_index": 69
+  },
+  {
+    "word": "rentabel",
+    "english_translation": "profitable, cost-effective",
+    "example_sentence_native": "Diese Investition ist rentabel.",
+    "example_sentence_english": "This investment is profitable.",
+    "frequency_index": 70
+  },
+  {
+    "word": "schnell",
+    "english_translation": "fast, quick",
+    "example_sentence_native": "Wir bieten schnellen Service.",
+    "example_sentence_english": "We offer fast service.",
+    "frequency_index": 71
+  },
+  {
+    "word": "seriös",
+    "english_translation": "serious, reputable",
+    "example_sentence_native": "Das ist ein seriöses Unternehmen.",
+    "example_sentence_english": "This is a reputable company.",
+    "frequency_index": 72
+  },
+  {
+    "word": "sicher",
+    "english_translation": "safe, secure",
+    "example_sentence_native": "Das ist eine sichere Investition.",
+    "example_sentence_english": "This is a safe investment.",
+    "frequency_index": 73
+  },
+  {
+    "word": "solide",
+    "english_translation": "solid",
+    "example_sentence_native": "Das Unternehmen steht auf solider finanzieller Basis.",
+    "example_sentence_english": "The company stands on a solid financial basis.",
+    "frequency_index": 74
+  },
+  {
+    "word": "spezifisch",
+    "english_translation": "specific",
+    "example_sentence_native": "Wir haben spezifische Anforderungen.",
+    "example_sentence_english": "We have specific requirements.",
+    "frequency_index": 75
+  },
+  {
+    "word": "stabil",
+    "english_translation": "stable",
+    "example_sentence_native": "Die Preise bleiben stabil.",
+    "example_sentence_english": "The prices remain stable.",
+    "frequency_index": 76
+  },
+  {
+    "word": "strategisch",
+    "english_translation": "strategic",
+    "example_sentence_native": "Das ist eine strategische Entscheidung.",
+    "example_sentence_english": "This is a strategic decision.",
+    "frequency_index": 77
+  },
+  {
+    "word": "strukturiert",
+    "english_translation": "structured",
+    "example_sentence_native": "Wir brauchen einen strukturierten Ansatz.",
+    "example_sentence_english": "We need a structured approach.",
+    "frequency_index": 78
+  },
+  {
+    "word": "täglich",
+    "english_translation": "daily",
+    "example_sentence_native": "Die täglichen Aufgaben müssen erledigt werden.",
+    "example_sentence_english": "The daily tasks must be completed.",
+    "frequency_index": 79
+  },
+  {
+    "word": "technisch",
+    "english_translation": "technical",
+    "example_sentence_native": "Das ist ein technisches Problem.",
+    "example_sentence_english": "This is a technical problem.",
+    "frequency_index": 80
+  },
+  {
+    "word": "transparent",
+    "english_translation": "transparent",
+    "example_sentence_native": "Unsere Preisgestaltung ist transparent.",
+    "example_sentence_english": "Our pricing is transparent.",
+    "frequency_index": 81
+  },
+  {
+    "word": "überzeugend",
+    "english_translation": "convincing",
+    "example_sentence_native": "Seine Argumente waren überzeugend.",
+    "example_sentence_english": "His arguments were convincing.",
+    "frequency_index": 82
+  },
+  {
+    "word": "umfangreich",
+    "english_translation": "extensive, comprehensive",
+    "example_sentence_native": "Wir bieten umfangreiche Dienstleistungen an.",
+    "example_sentence_english": "We offer comprehensive services.",
+    "frequency_index": 83
+  },
+  {
+    "word": "unverzichtbar",
+    "english_translation": "indispensable",
+    "example_sentence_native": "Diese Software ist für unser Geschäft unverzichtbar.",
+    "example_sentence_english": "This software is indispensable for our business.",
+    "frequency_index": 84
+  },
+  {
+    "word": "vergleichbar",
+    "english_translation": "comparable",
+    "example_sentence_native": "Die Produkte sind vergleichbar.",
+    "example_sentence_english": "The products are comparable.",
+    "frequency_index": 85
+  },
+  {
+    "word": "verlässlich",
+    "english_translation": "reliable",
+    "example_sentence_native": "Er ist ein verlässlicher Partner.",
+    "example_sentence_english": "He is a reliable partner.",
+    "frequency_index": 86
+  },
+  {
+    "word": "vertraulich",
+    "english_translation": "confidential",
+    "example_sentence_native": "Diese Informationen sind vertraulich.",
+    "example_sentence_english": "This information is confidential.",
+    "frequency_index": 87
+  },
+  {
+    "word": "vielfältig",
+    "english_translation": "diverse, varied",
+    "example_sentence_native": "Wir bieten vielfältige Karrieremöglichkeiten.",
+    "example_sentence_english": "We offer diverse career opportunities.",
+    "frequency_index": 88
+  },
+  {
+    "word": "virtuell",
+    "english_translation": "virtual",
+    "example_sentence_native": "Wir halten virtuelle Meetings ab.",
+    "example_sentence_english": "We hold virtual meetings.",
+    "frequency_index": 89
+  },
+  {
+    "word": "vorteilhaft",
+    "english_translation": "advantageous",
+    "example_sentence_native": "Diese Lösung ist vorteilhaft für beide Seiten.",
+    "example_sentence_english": "This solution is advantageous for both sides.",
+    "frequency_index": 90
+  },
+  {
+    "word": "wesentlich",
+    "english_translation": "essential, substantial",
+    "example_sentence_native": "Das ist ein wesentlicher Bestandteil unserer Strategie.",
+    "example_sentence_english": "This is an essential part of our strategy.",
+    "frequency_index": 91
+  },
+  {
+    "word": "wettbewerbsfähig",
+    "english_translation": "competitive",
+    "example_sentence_native": "Unsere Preise sind wettbewerbsfähig.",
+    "example_sentence_english": "Our prices are competitive.",
+    "frequency_index": 92
+  },
+  {
+    "word": "wirtschaftlich",
+    "english_translation": "economic, economical",
+    "example_sentence_native": "Das ist eine wirtschaftliche Lösung.",
+    "example_sentence_english": "This is an economical solution.",
+    "frequency_index": 93
+  },
+  {
+    "word": "wöchentlich",
+    "english_translation": "weekly",
+    "example_sentence_native": "Wir haben wöchentliche Meetings.",
+    "example_sentence_english": "We have weekly meetings.",
+    "frequency_index": 94
+  },
+  {
+    "word": "zeitgemäß",
+    "english_translation": "contemporary, up-to-date",
+    "example_sentence_native": "Unsere Methoden sind zeitgemäß.",
+    "example_sentence_english": "Our methods are up-to-date.",
+    "frequency_index": 95
+  },
+  {
+    "word": "zielgerichtet",
+    "english_translation": "targeted, purposeful",
+    "example_sentence_native": "Wir arbeiten zielgerichtet.",
+    "example_sentence_english": "We work in a targeted manner.",
+    "frequency_index": 96
+  },
+  {
+    "word": "zukünftig",
+    "english_translation": "future",
+    "example_sentence_native": "Das sind unsere zukünftigen Pläne.",
+    "example_sentence_english": "These are our future plans.",
+    "frequency_index": 97
+  },
+  {
+    "word": "zuverlässig",
+    "english_translation": "reliable",
+    "example_sentence_native": "Sie ist eine zuverlässige Mitarbeiterin.",
+    "example_sentence_english": "She is a reliable employee.",
+    "frequency_index": 98
+  },
+  {
+    "word": "zweckmäßig",
+    "english_translation": "practical, functional",
+    "example_sentence_native": "Das ist eine zweckmäßige Lösung.",
+    "example_sentence_english": "This is a practical solution.",
+    "frequency_index": 99
+  },
+  {
+    "word": "zielstrebig",
+    "english_translation": "ambitious, determined",
+    "example_sentence_native": "Sie ist eine zielstrebige Führungskraft.",
+    "example_sentence_english": "She is an ambitious executive.",
+    "frequency_index": 100
+  }
+]
