@@ -1,4 +1,4 @@
-import { updateSet, updateUserTextCredits, updateSetAIUsage, getSetAIUsage } from '../services/firebaseService';
+import { updateSet, getSetAIUsage } from '../services/firebaseService';
 import { translateWordInContext } from '../services/openaiService';
 
 /**
@@ -32,7 +32,6 @@ export async function handleWordsFromText(selectedWords, {
   setId,
   set,
   aiCredits,
-  currentUser,
   handleAddCard,
   refreshData,
   language,
@@ -122,7 +121,8 @@ export async function handleWordsFromText(selectedWords, {
             wordData.word,
             wordData.sentence,
             set?.language || 'German',
-            language || 'English'
+            language || 'English',
+            setId
           );
           
           if (!translationResult) {
@@ -179,14 +179,6 @@ export async function handleWordsFromText(selectedWords, {
     
     // Handle results
     if (newCards.length > 0) {
-      // For non-premium users, deduct text credits and mark set as used
-      if (!aiCredits?.isPremium) {
-        // Deduct 1 text credit (from the 3 available)
-        await updateUserTextCredits(currentUser.uid, -1);
-        // Mark this set as having used "Add from Text"
-        await updateSetAIUsage(setId, true);
-      }
-      
       // Refresh data to update UI
       await refreshData();
       

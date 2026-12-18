@@ -6,8 +6,6 @@ import LandingPage from './components/landing_page_new_js/page.jsx';
 import Dashboard from './components/Dashboard';
 import SetView from './components/SetView';
 import PrivateRoute from './components/PrivateRoute';
-import BackofficeLink from './components/BackofficeLink';
-
 function AppRoutes() {
   const { currentUser } = useAuth();
 
@@ -46,8 +44,6 @@ function App() {
           <div className="App">
             {/* Key addition: Adding a key to AppRoutes forces a remount when routes change */}
             <AppRoutes key={window.location.pathname} />
-            {/* Backoffice link - only visible to admin users */}
-            <BackofficeLink />
           </div>
         </TranslationProvider>
       </AuthProvider>

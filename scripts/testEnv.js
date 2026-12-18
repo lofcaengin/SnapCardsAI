@@ -9,9 +9,9 @@ const root = path.join(__dirname, '..');
 const dir = path.join(root, '.emulator');
 const statePath = path.join(dir, 'state.json');
 const projectId = 'demo-cards';
-const authPort = 9099;
-const firestorePort = 8080;
-const appPort = 3000;
+const authPort = Number(process.env.TEST_AUTH_PORT) || 9099;
+const firestorePort = Number(process.env.TEST_FIRESTORE_PORT) || 8080;
+const appPort = Number(process.env.TEST_APP_PORT) || 3000;
 const email = 'tester@example.com';
 const password = 'tester-pass-1';
 const jarUrl = 'https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.19.8.jar';
@@ -58,8 +58,12 @@ function killPid(pid) {
   }
 }
 
-function stopFirestore() {
-  spawn('docker', ['rm', '-f', 'firestore-emu'], { stdio: 'ignore' });
+function firestoreContainer() {
+  return `firestore-emu-${firestorePort}`;
+}
+
+function stopFirestore(name = firestoreContainer()) {
+  spawn('docker', ['rm', '-f', name], { stdio: 'ignore' });
 }
 
 function shutdown(code) {
@@ -83,6 +87,7 @@ function writeState() {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(statePath, JSON.stringify({
     firestore: started.firestore,
+    firestoreContainer: started.firestore ? firestoreContainer() : null,
     authPid: started.authPid,
     appPid: started.app && started.app.pid,
   }));
@@ -92,44 +97,40 @@ if (process.argv[2] === 'stop') {
   const state = readState() || {};
   killPid(state.authPid);
   killPid(state.appPid);
-  if (state.firestore) stopFirestore();
+  if (state.firestore) stopFirestore(state.firestoreContainer || 'firestore-emu');
   console.log('Stopped the local test environment.');
   process.exit(0);
 }
 
-function fieldValue(value) {
-  if (typeof value === 'string') return { stringValue: value };
-  if (typeof value === 'boolean') return { booleanValue: value };
-  if (typeof value === 'number') {
-    return Number.isInteger(value) ? { integerValue: String(value) } : { doubleValue: value };
-  }
-  if (value instanceof Date) return { timestampValue: value.toISOString() };
-  return { mapValue: { fields: encodeFields(value) } };
+function firestoreDb() {
+  process.env.FIRESTORE_EMULATOR_HOST = `127.0.0.1:${firestorePort}`;
+  process.env.FIREBASE_PROJECT_ID = projectId;
+  const admin = require('firebase-admin');
+  if (!admin.apps.length) admin.initializeApp({ projectId });
+  return admin.firestore();
 }
 
-function encodeFields(data) {
-  const fields = {};
-  Object.entries(data).forEach(([key, value]) => {
-    fields[key] = fieldValue(value);
-  });
-  return fields;
-}
-
-async function putDoc(collectionName, id, data) {
-  const url = `http://127.0.0.1:${firestorePort}/v1/projects/${projectId}/databases/(default)/documents/${collectionName}?documentId=${encodeURIComponent(id)}`;
+async function rulesEnforced() {
+  const url = `http://127.0.0.1:${firestorePort}/v1/projects/${projectId}/databases/(default)/documents/flashcard_sets?documentId=rules-probe`;
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fields: encodeFields(data) }),
+    body: JSON.stringify({ fields: { name: { stringValue: 'probe' } } }),
   });
-  if (!response.ok) {
-    throw new Error(`Could not seed ${collectionName}/${id} (${response.status})`);
+  if (response.ok) {
+    await fetch(
+      `http://127.0.0.1:${firestorePort}/v1/projects/${projectId}/databases/(default)/documents/flashcard_sets/rules-probe`,
+      { method: 'DELETE' }
+    );
+    return false;
   }
+  return response.status === 403 || response.status === 401;
 }
 
 async function seed(uid) {
+  const db = firestoreDb();
   const now = new Date();
-  await putDoc('users', uid, {
+  await db.collection('users').doc(uid).set({
     aiCredits: 2,
     textCredits: 1,
     isPremium: false,
@@ -144,7 +145,7 @@ async function seed(uid) {
     { id: 'payments', name: 'Payments', cardCount: 6 },
   ];
   for (const set of sets) {
-    await putDoc('flashcard_sets', set.id, {
+    await db.collection('flashcard_sets').doc(set.id).set({
       name: set.name,
       language: 'German',
       userId: uid,
@@ -168,7 +169,7 @@ async function seed(uid) {
     ['pay-bonus', 'payments', 'die Bonuszahlung', 'bonus payment', 'Die Bonuszahlung erfolgt im Dezember.', 'The bonus payment is made in December.'],
   ];
   for (const [id, setId, word, translation, nativeSentence, englishSentence] of cards) {
-    await putDoc('flashcards', id, {
+    await db.collection('flashcards').doc(id).set({
       setId,
       userId: uid,
       word,
@@ -180,14 +181,14 @@ async function seed(uid) {
     });
   }
 
-  await putDoc('card_mastery', `${uid}_kitchen`, {
+  await db.collection('card_mastery').doc(`${uid}_kitchen`).set({
     cards: {
       'kitchen-tisch': { successCount: 3, lastResponse: 'knew' },
       'kitchen-stuhl': { successCount: 3, lastResponse: 'knew' },
       'kitchen-messer': { successCount: 1, lastResponse: 'guessed' },
     },
   });
-  await putDoc('card_mastery', `${uid}_reise`, {
+  await db.collection('card_mastery').doc(`${uid}_reise`).set({
     cards: {
       'reise-zug': { successCount: 0, lastResponse: 'missed' },
       'reise-fahrkarte': { successCount: 0.5, lastResponse: 'guessed' },
@@ -217,8 +218,17 @@ async function ensureJar() {
 function startAuth() {
   fs.mkdirSync(dir, { recursive: true });
   const log = fs.openSync(path.join(dir, 'auth.log'), 'a');
+  const configPath = path.join(dir, 'firebase.json');
+  fs.writeFileSync(configPath, JSON.stringify({
+    emulators: {
+      auth: { host: '127.0.0.1', port: authPort },
+      ui: { enabled: false },
+      singleProjectMode: true,
+    },
+  }));
   const child = spawn('npx', [
     '--yes', 'firebase-tools@13.34.0',
+    '--config', configPath,
     'emulators:start', '--only', 'auth', '--project', projectId,
   ], {
     cwd: root,
@@ -230,17 +240,28 @@ function startAuth() {
   writeState();
 }
 
-async function startFirestore(jar) {
-  await new Promise((resolve, reject) => {
-    const child = spawn('docker', [
-      'run', '-d', '--name', 'firestore-emu',
-      '-p', `${firestorePort}:8080`,
-      '-v', `${jar}:/emu.jar:ro`,
-      'eclipse-temurin:17-jre',
-      'java', '-jar', '/emu.jar', '--host', '0.0.0.0', '--port', '8080',
-    ], { stdio: 'inherit' });
-    child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error('Could not start the Firestore emulator'))));
+function docker(args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn('docker', args, { stdio: 'inherit' });
+    child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`docker ${args[0]} failed`))));
   });
+}
+
+async function startFirestore(jar) {
+  const rulesPath = path.join(root, 'firestore.rules');
+  await docker([
+    'run', '-d', '--name', firestoreContainer(),
+    '-p', `${firestorePort}:8080`,
+    '-v', `${jar}:/emu.jar:ro`,
+    '-v', `${rulesPath}:/firestore.rules:ro`,
+    'eclipse-temurin:17-jre',
+    'java', '-jar', '/emu.jar',
+    '--host', '0.0.0.0',
+    '--port', '8080',
+    '--rules', '/firestore.rules',
+    '--project_id', projectId,
+    '--single_project_mode',
+  ]);
   started.firestore = true;
   writeState();
 }
@@ -265,6 +286,9 @@ async function main() {
     throw new Error(`Port ${appPort} is already in use.`);
   }
 
+  if ((await portOpen(firestorePort)) && !(await rulesEnforced())) {
+    throw new Error(`Firestore on port ${firestorePort} is not enforcing firestore.rules. Stop it, then run this again.`);
+  }
   if (!(await portOpen(firestorePort))) {
     const jar = await ensureJar();
     await startFirestore(jar);
@@ -273,6 +297,9 @@ async function main() {
     const response = await fetch(`http://127.0.0.1:${firestorePort}/`);
     return response.status < 500;
   }, 30000);
+  if (!(await rulesEnforced())) {
+    throw new Error('Firestore is not enforcing firestore.rules.');
+  }
 
   if (!(await portOpen(authPort))) startAuth();
   await waitUntil('Auth', async () => {
@@ -295,12 +322,13 @@ async function main() {
   await seed(uid);
 
   console.log('\nTest environment ready');
-  console.log('  App:      http://localhost:3000');
+  console.log(`  App:      http://localhost:${appPort}`);
   console.log(`  Email:    ${email}`);
   console.log(`  Password: ${password}`);
   console.log('  Sets:     Küche and Reise (legacy points, no schedule), Neu (empty), Payments (long sentences)');
   console.log('  Credits:  2 AI, 1 text');
   console.log('  OpenAI:   mocked');
+  console.log('  Rules:    firestore.rules');
   console.log('  Stop:     npm run test:ui:stop\n');
 
   started.app = spawn('npm', ['start'], {
@@ -320,7 +348,6 @@ async function main() {
       REACT_APP_FIREBASE_APP_ID: '1:0:web:demo',
       REACT_APP_FIREBASE_AUTH_EMULATOR_HOST: `127.0.0.1:${authPort}`,
       REACT_APP_FIRESTORE_EMULATOR_HOST: `127.0.0.1:${firestorePort}`,
-      REACT_APP_OPENAI_API_KEY: 'sk-local-mock',
     },
   });
   writeState();

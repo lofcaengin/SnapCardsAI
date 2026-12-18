@@ -1,11 +1,42 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow authenticated users to read/write all data
-    // This is simpler for development but less secure
-    match /{document=**} {
-      allow read, write: if request.auth != null;
+    // No recursive allow-write. A catch-all would match these documents too
+    // and undo the field locks below.
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function protectedUserFields() {
+      return ['aiCredits', 'textCredits', 'isPremium', 'lastCreditReset'];
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(protectedUserFields());
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(protectedUserFields());
+      allow delete: if false;
+    }
+
+    match /ai_usage/{setId} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+
+    match /flashcard_sets/{setId} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /flashcards/{cardId} {
+      allow read, create, update, delete: if signedIn();
+    }
+
+    match /card_mastery/{id} {
+      allow read, create, update, delete: if signedIn();
     }
   }
 }

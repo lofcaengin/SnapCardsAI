@@ -270,7 +270,7 @@ describe('AI flashcard generation', () => {
     };
   }
 
-  test('spends one credit and stores every generated card', async () => {
+  test('stores every generated card', async () => {
     seedUser();
     seedSet();
     generateFlashcards.mockResolvedValue([
@@ -285,11 +285,11 @@ describe('AI flashcard generation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
 
     await waitFor(() => expect(onCardsGenerated).toHaveBeenCalled());
-    expect(generateFlashcards).toHaveBeenCalledWith('kitchen utensils', 'German');
+    expect(generateFlashcards).toHaveBeenCalledWith('kitchen utensils', 'German', 'set-1');
     expect(onCardsGenerated.mock.calls[0][0]).toHaveLength(2);
-    expect(global.__readDoc('users', 'user-1').aiCredits).toBe(2);
+    expect(global.__readDoc('users', 'user-1').aiCredits).toBe(3);
     expect(global.__readDoc('flashcard_sets', 'set-1').cardCount).toBe(2);
-    expect(global.__readDoc('ai_usage', 'set-1').used).toBe(true);
+    expect(global.__readDoc('ai_usage', 'set-1')).toBeUndefined();
   });
 
   test('does not call the model when the set has already used its free generation', async () => {
@@ -381,7 +381,7 @@ describe('add from text', () => {
     });
   });
 
-  test('translates each word in its sentence, then spends one text credit', async () => {
+  test('translates each word in its sentence', async () => {
     seedUser();
     seedSet();
     const refreshData = jest.fn();
@@ -405,13 +405,13 @@ describe('add from text', () => {
 
     expect(result.success).toBe(true);
     expect(result.cardsAdded).toBe(2);
-    expect(translateWordInContext).toHaveBeenCalledWith('Tisch', 'Der Tisch ist neu.', 'German', 'English');
-    expect(translateWordInContext).toHaveBeenCalledWith('geht', 'Er geht nach Hause.', 'German', 'English');
+    expect(translateWordInContext).toHaveBeenCalledWith('Tisch', 'Der Tisch ist neu.', 'German', 'English', 'set-1');
+    expect(translateWordInContext).toHaveBeenCalledWith('geht', 'Er geht nach Hause.', 'German', 'English', 'set-1');
     const words = [...global.__store.values()].filter((doc) => doc.setId === 'set-1').map((doc) => doc.word);
     expect(words).toEqual(expect.arrayContaining(['der Tisch', 'gehen']));
-    expect(global.__readDoc('users', 'user-1').textCredits).toBe(2);
+    expect(global.__readDoc('users', 'user-1').textCredits).toBe(3);
     expect(global.__readDoc('users', 'user-1').aiCredits).toBe(3);
-    expect(global.__readDoc('ai_usage', 'set-1').used).toBe(true);
+    expect(global.__readDoc('ai_usage', 'set-1')).toBeUndefined();
     expect(refreshData).toHaveBeenCalled();
   });
 

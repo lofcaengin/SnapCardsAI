@@ -5,10 +5,7 @@ const { OpenAI } = require('openai');
 const API_KEY = 'YOUR_API_KEY_HERE'; // Replace this with an actual key for testing
 
 // Create the OpenAI client directly with the API key
-const openai = new OpenAI({ 
-  apiKey: API_KEY,
-  dangerouslyAllowBrowser: true 
-});
+const openai = new OpenAI({ apiKey: API_KEY });
 
 // Log the structure of the OpenAI client to debug
 console.log('OpenAI client structure:', {

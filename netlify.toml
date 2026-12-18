@@ -1,2 +1,9 @@
 [build.environment]
   CI = "false"
+
+[functions]
+  external_node_modules = ["firebase-admin"]
+
+# Generate aborts at 18s. The remaining time is for the Firestore refund.
+[functions.openai]
+  timeout = 26

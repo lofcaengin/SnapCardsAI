@@ -4,22 +4,18 @@ import dotenv from 'dotenv';
 // Load environment variables from .env file
 dotenv.config();
 
-// Use environment variable for API key
-const apiKey = process.env.REACT_APP_OPENAI_API_KEY;
+// Server key. Never a REACT_APP_ variable: those are copied into the browser build.
+const apiKey = process.env.OPENAI_API_KEY;
 
-// Check if API key is available
 if (!apiKey) {
-  console.error('API key is missing! Please set REACT_APP_OPENAI_API_KEY in your .env file');
+  console.error('API key is missing! Please set OPENAI_API_KEY in your environment');
   process.exit(1);
 }
 
 // Log the OpenAI SDK version
 console.log('OpenAI SDK version:', OpenAI.VERSION || 'unknown');
 
-const openai = new OpenAI({ 
-  apiKey: apiKey, 
-  dangerouslyAllowBrowser: true 
-});
+const openai = new OpenAI({ apiKey });
 
 // Log the structure of the OpenAI client to debug
 console.log('OpenAI client structure:', {

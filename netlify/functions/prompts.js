@@ -8,7 +8,7 @@
  * @param {string} targetLanguage - The target language for translations
  * @returns {string} - The formatted prompt
  */
-export const createFlashcardGenerationPrompt = (topic, targetLanguage) => {
+const createFlashcardGenerationPrompt = (topic, targetLanguage) => {
   return `Please generate EXACTLY 20 flashcards for learning ${targetLanguage} vocabulary related to "${topic}". 
 
 IMPORTANT INSTRUCTIONS:
@@ -42,7 +42,7 @@ Please respond with an array of 20 objects in this exact JSON format:
  * @param {string} siteLanguage - Target language for translation
  * @returns {string} - The formatted prompt
  */
-export const createTranslationPrompt = (word, sentence, targetLanguage, siteLanguage) => {
+const createTranslationPrompt = (word, sentence, targetLanguage, siteLanguage) => {
   return `You are a specialized language translation assistant for language learners. Your task is to translate the word "${word}" from the sentence "${sentence}" to ${siteLanguage}. The source language is ${targetLanguage}.
 
 ⚠️ CRITICAL INSTRUCTIONS - FOLLOW EXACTLY OR RESPONSE WILL BE REJECTED ⚠️
@@ -118,3 +118,5 @@ EXAMPLE FOR NOUNS:
   "example_sentence_english": "The table is made of wood."
 }`;
 };
+
+module.exports = { createFlashcardGenerationPrompt, createTranslationPrompt };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from '../contexts/TranslationContext';
-import { addCardToSet, updateUserAICredits, getUserAICredits, getSetAIUsage, updateSetAIUsage } from '../services/firebaseService';
+import { addCardToSet, getUserAICredits, getSetAIUsage } from '../services/firebaseService';
 import PremiumModal from './PremiumModal';
 
 const PLACEHOLDER_PROMPTS = [
@@ -116,8 +116,8 @@ export default function AIGenerateModal({ setId, targetLanguage, onClose, onCard
       // Import the generateFlashcards function from openaiService
       const { generateFlashcards } = await import('../services/openaiService');
       
-      // Generate cards with OpenAI
-      const generatedCards = await generateFlashcards(prompt, targetLanguage);
+      // The function checks the credit and the per-set limit, then calls the model.
+      const generatedCards = await generateFlashcards(prompt, targetLanguage, setId);
       
       console.log(`Received ${generatedCards?.length || 0} cards from OpenAI`);
       
@@ -125,30 +125,7 @@ export default function AIGenerateModal({ setId, targetLanguage, onClose, onCard
         throw new Error('Failed to generate flashcards');
       }
       
-      // First, deduct credits before adding cards to ensure credits are deducted even if card addition fails
-      if (!isPremium) {
-        // Make sure remainingCredits is a number
-        const currentCredits = typeof remainingCredits === 'number' ? remainingCredits : 0;
-        console.log(`Deducting AI credit. Current: ${currentCredits}, New: ${currentCredits - 1}`);
-        const newCredits = Math.max(0, currentCredits - 1); // Prevent negative credits
-        
-        try {
-          // Update credits in database first - use negative value to deduct
-          console.log('Calling updateUserAICredits with:', currentUser.uid, -1);
-          const updateResult = await updateUserAICredits(currentUser.uid, -1);
-          console.log('Update result:', updateResult);
-          
-          // Then update local state
-          console.log('Setting remaining credits to:', newCredits);
-          setRemainingCredits(newCredits);
-        } catch (creditError) {
-          console.error('Error updating AI credits:', creditError);
-          // Continue with card generation even if credit update fails
-        }
-      }
-      
-      // Mark this set as having used AI generation
-      await updateSetAIUsage(setId, true);
+      if (!isPremium) setRemainingCredits((current) => Math.max(0, (typeof current === 'number' ? current : 0) - 1));
       
       // Add the generated cards to the set
       console.log(`Adding ${generatedCards.length} cards to set ${setId}...`);

@@ -1,7 +1,6 @@
 export {
   getUserAICredits,
   updateUserAICredits,
-  updateUserPremiumStatus,
   updateUserTextCredits,
 } from './userService';
 
