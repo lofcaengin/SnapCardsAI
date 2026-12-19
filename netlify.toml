@@ -2,7 +2,10 @@
   CI = "false"
 
 [functions]
-  external_node_modules = ["firebase-admin"]
+  external_node_modules = ["firebase-admin", "web-push"]
+
+[functions.difficultWordReminders]
+  schedule = "@hourly"
 
 # Generate aborts at 18s. The remaining time is for the Firestore refund.
 [functions.openai]

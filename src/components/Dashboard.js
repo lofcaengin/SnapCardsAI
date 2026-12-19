@@ -8,6 +8,7 @@ import CreateSetModal from './CreateSetModal';
 import PremiumModal from './PremiumModal';
 import LanguageSelector from './LanguageSelector';
 import { useTranslation } from '../contexts/TranslationContext';
+import { currentPushEndpoint, disableReminders, enableReminders, isInstalledPwa } from '../services/pushClient';
 
 export default function Dashboard() {
   const { currentUser, logout } = useAuth();
@@ -19,6 +20,10 @@ export default function Dashboard() {
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [isCreatingDefaultSet, setIsCreatingDefaultSet] = useState(false);
   const [isPremium, setIsPremium] = useState(false);
+  const [remindersOn, setRemindersOn] = useState(false);
+  const [reminderBusy, setReminderBusy] = useState(false);
+  const [reminderError, setReminderError] = useState('');
+  const installedPwa = isInstalledPwa();
 
   // Track if we've already created a default set for this user
   // Use localStorage to persist this information across navigation
@@ -82,6 +87,21 @@ export default function Dashboard() {
 
   // Use the stable loadUserSets function in useEffect
   useEffect(() => {
+    if (!installedPwa) return undefined;
+    let cancelled = false;
+    currentPushEndpoint()
+      .then((endpoint) => {
+        if (!cancelled) setRemindersOn(Boolean(endpoint));
+      })
+      .catch(() => {
+        if (!cancelled) setRemindersOn(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [installedPwa]);
+
+  useEffect(() => {
     if (currentUser) {
       loadUserSets();
       
@@ -126,6 +146,24 @@ export default function Dashboard() {
 
   function handleSetClick(setId) {
     navigate(`/set/${setId}`);
+  }
+
+  async function handleReminders() {
+    setReminderBusy(true);
+    setReminderError('');
+    try {
+      if (remindersOn) {
+        await disableReminders();
+        setRemindersOn(false);
+      } else {
+        await enableReminders();
+        setRemindersOn(true);
+      }
+    } catch (error) {
+      setReminderError(error.message || t('dashboard.reminderFailed', { defaultValue: 'Could not update reminders.' }));
+    } finally {
+      setReminderBusy(false);
+    }
   }
 
   async function handleLogout() {
@@ -194,6 +232,32 @@ export default function Dashboard() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[720px] px-4 py-6 md:px-8">
+        {installedPwa ? (
+          <div className="mb-4 rounded-card border border-line bg-card p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[15px] font-semibold leading-[22px] text-ink">
+                  {t('dashboard.reminders', { defaultValue: 'Difficult-word reminders' })}
+                </div>
+                <p className="mt-1 text-[13px] leading-[18px] text-muted">
+                  {t('dashboard.remindersDetail', { defaultValue: 'Rare reminders for cards you keep missing.' })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleReminders}
+                disabled={reminderBusy}
+                className="min-h-11 rounded-full border border-line bg-card px-4 text-[13px] font-semibold text-ink"
+              >
+                {remindersOn
+                  ? t('dashboard.disableReminders', { defaultValue: 'Turn off' })
+                  : t('dashboard.enableReminders', { defaultValue: 'Turn on' })}
+              </button>
+            </div>
+            {reminderError ? <p className="mt-2 text-[13px] leading-[18px] text-missed">{reminderError}</p> : null}
+          </div>
+        ) : null}
+
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-[20px] font-semibold leading-[26px] text-ink">{t('sets.mySets')}</h2>

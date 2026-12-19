@@ -38,5 +38,13 @@ service cloud.firestore {
     match /card_mastery/{id} {
       allow read, create, update, delete: if signedIn();
     }
+
+    match /difficult_word_notices/{userId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /push_subscriptions/{userId} {
+      allow read, create, update, delete: if false;
+    }
   }
 }

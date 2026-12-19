@@ -84,6 +84,11 @@ const en = {
     noSetsYet: "No flashcard sets yet",
     createFirstSetPrompt: "Create your first set to start learning!",
     createFirstSet: "Create Your First Set",
+    reminders: "Difficult-word reminders",
+    remindersDetail: "Rare reminders for cards you keep missing.",
+    enableReminders: "Turn on",
+    disableReminders: "Turn off",
+    reminderFailed: "Could not update reminders.",
   },
   
   // Sets

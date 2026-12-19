@@ -528,6 +528,7 @@ describe('practice mode', () => {
       shuffleCards: true,
       swapLanguages: true,
       practiceAll: false,
+      focusCardId: null,
     });
 
     const cardResults = [{ cardId: 'card-1', response: 'knew' }];

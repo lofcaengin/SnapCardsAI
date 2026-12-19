@@ -50,23 +50,33 @@ export async function recordScheduledReview(userId, setId, cardId, {
     const cards = base.cards || {};
     const existingCard = cards[cardId] || {};
     const current = directionState(existingCard, direction);
-    const result = nextReviewState(current, { rating, reviewId, reviewedAt, intervals, againDays });
-    if (!result.changed) return result.state;
+    if (current && current.lastReviewId === reviewId) return current;
+    const events = Array.isArray(existingCard.reviewEvents) ? existingCard.reviewEvents : [];
+    if (events.some((event) => event.reviewId === reviewId)) return current;
 
-    const nextCard = {
-      ...existingCard,
-      reviews: {
-        ...(existingCard.reviews || {}),
-        [direction]: result.state,
-      },
-    };
+    const result = nextReviewState(current, { rating, reviewId, reviewedAt, intervals, againDays });
+    const reviewedAtIso = new Date(reviewedAt).toISOString();
+    const reviews = { ...(existingCard.reviews || {}) };
+    if (result.changed) reviews[direction] = result.state;
     transaction.set(ref, {
       ...base,
       userId,
       setId,
-      cards: { ...cards, [cardId]: nextCard },
+      cards: {
+        ...cards,
+        [cardId]: {
+          ...existingCard,
+          reviews,
+          reviewEvents: [...events, {
+            rating,
+            reviewedAt: reviewedAtIso,
+            reviewId,
+            direction,
+          }],
+        },
+      },
       updatedAt: serverTimestamp(),
     });
-    return result.state;
+    return result.changed ? result.state : current;
   });
 }

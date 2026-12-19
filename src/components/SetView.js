@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from '../contexts/TranslationContext';
 import { useModalState } from '../hooks/useModalState';
@@ -25,6 +25,7 @@ import './FlashcardPractice.css';
  */
 export default function SetView() {
   const { setId } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { t, language } = useTranslation();
@@ -63,6 +64,7 @@ export default function SetView() {
   
   // State for premium modal
   const [premiumModalType, setPremiumModalType] = useState(null);
+  const openedReminder = useRef(null);
   
   // Reset premium modal when navigating to a different set
   useEffect(() => {
@@ -88,6 +90,19 @@ export default function SetView() {
       navigate('/dashboard');
     }
   }, [setId, loading, set, navigate]);
+
+  useEffect(() => {
+    const cardId = searchParams.get('card');
+    const direction = searchParams.get('direction');
+    if (!cardId || loading || !cards.some((card) => card.id === cardId)) return;
+    const key = `${setId}:${cardId}:${direction || 'forward'}`;
+    if (openedReminder.current === key) return;
+    openedReminder.current = key;
+    startPracticeMode({
+      swapLanguages: direction === 'reverse',
+      focusCardId: cardId,
+    });
+  }, [searchParams, loading, cards, setId, startPracticeMode]);
 
   // Handler functions using extracted utilities
   const onUpdateSetName = (newName) => 

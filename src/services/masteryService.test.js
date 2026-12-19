@@ -172,6 +172,19 @@ describe('scheduled review writes', () => {
     });
     expect(forward('early')).toMatchObject({ dueAt, step: 3, lastReviewId: 'old', lastRating: 'knew' });
     expect(global.__readDoc('card_mastery', 'user-1_set-1').cards.early.successCount).toBe(2);
+    expect(global.__readDoc('card_mastery', 'user-1_set-1').cards.early.reviewEvents).toEqual([{
+      rating: 'missed',
+      reviewedAt: NOW.toISOString(),
+      reviewId: 'early-miss',
+      direction: 'forward',
+    }]);
+    await recordScheduledReview('user-1', 'set-1', 'early', {
+      direction: 'forward',
+      rating: 'missed',
+      reviewId: 'early-miss',
+      reviewedAt: NOW,
+    });
+    expect(global.__readDoc('card_mastery', 'user-1_set-1').cards.early.reviewEvents).toHaveLength(1);
 
     await recordScheduledReview('user-1', 'set-1', 'fresh', {
       direction: 'forward',
@@ -187,6 +200,8 @@ describe('scheduled review writes', () => {
       reviewedAt: new Date(NOW.getTime() + 1000),
     });
     expect(forward('fresh')).toEqual(original);
+    expect(global.__readDoc('card_mastery', 'user-1_set-1').cards.fresh.reviewEvents.map((event) => event.reviewId))
+      .toEqual(['original', 'retry']);
   });
 
   test('a duplicate submission does not advance a review that is due again', async () => {

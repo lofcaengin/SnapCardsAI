@@ -120,12 +120,17 @@ export default function FlashcardPractice({
         if (cancelled) return;
         saveLock.current = false;
         reviewIdRef.current = null;
-        setQueue(buildPracticeQueue(cards, records, {
-          now: new Date(),
-          direction: reviewDirection(options.swapLanguages),
-          practiceAll: Boolean(options.practiceAll),
-          shuffle: Boolean(options.shuffleCards),
-        }));
+        const focused = options.focusCardId
+          ? cards.find((card) => card.id === options.focusCardId)
+          : null;
+        setQueue(focused
+          ? [{ card: focused, early: false, isRetry: false }]
+          : buildPracticeQueue(cards, records, {
+            now: new Date(),
+            direction: reviewDirection(options.swapLanguages),
+            practiceAll: Boolean(options.practiceAll),
+            shuffle: Boolean(options.shuffleCards),
+          }));
         setCurrentIndex(0);
         setPhase('front');
         setTurnSettled(false);
@@ -144,7 +149,7 @@ export default function FlashcardPractice({
     return () => {
       cancelled = true;
     };
-  }, [userId, setId, cards, options.swapLanguages, options.practiceAll, options.shuffleCards]);
+  }, [userId, setId, cards, options.swapLanguages, options.practiceAll, options.shuffleCards, options.focusCardId]);
 
   useEffect(() => {
     if (phase !== 'flipping') return undefined;

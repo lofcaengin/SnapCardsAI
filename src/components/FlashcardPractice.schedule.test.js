@@ -160,6 +160,24 @@ describe('practice scheduling', () => {
     expect(stored('a').reviews.reverse.step).toBe(0);
   });
 
+  test('a reminder opens that card with the prompt first', async () => {
+    renderPractice({
+      onComplete: jest.fn(),
+      options: { focusCardId: 'b', swapLanguages: true },
+      cards: [
+        { id: 'a', word: 'die Zahlung', english_translation: 'payment' },
+        { id: 'b', word: 'die Rechnung', english_translation: 'invoice' },
+      ],
+    });
+    expect(await screen.findByRole('heading', { name: 'invoice' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'die Rechnung' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show Answer' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Knew' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show Answer' }));
+    expect(await screen.findByRole('heading', { name: 'die Rechnung' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Knew' })).toBeInTheDocument();
+  });
+
   test('an empty due queue explains that and can open practice all', async () => {
     global.__seedDoc('card_mastery', 'user-1_set-1', {
       cards: {

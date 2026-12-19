@@ -19,7 +19,12 @@
 .env.development.local
 .env.test.local
 .env.production.local
+.vapid-preview.json
+.vapid-production.json
 
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Local Netlify folder
+.netlify

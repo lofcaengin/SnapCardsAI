@@ -13,7 +13,8 @@ export function usePracticeMode(userId, setId) {
   const [practiceOptions, setPracticeOptions] = useState({
     shuffleCards: false,
     swapLanguages: false,
-    practiceAll: false
+    practiceAll: false,
+    focusCardId: null
   });
 
   const startPracticeMode = (options = {}) => {
@@ -21,7 +22,8 @@ export function usePracticeMode(userId, setId) {
     setPracticeOptions({
       shuffleCards: Boolean(options.shuffleCards),
       swapLanguages: Boolean(options.swapLanguages),
-      practiceAll: Boolean(options.practiceAll)
+      practiceAll: Boolean(options.practiceAll),
+      focusCardId: options.focusCardId || null
     });
     setIsPracticeMode(true);
   };
