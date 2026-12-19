@@ -75,7 +75,7 @@ function evaluateEvents(events, lastNotifiedAt) {
   };
 }
 
-function selectDifficultWord(masteryDocs, sentAtByCard = {}, now = new Date()) {
+function rankDifficultWords(masteryDocs, sentAtByCard = {}, now = new Date()) {
   const candidates = [];
   masteryDocs.forEach((doc) => {
     Object.entries(doc.cards || {}).forEach(([cardId, card]) => {
@@ -99,21 +99,17 @@ function selectDifficultWord(masteryDocs, sentAtByCard = {}, now = new Date()) {
     });
   });
 
-  const byCard = new Map();
-  candidates.forEach((candidate) => {
-    const previous = byCard.get(candidate.cardId);
-    if (!previous || candidate.missedDays > previous.missedDays
-      || (candidate.missedDays === previous.missedDays && Date.parse(candidate.dueAt) < Date.parse(previous.dueAt))) {
-      byCard.set(candidate.cardId, candidate);
-    }
-  });
-
-  return [...byCard.values()].sort((a, b) => {
+  return candidates.sort((a, b) => {
     if (b.missedDays !== a.missedDays) return b.missedDays - a.missedDays;
     const due = Date.parse(a.dueAt) - Date.parse(b.dueAt);
     if (due !== 0) return due;
-    return a.cardId < b.cardId ? -1 : 1;
-  })[0] || null;
+    if (a.cardId !== b.cardId) return a.cardId < b.cardId ? -1 : 1;
+    return a.direction < b.direction ? -1 : 1;
+  });
+}
+
+function selectDifficultWord(masteryDocs, sentAtByCard = {}, now = new Date()) {
+  return rankDifficultWords(masteryDocs, sentAtByCard, now)[0] || null;
 }
 
 function withinWindow(iso, nowIso) {
@@ -129,11 +125,11 @@ function reservationHeld(notice, nowIso) {
   return !Number.isNaN(expires) && Date.parse(nowIso) < expires;
 }
 
-function noticePayload(choice) {
+function noticePayload() {
   return {
     title: NOTICE_TITLE,
     body: NOTICE_BODY,
-    url: `/set/${encodeURIComponent(choice.setId)}?card=${encodeURIComponent(choice.cardId)}&direction=${encodeURIComponent(choice.direction)}`,
+    url: '/reminders',
   };
 }
 
@@ -229,16 +225,82 @@ async function recordNotificationSent(db, userId, now = new Date(), reservationI
     const data = snap.exists ? snap.data() : null;
     if (!data || !data.reservation || data.reservation.sent) return { sent: false };
     if (reservationId && data.reservation.id !== reservationId) return { sent: false };
-    const cardId = data.reservation.cardId;
     tx.set(noticeRef, {
       ...data,
       lastAcceptedAt: nowIso,
       lastUnknownAt: null,
       reservation: { ...data.reservation, sent: true, sentAt: nowIso, status: 'sent' },
+      sentAtByCard: data.sentAtByCard || {},
+    });
+    return { sent: true, cardId: data.reservation.cardId || null };
+  });
+}
+
+async function ownedSets(db, userId) {
+  const snap = await db.collection('flashcard_sets').where('userId', '==', userId).get();
+  const sets = {};
+  snap.docs.forEach((doc) => {
+    sets[doc.id] = doc.data() || {};
+  });
+  return sets;
+}
+
+async function listEligibleReminders(db, userId, now = new Date()) {
+  const sets = await ownedSets(db, userId);
+  const mastery = await db.collection('card_mastery').where('userId', '==', userId).get();
+  const docs = mastery.docs
+    .map((doc) => doc.data())
+    .filter((doc) => doc && sets[doc.setId] && (!doc.userId || doc.userId === userId));
+  const noticeSnap = await db.collection('difficult_word_notices').doc(userId).get();
+  const notice = noticeSnap.exists ? noticeSnap.data() : {};
+  const ranked = rankDifficultWords(docs, notice.sentAtByCard || {}, now);
+  const queue = [];
+  for (const item of ranked) {
+    if (!sets[item.setId]) continue;
+    const cardSnap = await db.collection('flashcards').doc(item.cardId).get();
+    if (!cardSnap.exists) continue;
+    const card = cardSnap.data() || {};
+    if (card.setId !== item.setId) continue;
+    if (card.userId && card.userId !== userId) continue;
+    queue.push({
+      setId: item.setId,
+      cardId: item.cardId,
+      direction: item.direction,
+      setName: sets[item.setId].name || '',
+      setLanguage: sets[item.setId].language || '',
+      card: {
+        id: item.cardId,
+        word: card.word || '',
+        english_translation: card.english_translation || '',
+        example_sentence_native: card.example_sentence_native || '',
+        example_sentence_english: card.example_sentence_english || '',
+      },
+    });
+  }
+  return queue;
+}
+
+async function markCardPresented(db, userId, cardId, now = new Date()) {
+  if (!cardId || typeof cardId !== 'string') return { marked: false };
+  const cardSnap = await db.collection('flashcards').doc(cardId).get();
+  if (!cardSnap.exists) return { marked: false };
+  const card = cardSnap.data() || {};
+  if (!card.setId) return { marked: false };
+  const setSnap = await db.collection('flashcard_sets').doc(card.setId).get();
+  if (!setSnap.exists || setSnap.data().userId !== userId) return { marked: false };
+  if (card.userId && card.userId !== userId) return { marked: false };
+  const nowIso = new Date(now).toISOString();
+  const noticeRef = db.collection('difficult_word_notices').doc(userId);
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(noticeRef);
+    const data = snap.exists ? snap.data() : { userId };
+    tx.set(noticeRef, {
+      ...data,
+      userId,
       sentAtByCard: { ...(data.sentAtByCard || {}), [cardId]: nowIso },
     });
-    return { sent: true, cardId };
   });
+  return { marked: true };
 }
 
 async function recheckChoice(db, userId, choice, now = new Date()) {
@@ -292,7 +354,7 @@ async function sendReservedDifficultWord(db, userId, reserved, { now = new Date(
     return { sent: false, reason: 'opted-out' };
   }
 
-  const stillValid = await recheckChoice(db, userId, reserved, now);
+  const stillValid = (await listEligibleReminders(db, userId, now)).length > 0;
   if (!stillValid) {
     await releaseReservation(db, userId, reserved.reservationId);
     return { sent: false, reason: 'stale' };
@@ -352,7 +414,10 @@ module.exports = {
   NOTICE_TITLE,
   NOTICE_BODY,
   evaluateEvents,
+  rankDifficultWords,
   selectDifficultWord,
+  listEligibleReminders,
+  markCardPresented,
   reserveDifficultWord,
   releaseReservation,
   recordNotificationSent,

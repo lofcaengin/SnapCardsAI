@@ -1,4 +1,4 @@
-const { evaluateEvents, selectDifficultWord } = require('../../netlify/functions/difficultWords');
+const { evaluateEvents, rankDifficultWords, selectDifficultWord, noticePayload } = require('../../netlify/functions/difficultWords');
 
 function missed(day, id, direction = 'forward') {
   return { rating: 'missed', reviewedAt: `${day}T12:00:00.000Z`, reviewId: id, direction };
@@ -124,7 +124,23 @@ describe('difficult word eligibility', () => {
     expect(sameDue.cardId).toBe('card-a');
   });
 
-  test('reviews on or before the last sent notification do not count', () => {
+  test('eligible directions from different sets are ranked together', () => {
+    const other = {
+      ...dueCard('card-b', fiveDays, '2026-01-10T00:00:00.000Z'),
+      setId: 'set-2',
+    };
+    const ranked = rankDifficultWords([
+      dueCard('card-a', fiveDays, '2026-01-12T00:00:00.000Z'),
+      other,
+    ], {}, '2026-01-17T00:00:00.000Z');
+    expect(ranked.map((item) => [item.setId, item.cardId, item.direction])).toEqual([
+      ['set-2', 'card-b', 'forward'],
+      ['set-1', 'card-a', 'forward'],
+    ]);
+    expect(noticePayload().url).toBe('/reminders');
+  });
+
+  test('reviews on or before the last presented card do not count', () => {
     expect(evaluateEvents(fiveDays, '2026-01-15T12:00:00.000Z').eligible).toBe(false);
     const later = [
       ...fiveDays,

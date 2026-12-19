@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
-
 export function Navbar() {
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [isLogin, setIsLogin] = useState(true)
@@ -22,10 +21,6 @@ export function Navbar() {
         await signup(email, password)
       }
       setShowAuthModal(false)
-      if (!isLogin) {
-        // If user just signed up, redirect to dashboard
-        navigate('/dashboard')
-      }
     } catch (error) {
       setError(error.message)
     }

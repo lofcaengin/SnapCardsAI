@@ -200,8 +200,8 @@ async function main() {
   assert(accepted.sent, 'an accepted send was not recorded');
   assert(coolSender.calls[0].payload.body === 'A card is ready for review.', 'notification text was not generic');
   assert(!JSON.stringify(coolSender.calls[0].payload).includes('geheim'), 'notification revealed the answer');
-  assert(coolSender.calls[0].payload.url.includes('card=card-a') && coolSender.calls[0].payload.url.includes('direction=forward'),
-    'notification did not name the card and direction');
+  assert(coolSender.calls[0].payload.url === '/reminders',
+    'notification did not open the reminder session');
   const cooled = await deliverDifficultWord(db, 'user-cool', {
     now: new Date('2026-01-17T12:00:00.000Z'),
     sendPush: mockSender(201),
@@ -236,8 +236,12 @@ async function main() {
   assert(reserved.reserved, 'setup reservation failed');
   const sent = await recordNotificationSent(db, 'user-sent', now, reserved.reservationId);
   assert(sent.sent, 'sent marker was not stored');
-  const afterSent = await reserveDifficultWord(db, 'user-sent', new Date('2026-01-24T12:00:00.000Z'));
-  assert(!afterSent.reserved && afterSent.reason === 'none', 'a sent notification did not reset eligibility');
+  const sentNotice = (await db.collection('difficult_word_notices').doc('user-sent').get()).data();
+  assert(!sentNotice.sentAtByCard || !sentNotice.sentAtByCard['card-a'], 'sending a notification marked the card before it was shown');
+  const { markCardPresented } = require('../netlify/functions/difficultWords');
+  await markCardPresented(db, 'user-sent', 'card-a', new Date('2026-01-16T12:05:00.000Z'));
+  const afterShown = await reserveDifficultWord(db, 'user-sent', new Date('2026-01-24T12:00:00.000Z'));
+  assert(!afterShown.reserved && afterShown.reason === 'none', 'a presented card did not reset eligibility');
 
   await seed(db, 'user-sent', 'card-a', [
     ...eligibleEvents(),

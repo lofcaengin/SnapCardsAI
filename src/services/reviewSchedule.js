@@ -119,7 +119,7 @@ export function buildPracticeQueue(cards, records = {}, {
 export function queueAfterResponse(queue, index, response) {
   const item = queue[index];
   if (!item || response !== 'missed' || item.isRetry || index >= queue.length - 1) return queue;
-  return [...queue, { card: item.card, early: item.early, isRetry: true }];
+  return [...queue, { ...item, isRetry: true }];
 }
 
 export function summarizeReviews(cards, records = {}, now = new Date(), direction = 'forward') {

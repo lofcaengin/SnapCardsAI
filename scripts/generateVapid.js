@@ -14,7 +14,7 @@ const keys = webpush.generateVAPIDKeys();
 fs.writeFileSync(dest, JSON.stringify({
   VAPID_PUBLIC_KEY: keys.publicKey,
   VAPID_PRIVATE_KEY: keys.privateKey,
-  VAPID_SUBJECT: 'mailto:reminders@snapcards.local',
+  VAPID_SUBJECT: 'https://snapcardsai.netlify.app',
 }, null, 2));
 fs.chmodSync(dest, 0o600);
 console.log(`Wrote preview VAPID keys to ${dest}`);

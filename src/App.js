@@ -5,7 +5,9 @@ import { TranslationProvider } from './contexts/TranslationContext';
 import LandingPage from './components/landing_page_new_js/page.jsx';
 import Dashboard from './components/Dashboard';
 import SetView from './components/SetView';
+import ReminderPractice from './components/ReminderPractice';
 import PrivateRoute from './components/PrivateRoute';
+import { peekReturnTo } from './services/returnTo';
 function AppRoutes() {
   const { currentUser } = useAuth();
 
@@ -13,7 +15,7 @@ function AppRoutes() {
     <Routes>
       <Route 
         path="/" 
-        element={currentUser ? <Navigate to="/dashboard" /> : <LandingPage />} 
+        element={currentUser ? <Navigate to={peekReturnTo()} /> : <LandingPage />} 
       />
       <Route 
         path="/dashboard" 
@@ -30,6 +32,14 @@ function AppRoutes() {
             <SetView />
           </PrivateRoute>
         } 
+      />
+      <Route
+        path="/reminders"
+        element={
+          <PrivateRoute>
+            <ReminderPractice />
+          </PrivateRoute>
+        }
       />
       {/* Settings route removed - language selection now in header */}
     </Routes>

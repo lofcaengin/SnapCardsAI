@@ -208,6 +208,8 @@ const en = {
     nothingDueDetail: "These cards come back on their review day.",
     saveFailed: "Couldn't save this review. Try again.",
     queueFailed: "Couldn't load this review queue.",
+    remindersGone: "These words are no longer due",
+    remindersGoneDetail: "Nothing from this reminder still qualifies for review.",
     iKnewIt: "I knew it",
     iGuessedIt: "I guessed it",
     missedIt: "Missed it",

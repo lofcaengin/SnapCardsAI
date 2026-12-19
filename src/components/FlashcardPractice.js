@@ -72,6 +72,8 @@ export default function FlashcardPractice({
   setName,
   setLanguage,
   options = {},
+  reminderQueue = null,
+  onPresented,
 }) {
   const { t } = useTranslation();
   const { currentUser } = useAuth();
@@ -108,7 +110,7 @@ export default function FlashcardPractice({
   useEffect(() => {
     let cancelled = false;
     async function loadQueue() {
-      if (!userId || !setId) {
+      if (!userId || (!setId && !reminderQueue)) {
         setQueueError(true);
         setLoadingQueue(false);
         return;
@@ -116,10 +118,16 @@ export default function FlashcardPractice({
       setLoadingQueue(true);
       setQueueError(false);
       try {
-        const records = await getSetMasteryStatus(userId, setId);
         if (cancelled) return;
         saveLock.current = false;
         reviewIdRef.current = null;
+        if (reminderQueue) {
+          setQueue(reminderQueue
+            .filter((item) => item && item.card && item.card.word)
+            .map((item) => ({ ...item, early: false, isRetry: false })));
+        } else {
+        const records = await getSetMasteryStatus(userId, setId);
+        if (cancelled) return;
         const focused = options.focusCardId
           ? cards.find((card) => card.id === options.focusCardId)
           : null;
@@ -131,6 +139,7 @@ export default function FlashcardPractice({
             practiceAll: Boolean(options.practiceAll),
             shuffle: Boolean(options.shuffleCards),
           }));
+        }
         setCurrentIndex(0);
         setPhase('front');
         setTurnSettled(false);
@@ -149,7 +158,19 @@ export default function FlashcardPractice({
     return () => {
       cancelled = true;
     };
-  }, [userId, setId, cards, options.swapLanguages, options.practiceAll, options.shuffleCards, options.focusCardId]);
+  }, [userId, setId, cards, options.swapLanguages, options.practiceAll, options.shuffleCards, options.focusCardId, reminderQueue]);
+
+  useEffect(() => {
+    if (!reminderQueue || loadingQueue) return;
+    const shown = queue[currentIndex];
+    if (shown && shown.card && shown.card.word) {
+      if (onPresented) onPresented(shown);
+      return;
+    }
+    if (!queue.length) return;
+    if (currentIndex < queue.length - 1) setCurrentIndex(currentIndex + 1);
+    else onComplete(results);
+  }, [reminderQueue, loadingQueue, queue, currentIndex, onPresented, onComplete, results]);
 
   useEffect(() => {
     if (phase !== 'flipping') return undefined;
@@ -208,11 +229,12 @@ export default function FlashcardPractice({
     setSaving(true);
     setSaveError(false);
     try {
-      if (!item.isRetry && !item.early) {
-        if (!userId || !setId) throw new Error('Missing review target');
+        if (!item.isRetry && !item.early) {
+        const targetSetId = item.setId || setId;
+        if (!userId || !targetSetId) throw new Error('Missing review target');
         if (!reviewIdRef.current) reviewIdRef.current = createReviewId();
-        await recordScheduledReview(userId, setId, item.card.id, {
-          direction: reviewDirection(options.swapLanguages),
+        await recordScheduledReview(userId, targetSetId, item.card.id, {
+          direction: item.direction || reviewDirection(options.swapLanguages),
           rating: response,
           reviewId: reviewIdRef.current,
           reviewedAt: new Date(),
@@ -265,7 +287,7 @@ export default function FlashcardPractice({
     );
   }
 
-  if (!cards.length) {
+  if (!reminderQueue && !cards.length) {
     return <div className="text-muted">{t('app.noCardsAvailable', { defaultValue: 'No cards available for practice' })}</div>;
   }
 
@@ -294,8 +316,9 @@ export default function FlashcardPractice({
     );
   }
 
-  const prompt = options.swapLanguages ? currentCard.english_translation : currentCard.word;
-  const answer = options.swapLanguages ? currentCard.word : currentCard.english_translation;
+  const reverse = item.direction ? item.direction === 'reverse' : Boolean(options.swapLanguages);
+  const prompt = reverse ? currentCard.english_translation : currentCard.word;
+  const answer = reverse ? currentCard.word : currentCard.english_translation;
   const progress = (queue.length > 0 ? ((currentIndex + 1) / queue.length) * 100 : 0);
 
   function reveal() {
@@ -326,7 +349,7 @@ export default function FlashcardPractice({
     source: prompt,
     native: currentCard.example_sentence_native,
     english: currentCard.example_sentence_english,
-    nativeLabel: setLanguage || 'German',
+    nativeLabel: item.setLanguage || setLanguage || 'German',
     englishLabel: 'English'
   };
 
@@ -339,7 +362,7 @@ export default function FlashcardPractice({
   return (
     <div className="w-full" data-set-id={setId || undefined}>
       <div className="flex items-baseline justify-between gap-2">
-        <div className="text-[20px] font-semibold leading-[26px] text-ink">{setName}</div>
+        <div className="text-[20px] font-semibold leading-[26px] text-ink">{item.setName || setName}</div>
         <div className="text-[13px] leading-[18px] text-subtle">
           {currentIndex + 1} of {queue.length}
         </div>
