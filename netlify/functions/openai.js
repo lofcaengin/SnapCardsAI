@@ -1,7 +1,7 @@
 // Browser calls this same-origin function. It accepts generate and translate only.
 // 18s leaves the rest of the 26s function limit in netlify.toml for the Firestore refund.
 const GENERATE_DEADLINE_MS = 18000;
-const PRODUCTION_ENV = ['OPENAI_API_KEY', 'FIREBASE_PROJECT_ID', 'FIREBASE_CLIENT_EMAIL', 'FIREBASE_PRIVATE_KEY'];
+const PRODUCTION_ENV = ['DEEPSEEK_API_KEY', 'FIREBASE_PROJECT_ID', 'FIREBASE_CLIENT_EMAIL', 'FIREBASE_PRIVATE_KEY'];
 
 function respond(statusCode, body) {
   return {
@@ -74,7 +74,7 @@ function depsFromEnv() {
     throw new Error('Set both Firebase emulator hosts or neither.');
   }
   const required = authEmulator
-    ? ['OPENAI_API_KEY', 'FIREBASE_PROJECT_ID']
+    ? ['DEEPSEEK_API_KEY', 'FIREBASE_PROJECT_ID']
     : PRODUCTION_ENV;
   const missing = required.filter((name) => !process.env[name]);
   if (missing.length) throw new Error(`Missing environment: ${missing.join(', ')}`);
@@ -174,7 +174,7 @@ exports.handler = async (event) => {
   try {
     return await handle(event, depsFromEnv());
   } catch (error) {
-    console.error('OpenAI function failed:', error);
+    console.error('AI function failed:', error);
     return respond(500, { error: 'AI request failed' });
   }
 };

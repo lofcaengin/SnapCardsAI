@@ -1,8 +1,7 @@
-const OpenAI = require('openai');
 const { createFlashcardGenerationPrompt, createTranslationPrompt } = require('./prompts');
 
-// The retired assistant picked its own model. Responses calls have to name one.
-const MODEL = 'gpt-4o';
+const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
+const MODEL = 'deepseek-flash';
 
 const ADDITIONAL_INSTRUCTIONS = `
     ⚠️ CRITICAL INSTRUCTIONS FOR LANGUAGE TRANSLATION - FOLLOW EXACTLY ⚠️
@@ -63,24 +62,16 @@ const ADDITIONAL_INSTRUCTIONS = `
     THIS IS CRITICAL FOR LANGUAGE LEARNERS.
 `;
 
-let openaiClient;
-function client() {
-  if (!openaiClient) {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) throw new Error('OPENAI_API_KEY is not set');
-    openaiClient = new OpenAI({ apiKey });
-  }
-  return openaiClient;
-}
-
 function timeoutError() {
-  const error = new Error('OpenAI request timed out');
+  const error = new Error('AI request timed out');
   error.code = 'timeout';
   return error;
 }
 
-function requestOptions(signal) {
-  return signal ? { signal } : undefined;
+function configError() {
+  const error = new Error('DEEPSEEK_API_KEY is not set');
+  error.code = 'config';
+  return error;
 }
 
 function sleep(ms, signal) {
@@ -103,16 +94,65 @@ function sleep(ms, signal) {
 
 async function complete(input, signal) {
   if (signal?.aborted) throw timeoutError();
-  const response = await client().responses.create({
-    model: MODEL,
-    instructions: ADDITIONAL_INSTRUCTIONS,
-    input,
-    store: false,
-  }, requestOptions(signal));
-  const text = response && response.output_text;
-  if (!text) throw new Error('No text in response');
-  return text;
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+  if (!apiKey) throw configError();
+
+  const response = await fetch(DEEPSEEK_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      messages: [
+        { role: 'system', content: ADDITIONAL_INSTRUCTIONS },
+        { role: 'user', content: input },
+      ],
+      thinking: { type: 'disabled' },
+      response_format: { type: 'json_object' },
+    }),
+    signal,
+  });
+  if (!response.ok) throw new Error(`DeepSeek request failed (${response.status})`);
+
+  const payload = await response.json();
+  const choice = payload && payload.choices && payload.choices[0];
+  if (!choice) throw new Error('No choice in response');
+  if (choice.finish_reason && choice.finish_reason !== 'stop') {
+    throw new Error('Truncated response');
+  }
+  const text = choice.message && choice.message.content;
+  if (!text || !String(text).trim()) throw new Error('No text in response');
+  return String(text);
 }
+
+function parseJsonObject(text) {
+  const parsed = JSON.parse(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Response is not a JSON object');
+  }
+  return parsed;
+}
+
+function validCard(card) {
+  return card && typeof card === 'object'
+    && typeof card.word === 'string' && card.word.trim()
+    && typeof card.english_translation === 'string'
+    && typeof card.example_sentence_native === 'string'
+    && typeof card.example_sentence_english === 'string';
+}
+
+const TRANSLATION_STRINGS = [
+  'word',
+  'base_form',
+  'english_translation',
+  'part_of_speech',
+  'verb_form',
+  'separable_prefix',
+  'example_sentence_native',
+  'example_sentence_english',
+];
 
 const parseTranslationResponse = (responseText) => {
   // Debug logging for character encoding
@@ -120,18 +160,13 @@ const parseTranslationResponse = (responseText) => {
   console.log('Response text length:', responseText.length);
   console.log('Response text bytes:', new TextEncoder().encode(responseText));
 
-  // Extract JSON from response
-  const jsonMatch = responseText.match(/\{[\s\S]*\}/);
-  if (!jsonMatch) {
-    throw new Error('No JSON object found in response');
-  }
-
-  console.log('Extracted JSON string:', jsonMatch[0]);
-
   try {
-    // Ensure proper handling of special characters like umlauts
-    const jsonString = jsonMatch[0];
-    const parsedResponse = JSON.parse(jsonString);
+    // JSON mode returns the object itself. Keep the existing field fixes below.
+    const parsedResponse = parseJsonObject(responseText);
+    if (TRANSLATION_STRINGS.some((field) => typeof parsedResponse[field] !== 'string')
+      || typeof parsedResponse.is_separable_verb !== 'boolean') {
+      throw new Error('Translation is missing required fields');
+    }
     
     // Log detailed character info for debugging
     console.log('OpenAI translation response:', parsedResponse);
@@ -226,12 +261,13 @@ async function runGenerate(prompt, targetLanguage, signal) {
       console.log('Attempt ' + (retryCount + 1) + ' to generate 20 flashcards');
       const systemPrompt = createFlashcardGenerationPrompt(topic, targetLanguage);
       const responseText = await complete(systemPrompt, signal);
-      const jsonMatch = responseText.match(/\[\s*\{[\s\S]*\}\s*\]/);
-      if (!jsonMatch) throw new Error('No JSON array found in response');
-
       let parsedResponse;
       try {
-        parsedResponse = JSON.parse(jsonMatch[0]);
+        const parsed = parseJsonObject(responseText);
+        parsedResponse = parsed.cards;
+        if (!Array.isArray(parsedResponse) || !parsedResponse.every(validCard)) {
+          throw new Error('Response cards are invalid');
+        }
       } catch (parseError) {
         console.error('Failed to parse JSON from response:', parseError);
         if (retryCount < maxRetries) {
@@ -241,7 +277,6 @@ async function runGenerate(prompt, targetLanguage, signal) {
         throw new Error('Failed to parse JSON from response after multiple attempts');
       }
 
-      if (!Array.isArray(parsedResponse)) throw new Error('Response is not an array');
       if (parsedResponse.length !== 20) {
         console.warn('Expected 20 flashcards but received ' + parsedResponse.length);
         if (retryCount < maxRetries) {
@@ -260,7 +295,7 @@ async function runGenerate(prompt, targetLanguage, signal) {
       return parsedResponse;
     } catch (error) {
       console.error('Attempt ' + (retryCount + 1) + ' failed:', error);
-      if (signal?.aborted || error.code === 'timeout' || error.name === 'AbortError') throw error;
+      if (error.code === 'config' || signal?.aborted || error.code === 'timeout' || error.name === 'AbortError') throw error;
       if (retryCount < maxRetries) {
         retryCount += 1;
         await sleep(2000, signal);

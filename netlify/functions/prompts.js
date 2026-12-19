@@ -22,16 +22,17 @@ IMPORTANT INSTRUCTIONS:
 8. Unless specifically asked for "things" (like auto parts, body parts, kitchen utensils), include a diverse mix of word types: nouns, verbs, adjectives, adverbs, and useful phrases that best suit the prompt.
 9. IMPORTANT: FAILURE TO FOLLOW ANY OF THE ABOVE RULES WILL BE CONSIDERED AN INCORRECT RESPONSE. Ensure every noun includes the correct article and every verb includes its base form and verb form.
 
-Please respond with an array of 20 objects in this exact JSON format:
-[
-  {
-    "word": "${targetLanguage} word (with article if applicable)",
-    "english_translation": "English translation",
-    "example_sentence_native": "Example sentence in ${targetLanguage}",
-    "example_sentence_english": "English translation of the example sentence"
-  },
-  // ... 19 more objects
-]`;
+Please respond with a JSON object in this exact format. The cards array must contain exactly 20 objects:
+{
+  "cards": [
+    {
+      "word": "${targetLanguage} word (with article if applicable)",
+      "english_translation": "English translation",
+      "example_sentence_native": "Example sentence in ${targetLanguage}",
+      "example_sentence_english": "English translation of the example sentence"
+    }
+  ]
+}`;
 };
 
 /**
