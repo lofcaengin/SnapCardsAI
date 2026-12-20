@@ -15,6 +15,8 @@ const getStoredLanguage = () => {
   }
 };
 
+const RTL_LANGUAGES = ['ar'];
+
 // Create the context
 const TranslationContext = createContext();
 
@@ -25,6 +27,9 @@ export const TranslationProvider = ({ children }) => {
   // Update translations when language changes
   useEffect(() => {
     setTranslationData(translations[language] || translations.en);
+    // Screen readers and the text direction follow the interface language.
+    document.documentElement.lang = language;
+    document.documentElement.dir = RTL_LANGUAGES.includes(language) ? 'rtl' : 'ltr';
     try {
       localStorage.setItem('uiLanguage', language);
     } catch (error) {
@@ -36,11 +41,21 @@ export const TranslationProvider = ({ children }) => {
   const t = (key, options = {}) => {
     // Extract variables and defaultValue from options
     const { defaultValue, ...variables } = options;
-    
+
+    // Variables are filled in the fallback text too, so "{count} new" never shows raw.
+    const fill = (text) => {
+      let result = text;
+      Object.entries(variables).forEach(([varName, varValue]) => {
+        result = result.replace(new RegExp(`{${varName}}`, 'g'), varValue);
+      });
+      return result;
+    };
+    const fallback = () => (defaultValue !== undefined ? fill(defaultValue) : key);
+
     // Split the key by dots to access nested properties
     const keys = key.split('.');
     let value = translationData;
-    
+
     // Navigate through the object using the keys
     for (const k of keys) {
       if (value && Object.prototype.hasOwnProperty.call(value, k)) {
@@ -48,29 +63,22 @@ export const TranslationProvider = ({ children }) => {
       } else {
         // Key not found, return defaultValue if provided, otherwise the key itself
         console.warn(`Translation key not found: ${key}, language: ${language}`);
-        return defaultValue !== undefined ? defaultValue : key;
+        return fallback();
       }
     }
-    
+
     // If the value is not a string or is empty, return defaultValue if provided, otherwise the key
     if (typeof value !== 'string' || value === '') {
       console.warn(`Translation value is not a string or is empty for key: ${key}, language: ${language}`);
-      return defaultValue !== undefined ? defaultValue : key;
+      return fallback();
     }
-    
+
     // If the value is the same as the key, it might be a missing translation
-    // In this case, use the defaultValue if provided
     if (value === key && defaultValue !== undefined) {
-      return defaultValue;
+      return fill(defaultValue);
     }
-    
-    // Replace variables in the string
-    let result = value;
-    Object.entries(variables).forEach(([varName, varValue]) => {
-      result = result.replace(new RegExp(`{${varName}}`, 'g'), varValue);
-    });
-    
-    return result;
+
+    return fill(value);
   };
 
   return (

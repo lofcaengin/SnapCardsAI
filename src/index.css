@@ -1,11 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+/* Geist for headings, Inter for text (landing page and app). */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+@import './styles/motion-tokens.css';
+@import './styles/page-transitions.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Bklit chart theme (src/components/charts), mapped to the landing palette in
+   landing-ui.jsx: ink #262931, secondary text #5b626d, hero blue #afc7f6,
+   pink #e9babb and cream #e8d9ad. */
+:root {
+  --background: #ffffff;
+  --foreground: #262931;
+  --popover: #ffffff;
+  --popover-foreground: #262931;
+  --muted-foreground: #6b7079;
+  --radius-xl: 14px;
+  --chart-1: #8eaef0;
+  --chart-2: #e9babb;
+  --chart-3: #e8d9ad;
+  --chart-4: #5b626d;
+  --chart-5: #262931;
+  --chart-positive: #059669;
+  --chart-negative: #e11d48;
+  --chart-background: #ffffff;
+  --chart-foreground: #262931;
+  --chart-foreground-muted: #6b7079;
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: #262931;
+  --chart-grid: #ececec;
+  --chart-brush-border: var(--chart-grid);
+  --chart-tooltip-background: var(--popover);
+  --chart-tooltip-foreground: var(--popover-foreground);
+  --chart-tooltip-muted: var(--muted-foreground);
+  --chart-marker-background: #f7f7f7;
+  --chart-marker-border: #d9d9d9;
+  --chart-marker-foreground: #3f444d;
+  --chart-label: #6b7079;
+  --chart-scale-mix: #ffffff;
+  --chart-scale-01: #ececec;
+  --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+  --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+  --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+  --chart-scale-05: var(--chart-1);
+  --chart-scale-pattern-color: #ffffff;
+  --chart-indicator-color: #262931;
+  --chart-indicator-secondary-color: #e4e4e4;
+  --chart-marker-badge-background: #16171a;
+  --chart-marker-badge-foreground: #d9d9d9;
+  --chart-segment-background: rgb(91 98 109 / 0.06);
+  --chart-segment-line: rgb(91 98 109 / 0.25);
+}
+
 body {
   margin: 0;
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;

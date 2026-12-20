@@ -1,4 +1,6 @@
 import { auth } from '../firebase/config';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 async function authed(path, options = {}) {
   const user = auth.currentUser;
@@ -17,11 +19,13 @@ async function authed(path, options = {}) {
 }
 
 export async function loadReminderQueue() {
+  if (DEMO_MODE) return demo.loadReminderQueue(...arguments);
   const payload = await authed('/.netlify/functions/reminders');
   return Array.isArray(payload.queue) ? payload.queue : [];
 }
 
 export async function markReminderPresented(cardId) {
+  if (DEMO_MODE) return demo.markReminderPresented(...arguments);
   await authed('/.netlify/functions/reminders', {
     method: 'POST',
     body: JSON.stringify({ operation: 'presented', cardId }),

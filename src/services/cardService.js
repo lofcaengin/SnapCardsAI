@@ -12,6 +12,8 @@ import {
   increment
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 // Collections
 const CARDS_COLLECTION = 'flashcards';
@@ -23,6 +25,7 @@ const SETS_COLLECTION = 'flashcard_sets';
  * @returns {Promise<Array>} Array of card objects
  */
 export async function getSetCards(setId) {
+  if (DEMO_MODE) return demo.getSetCards(...arguments);
   try {
     console.log('Getting cards for set:', setId);
     let cards = [];
@@ -97,6 +100,7 @@ export async function getSetCards(setId) {
  * unless that batch can update the parent set.
  */
 export async function addCardToSet(setId, userId, cardData) {
+  if (DEMO_MODE) return demo.addCardToSet(...arguments);
   try {
     // Create a sanitized copy of the card data to ensure special characters are preserved
     const sanitizedCardData = { ...cardData };
@@ -165,6 +169,7 @@ export async function addCardToSet(setId, userId, cardData) {
  * @returns {Promise<void>}
  */
 export async function updateCard(cardId, updates) {
+  if (DEMO_MODE) return demo.updateCard(...arguments);
   const cardRef = doc(db, CARDS_COLLECTION, cardId);
   await updateDoc(cardRef, {
     ...updates,
@@ -182,6 +187,7 @@ export async function updateCard(cardId, updates) {
  * @returns {Promise<void>}
  */
 export async function deleteCard(cardId, setId) {
+  if (DEMO_MODE) return demo.deleteCard(...arguments);
   const cardRef = doc(db, CARDS_COLLECTION, cardId);
   const setRef = doc(db, SETS_COLLECTION, setId);
   await runTransaction(db, async (transaction) => {

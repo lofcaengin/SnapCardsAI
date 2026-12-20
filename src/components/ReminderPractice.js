@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useTransitionNavigate } from '../lib/pageTransition';
 import { useTranslation } from '../contexts/TranslationContext';
 import { loadReminderQueue, markReminderPresented } from '../services/reminderClient';
 import FlashcardPractice from './FlashcardPractice';
@@ -7,7 +7,7 @@ import { LoadingState } from './SetViewUI';
 
 export default function ReminderPractice() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const [queue, setQueue] = useState(null);
   const [error, setError] = useState('');
   const cards = useMemo(() => (queue || []).map((item) => item.card), [queue]);
@@ -38,7 +38,7 @@ export default function ReminderPractice() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="mt-4 min-h-12 w-full rounded-full bg-accent px-6 text-base font-semibold text-on-accent"
+            className="mt-4 min-h-12 w-full rounded-control bg-accent px-6 text-base font-semibold text-on-accent"
           >
             {t('sets.mySets', { defaultValue: 'My Sets' })}
           </button>
@@ -53,7 +53,7 @@ export default function ReminderPractice() {
     return (
       <div className="min-h-screen bg-page px-4 py-8">
         <div className="mx-auto max-w-[480px] rounded-card border border-line bg-card p-6">
-          <h1 className="text-[20px] font-semibold leading-[26px] text-ink">
+          <h1 className="font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">
             {t('practice.remindersGone', { defaultValue: 'These words are no longer due' })}
           </h1>
           <p className="mt-2 text-[15px] leading-[22px] text-muted">
@@ -62,7 +62,7 @@ export default function ReminderPractice() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="mt-4 min-h-12 w-full rounded-full bg-accent px-6 text-base font-semibold text-on-accent"
+            className="mt-4 min-h-12 w-full rounded-control bg-accent px-6 text-base font-semibold text-on-accent"
           >
             {t('sets.mySets', { defaultValue: 'My Sets' })}
           </button>

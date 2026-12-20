@@ -3,6 +3,19 @@ import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from '../contexts/TranslationContext';
 import { addCardToSet, getUserAICredits, getSetAIUsage } from '../services/firebaseService';
 import PremiumModal from './PremiumModal';
+import {
+  ModalHeader,
+  errorText,
+  field,
+  fieldLabel,
+  meta,
+  modalBackdrop,
+  modalFooter,
+  modalPanel,
+  notice,
+  primaryButton,
+  secondaryButton,
+} from './ModalParts';
 
 const PLACEHOLDER_PROMPTS = [
   'Generate cards for body parts',
@@ -164,32 +177,21 @@ export default function AIGenerateModal({ setId, targetLanguage, onClose, onCard
   // through the generateFlashcards function in openaiService.js
   
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg p-6 w-full max-w-md">
-        {/* Header */}
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-polynesian_blue">
-            {t('aiGenerate.title', { defaultValue: 'Generate Cards with AI' })}
-          </h2>
-          <button
-            onClick={onClose}
-            className="text-gray-500 hover:text-gray-700"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        
+    <div className={modalBackdrop}>
+      <div className={`${modalPanel} max-w-md`}>
+        <ModalHeader
+          title={t('aiGenerate.title', { defaultValue: 'Generate Cards with AI' })}
+          onClose={onClose}
+          className="mb-2"
+        />
+
         {/* Remaining Generations */}
-        <div className="mb-4">
-          <div className="flex items-center">
-            <p className="text-sm text-gray-600">
-              {`AI generation credits remaining: ${typeof remainingCredits === 'number' ? remainingCredits : 0}`}
-            </p>
-          </div>
+        <div className="mb-6">
+          <p className={meta}>
+            {`AI generation credits remaining: ${typeof remainingCredits === 'number' ? remainingCredits : 0}`}
+          </p>
           {setAlreadyUsed && (
-            <p className="text-sm text-amber-600 mt-1">
+            <p className={`${notice} mt-3`}>
               {t('aiGenerate.setAlreadyUsed', { 
                 defaultValue: 'You have already used AI generation for this set'
               })}
@@ -198,46 +200,41 @@ export default function AIGenerateModal({ setId, targetLanguage, onClose, onCard
         </div>
         
         {/* Prompt Input */}
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+        <div>
+          <label htmlFor="aiPrompt" className={fieldLabel}>
             {t('aiGenerate.promptLabel', { defaultValue: 'What would you like to generate?' })}
           </label>
           <input
+            id="aiPrompt"
             type="text"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={PLACEHOLDER_PROMPTS[placeholderIndex]}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-polynesian_blue focus:border-polynesian_blue"
+            className={field}
             disabled={isGenerating || remainingCredits <= 0 || setAlreadyUsed}
           />
-          <p className="mt-1 text-xs text-gray-500">
+          <p className={`${meta} mt-1`}>
             {t('aiGenerate.promptHelp', { defaultValue: "For example: 'body parts', 'kitchen utensils', 'travel phrases'" })}
           </p>
         </div>
         
         {/* Error Message */}
         {error && (
-          <div className="mb-4 p-2 bg-red-50 text-red-700 rounded-md text-sm">
+          <p className={`${errorText} mt-4`} role="alert">
             {error}
-          </div>
+          </p>
         )}
         
         {/* Action Buttons */}
-        <div className="flex justify-end space-x-3">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50"
-          >
+        <div className={modalFooter}>
+          <button type="button" onClick={onClose} className={secondaryButton}>
             {t('app.cancel', { defaultValue: 'Cancel' })}
           </button>
           <button
+            type="button"
             onClick={handleGenerate}
             disabled={isGenerating || remainingCredits <= 0 || setAlreadyUsed}
-            className={`px-4 py-2 text-white rounded-md ${
-              isGenerating || remainingCredits <= 0 || setAlreadyUsed
-                ? 'bg-gray-400 cursor-not-allowed'
-                : 'bg-polynesian_blue hover:bg-polynesian_blue-600'
-            }`}
+            className={primaryButton}
           >
             {isGenerating ? 
               t('aiGenerate.generating', { defaultValue: 'Generating...' }) : 

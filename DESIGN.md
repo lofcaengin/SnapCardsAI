@@ -8,22 +8,24 @@ The app stays on React and Tailwind. Scoring stays `knew`, `guessed`, and `misse
 
 ## Color
 
-One accent. Blue is for the primary action and for progress fills. Mint, amber, and rose are only for the three ratings.
+The look follows uiarc.dev, like the landing page: light grey page, white cards, near-black actions. There is no coloured brand accent. Blue `mark` is only for tappable words in a text. Mint, amber, and rose are only for the three ratings.
 
 | Token | Hex | Use |
 |---|---|---|
-| `page` | `#EEF2F8` | Screen background. Soft blue tint. |
+| `page` | `#F7F7F7` | Screen background. Neutral light grey. |
 | `card` | `#FFFFFF` | Rows, study card, header chips. |
-| `ink` | `#0F172A` | Titles, the prompt, the translation. |
-| `muted` | `#475569` | Supporting sentences. |
-| `subtle` | `#64748B` | Meta, labels, counts. |
-| `line` | `#E2E8F0` | Card and button borders. |
-| `track` | `#E8EEF6` | Progress track. |
-| `accent` | `#2563EB` | Primary button, progress fill, text buttons. |
-| `accent-pressed` | `#1D4ED8` | Primary button while pressed. |
+| `ink` | `#262931` | Titles, the prompt, the translation. |
+| `muted` | `#5B626D` | Supporting sentences. |
+| `subtle` | `#6B7079` | Meta, labels, counts. |
+| `line` | `#ECECEC` | Card and button borders. |
+| `track` | `#ECECEC` | Progress track. |
+| `accent` | `#16171A` | Primary button, progress fill, text buttons. |
+| `accent-pressed` | `#2C2D31` | Primary button while pressed. |
 | `on-accent` | `#FFFFFF` | Label on the primary button. |
+| `mark` | `#2F5FD0` | Tappable and selected words in a text. |
+| `mark-bg` | `#DCE7FC` | Hover behind a tappable word. |
 
-White on `#2563EB` is the primary button pair. `#2563EB` on white is the text-button pair.
+White on `#16171A` is the primary button pair. `#16171A` on white is the text-button pair.
 
 ### Knew, mint
 
@@ -53,12 +55,12 @@ Selected is the state after the tap, until the next card. Pressed is only while 
 
 ## Typography
 
-Roboto, already the app sans. No second family.
+Geist for titles and the study prompt, at weight 400 with tight tracking. Inter for everything else. Both load from Google Fonts in `src/index.css`.
 
 | Token | Size / line | Weight | Use |
 |---|---|---|---|
-| `headline` | 36 / 44 | 600 | Study prompt and translation. Wraps as one phrase. |
-| `title` | 20 / 26 | 600 | Screen title |
+| `headline` | 40 / 46, Geist | 400 | Study prompt and translation. Wraps as one phrase. Tracking -0.04em. |
+| `title` | 24 / 30, Geist | 400 | Screen and dialog title. Tracking -0.035em. |
 | `row` | 16 / 22 | 600 | Deck name, card word |
 | `body` | 15 / 22 | 400 | Examples, descriptions |
 | `meta` | 13 / 18 | 400 | Language, counts, the German word under a translation |
@@ -76,9 +78,9 @@ Gaps: 8px between rows and between rating buttons, 12px inside a row, 16px betwe
 
 | Token | Value | Use |
 |---|---|---|
-| `radius-control` | 12px | Secondary buttons, rating buttons, chips |
-| `radius-card` | 16px | Deck rows, study card, page panels |
-| `radius-pill` | 999px | Primary button, progress fill |
+| `radius-control` | 14px | All buttons, rating buttons, chips, fields |
+| `radius-card` | 20px | Deck rows, study card, page panels |
+| `radius-pill` | 999px | Progress fill, avatar |
 | `border` | 1px solid `line` | Cards and secondary buttons |
 | `border-strong` | 2px solid | Selected rating only |
 
@@ -112,7 +114,7 @@ Knew, Guessed, and Missed replace Show answer when that height animation finishe
 
 ### Buttons
 
-Primary: fill `accent`, label `on-accent`, height 48px, padding 0 24px, `radius-pill`, weight 600. Pressed fill is `accent-pressed`. One primary per screen. Phone: full width under the study card. Desktop: the header trailing slot, or a 480px-wide button under Practice.
+Primary: fill `accent`, label `on-accent`, height 48px, padding 0 24px, `radius-control`, weight 600. Pressed fill is `accent-pressed`. One primary per screen. Phone: full width under the study card. Desktop: the header trailing slot, or a 480px-wide button under Practice.
 
 Secondary: `card` fill, `border`, `ink` label, height 44px, `radius-control`. Used for Back and other quiet controls that are still buttons.
 
@@ -142,16 +144,18 @@ Add these under `theme.extend` when the system is applied. Leave the existing co
 
 ```js
 colors: {
-  page: "#EEF2F8",
+  page: "#F7F7F7",
   card: "#FFFFFF",
-  ink: "#0F172A",
-  muted: "#475569",
-  subtle: "#64748B",
-  line: "#E2E8F0",
-  track: "#E8EEF6",
-  accent: "#2563EB",
-  "accent-pressed": "#1D4ED8",
+  ink: "#262931",
+  muted: "#5B626D",
+  subtle: "#6B7079",
+  line: "#ECECEC",
+  track: "#ECECEC",
+  accent: "#16171A",
+  "accent-pressed": "#2C2D31",
   "on-accent": "#FFFFFF",
+  mark: "#2F5FD0",
+  "mark-bg": "#DCE7FC",
   knew: "#047857",
   "knew-bg": "#ECFDF5",
   "knew-pressed": "#D1FAE5",
@@ -166,9 +170,13 @@ colors: {
   "missed-selected": "#FECDD3",
 },
 borderRadius: {
-  control: "12px",
-  card: "16px",
+  control: "14px",
+  card: "20px",
 },
 ```
 
 Rating borders use the state tables above. They are few enough to keep on the component rather than as extra theme keys.
+
+## Motion
+
+Page changes use the transitions-ds "Page side-by-side" recipe: 250ms, `cubic-bezier(0.22, 1, 0.36, 1)`, 8px slide and 3px blur. A deeper screen comes in from the right; going back, it comes in from the left. Tokens are in `src/styles/motion-tokens.css`, the page CSS in `src/styles/page-transitions.css`, and navigation goes through `useTransitionNavigate` in `src/lib/pageTransition.js`. Under reduced motion it stays a plain 250ms cross-fade with no slide or blur.

@@ -7,6 +7,8 @@ import {
   nextReviewState,
   summarizeReviews,
 } from './reviewSchedule';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 const MASTERY_COLLECTION = 'card_mastery';
 
@@ -15,6 +17,7 @@ function masteryRef(userId, setId) {
 }
 
 export async function getSetMasteryStatus(userId, setId) {
+  if (DEMO_MODE) return demo.getSetMasteryStatus(userId, setId);
   const masterySnap = await getDoc(masteryRef(userId, setId));
   if (!masterySnap.exists()) return {};
   return masterySnap.data().cards || {};
@@ -35,6 +38,11 @@ export async function recordScheduledReview(userId, setId, cardId, {
   intervals = DEFAULT_INTERVALS_DAYS,
   againDays = DEFAULT_AGAIN_DAYS,
 }) {
+  if (DEMO_MODE) {
+    return demo.recordScheduledReview(userId, setId, cardId, {
+      direction, rating, reviewId, reviewedAt, intervals, againDays,
+    });
+  }
   if (direction !== 'forward' && direction !== 'reverse') {
     throw new Error('Review direction must be forward or reverse.');
   }

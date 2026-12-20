@@ -2,6 +2,15 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { useTranslation } from '../contexts/TranslationContext';
 import PremiumModal from './PremiumModal';
 import HelpModal from './HelpModal';
+import {
+  ModalHeader,
+  field,
+  fieldLabel,
+  modalActions,
+  modalBackdrop,
+  primaryButton,
+  secondaryButton,
+} from './ModalParts';
 import { detectSentences } from '../utils/textUtils';
 
 export default function TextWordSelector({ onClose, onSelectWords, targetLanguage, isPremium = false }) {
@@ -219,7 +228,7 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
       const words = trimmedSentence.split(/\s+/);
       
       return (
-        <div key={sentenceIndex} className="mb-4 p-3 bg-gray-50 rounded-lg">
+        <div key={sentenceIndex} className="mb-3 rounded-control bg-page p-3 last:mb-0">
           <div className="flex flex-wrap gap-1">
             {words.map((word, wordIndex) => {
               // Use our helper function to clean the word
@@ -230,14 +239,14 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
                 <button
                   key={`${sentenceIndex}-${wordIndex}`}
                   onClick={() => handleWordSelection(cleanWord, trimmedSentence)}
-                  className={`px-2 py-1 rounded text-sm transition-colors ${
+                  className={`rounded-lg px-2 py-1 text-base leading-[22px] transition-colors ${
                     isSelected
-                      ? 'bg-moonstone text-white'
+                      ? 'bg-mark text-white'
                       : isInMultiSelection(cleanWord)
-                        ? 'bg-amber-500 text-white' // Amber color for multi-selection
+                        ? 'bg-card text-mark ring-2 ring-inset ring-mark' // Words being combined
                         : isMultiSelectMode
-                          ? 'hover:bg-amber-200 text-gray-700' // Amber hover in multi-select mode
-                          : 'hover:bg-gray-200 text-gray-700'
+                          ? 'text-ink hover:bg-mark-bg'
+                          : 'text-ink hover:bg-track'
                   }`}
                   type="button"
                 >
@@ -246,7 +255,7 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
               );
             })}
           </div>
-          <p className="text-xs text-gray-500 mt-2 italic">
+          <p className="mt-2 text-[13px] leading-[18px] text-subtle">
             {t('textWordSelector.clickWordsToSelect')}
           </p>
         </div>
@@ -255,39 +264,30 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col">
-        <div className="p-6 border-b">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center">
-              <h2 className="text-xl font-semibold text-gray-800">{t('textWordSelector.title')}</h2>
-              <button
-                onClick={() => setShowHelpModal(true)}
-                className="ml-2 text-gray-400 hover:text-gray-600 p-1 rounded-full hover:bg-gray-100"
-                title={t('textWordSelector.helpTooltip', { defaultValue: 'How it works' })}
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M12 21a9 9 0 100-18 9 9 0 000 18z" />
-                </svg>
-              </button>
-            </div>
+    <div className={modalBackdrop}>
+      <div className="flex max-h-[90vh] w-full max-w-[720px] flex-col overflow-hidden rounded-card border border-line bg-card">
+        <div className="border-b border-line px-4 sm:px-6 py-4">
+          <ModalHeader title={t('textWordSelector.title')} onClose={onClose} className="">
             <button
-              onClick={onClose}
-              className="text-gray-400 hover:text-gray-600"
+              type="button"
+              onClick={() => setShowHelpModal(true)}
+              className="flex h-11 w-11 shrink-0 items-center justify-center text-subtle"
+              title={t('textWordSelector.helpTooltip', { defaultValue: 'How it works' })}
+              aria-label={t('textWordSelector.helpTooltip', { defaultValue: 'How it works' })}
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M12 21a9 9 0 100-18 9 9 0 000 18z" />
               </svg>
             </button>
-          </div>
+          </ModalHeader>
         </div>
 
         {/* Scrollable content area */}
-        <div className="p-6 overflow-y-auto flex-grow space-y-6">
+        <div className="flex-grow space-y-6 overflow-y-auto p-4 sm:p-6">
 
           {/* Text Input */}
           <div>
-            <label htmlFor="inputText" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="inputText" className={fieldLabel}>
               {t('textWordSelector.pasteText', { language: targetLanguage })}
             </label>
             <textarea
@@ -295,7 +295,7 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
               value={text}
               onChange={handleTextChange}
               rows={6}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-polynesian_blue"
+              className={field}
               placeholder={t('textWordSelector.textPlaceholder', { language: targetLanguage })}
             />
           </div>
@@ -303,10 +303,10 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
           {/* Text with Word Selection */}
           {text.trim() && (
             <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-3">
+              <h3 className={`${fieldLabel} mb-2`}>
                 {t('textWordSelector.clickWordsToSelect')}:
               </h3>
-              <div className="border border-gray-200 rounded-lg p-4 max-h-60 overflow-y-auto">
+              <div className="max-h-60 overflow-y-auto rounded-control border border-line p-3">
                 {renderTextWithSelection()}
               </div>
             </div>
@@ -315,9 +315,9 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
         
         {/* Multi-select mode indicator */}
         {isMultiSelectMode && (
-          <div className="px-6 py-2 bg-amber-100 border-t border-amber-200">
-            <p className="text-sm text-amber-800 flex items-center">
-              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="border-t border-line bg-page px-4 sm:px-6 py-2">
+            <p className="flex items-center text-[13px] leading-[18px] text-ink">
+              <svg className="mr-2 h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
               {tempMultiSelection.length > 0 
@@ -335,8 +335,8 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
         
         {/* Selected Words Preview - Fixed position below scrollable content */}
         {selectedWords.length > 0 && (
-          <div className="px-6 py-3 border-t bg-white">
-            <h3 className="text-sm font-medium text-gray-700 mb-2">
+          <div className="border-t border-line bg-card px-4 sm:px-6 py-3">
+            <h3 className={fieldLabel}>
               {t('textWordSelector.selectedWordsPreview', { 
                 count: selectedWords.length,
                 limit: isPremium ? 300 : 30,
@@ -377,7 +377,11 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
                 return (
                   <span
                     key={index}
-                    className={`${wordData.isCombined ? 'bg-amber-600' : 'bg-moonstone'} text-white px-3 py-1 rounded-full text-sm flex items-center space-x-2`}
+                    className={`flex items-center gap-1 rounded-full py-1 pl-3 pr-1 text-[13px] leading-[18px] ${
+                      wordData.isCombined
+                        ? 'border border-mark bg-card text-mark'
+                        : 'bg-mark text-white'
+                    }`}
                   >
                     <span className="flex items-center">
                       {wordData.isCombined && (
@@ -389,7 +393,8 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
                     </span>
                     <button
                       onClick={() => handleWordSelection(wordData.word, wordData.sentence)}
-                      className={`hover:${wordData.isCombined ? 'bg-amber-700' : 'bg-moonstone-700'} rounded-full p-1`}
+                      type="button"
+                      className="rounded-full p-1"
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -404,9 +409,9 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
         
         {/* Processing Message - Shows between content and buttons when loading */}
         {loading && (
-          <div className="px-6 py-3 bg-amber-50 border-t border-amber-200">
-            <p className="text-sm text-amber-800 flex items-center">
-              <svg className="w-5 h-5 mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="border-t border-line bg-page px-4 sm:px-6 py-3">
+            <p className="flex items-center text-[13px] leading-[18px] text-ink">
+              <svg className="mr-2 h-5 w-5 shrink-0 animate-spin text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -416,18 +421,15 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
         )}
         
         {/* Action Buttons - Sticky Footer */}
-        <div className="p-6 border-t bg-white flex space-x-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-          >
+        <div className={`${modalActions} border-t border-line bg-card px-4 sm:px-6 py-4`}>
+          <button type="button" onClick={onClose} className={secondaryButton}>
             {t('app.cancel')}
           </button>
           <button
+            type="button"
             onClick={handleSubmit}
             disabled={loading || selectedWords.length === 0}
-            className="flex-1 px-4 py-2 bg-polynesian_blue text-white rounded-md hover:bg-polynesian_blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className={primaryButton}
           >
             {loading ? t('textWordSelector.processingWords') : t('textWordSelector.addSelectedWords') + ` (${selectedWords.length}/${isPremium ? 300 : 30})`}
           </button>
@@ -448,7 +450,7 @@ export default function TextWordSelector({ onClose, onSelectWords, targetLanguag
           onClose={() => setShowHelpModal(false)}
           title={t('textWordSelector.helpTitle', { defaultValue: 'How to Add Words from Text' })}
         >
-          <ol className="space-y-3 list-decimal pl-5">
+          <ol className="list-decimal space-y-3 pl-5">
             <li>{t('textWordSelector.step1', { language: targetLanguage, defaultValue: `Paste or type text in ${targetLanguage}` })}</li>
             <li>{t('textWordSelector.step2', { 
               defaultValue: isPremium 

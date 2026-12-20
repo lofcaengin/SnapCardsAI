@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useTransitionNavigate } from '../lib/pageTransition';
 import FlashcardPractice from './FlashcardPractice';
 import MasteryProgressBar from './MasteryProgressBar';
 import CardList from './CardList';
@@ -20,7 +20,7 @@ export const LoadingState = ({ t }) => (
  * Error state UI component
  */
 export const ErrorState = ({ errorMessage, t }) => {
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   
   return (
     <div className="min-h-screen bg-page flex items-center justify-center">
@@ -31,7 +31,7 @@ export const ErrorState = ({ errorMessage, t }) => {
         <p className="mb-6 text-muted">{errorMessage}</p>
         <button 
           onClick={() => navigate('/dashboard')} 
-          className="min-h-12 rounded-full bg-accent px-6 font-semibold text-on-accent"
+          className="min-h-12 rounded-control bg-accent px-6 font-semibold text-on-accent"
         >
           {t('common.backToDashboard', { defaultValue: 'Back to Dashboard' })}
         </button>

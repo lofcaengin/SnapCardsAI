@@ -34,9 +34,9 @@ const PracticeOptions = ({
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     };
   }, []);
 
@@ -56,7 +56,7 @@ const PracticeOptions = ({
       {/* Practice Button */}
       <button
         onClick={() => setDropdownOpen(!dropdownOpen)}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent active:bg-accent-pressed md:w-auto"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-control bg-accent px-6 font-semibold text-on-accent active:bg-accent-pressed md:w-auto"
         title={t('practice.startPractice')}
         aria-expanded={dropdownOpen}
         aria-haspopup="true"
@@ -77,15 +77,15 @@ const PracticeOptions = ({
       
       {/* Practice Options Dropdown */}
       {dropdownOpen && (
-        <div className="absolute left-0 mt-2 w-64 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+        <div className="mt-2 w-full rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 md:w-64">
           <div className="py-3 px-4" role="menu" aria-orientation="vertical">
-            <h3 className="text-sm font-medium text-gray-700 mb-3 border-b pb-2">
+            <h3 className="text-sm font-medium text-ink mb-3 border-b pb-2">
               {t('practice.options', { defaultValue: 'Practice Options' })}
             </h3>
 
             <div className="border-b pb-2 mb-1">
               <div className="flex items-center justify-between py-2">
-                <label htmlFor="practice-all-toggle" className="text-sm text-gray-700 cursor-pointer">
+                <label htmlFor="practice-all-toggle" className="text-sm text-ink cursor-pointer">
                   {t('practice.practiceAll', { defaultValue: 'Practice all' })}
                 </label>
                 <div className="relative inline-block w-10 align-middle select-none">
@@ -99,15 +99,15 @@ const PracticeOptions = ({
                   />
                   <label
                     htmlFor="practice-all-toggle"
-                    className={`block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-200 ease-in-out ${practiceAll ? 'bg-polynesian_blue' : 'bg-gray-300'}`}
+                    className={`block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-200 ease-in-out ${practiceAll ? 'bg-accent' : 'bg-line'}`}
                   >
                     <span
-                      className={`block h-6 w-6 rounded-full bg-white shadow transform transition-transform duration-200 ease-in-out ${practiceAll ? 'translate-x-4' : 'translate-x-0'}`}
+                      className={`block h-6 w-6 rounded-full bg-white border border-line transform transition-transform duration-200 ease-in-out ${practiceAll ? 'translate-x-4' : 'translate-x-0'}`}
                     ></span>
                   </label>
                 </div>
               </div>
-              <p className="pb-2 text-xs text-gray-500">
+              <p className="pb-2 text-xs text-subtle">
                 {t('practice.practiceAllHelp', { defaultValue: 'Cards that are not due keep their date.' })}
               </p>
             </div>
@@ -116,7 +116,7 @@ const PracticeOptions = ({
             <div className="flex items-center justify-between py-2">
               <label 
                 htmlFor="shuffle-toggle" 
-                className="text-sm text-gray-700 flex items-center cursor-pointer"
+                className="text-sm text-ink flex items-center cursor-pointer"
                 onClick={(e) => {
                   // Prevent event bubbling
                   e.stopPropagation();
@@ -134,7 +134,7 @@ const PracticeOptions = ({
                 <span>
                   {t('practice.shuffleCards', { defaultValue: 'Shuffle Cards' })}
                   {!aiCredits?.isPremium && (
-                    <span className="ml-1 text-xs text-purple-600 font-medium">
+                    <span className="ml-1 text-xs font-medium text-subtle">
                       ({t('common.premiumFeature', { defaultValue: 'Premium' })})
                     </span>
                   )}
@@ -163,10 +163,10 @@ const PracticeOptions = ({
                 />
                 <label 
                   htmlFor="shuffle-toggle" 
-                  className={`block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-200 ease-in-out ${shuffleCards && aiCredits?.isPremium ? 'bg-polynesian_blue' : 'bg-gray-300'}`}
+                  className={`block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-200 ease-in-out ${shuffleCards && aiCredits?.isPremium ? 'bg-accent' : 'bg-line'}`}
                 >
                   <span 
-                    className={`block h-6 w-6 rounded-full bg-white shadow transform transition-transform duration-200 ease-in-out ${shuffleCards && aiCredits?.isPremium ? 'translate-x-4' : 'translate-x-0'}`}
+                    className={`block h-6 w-6 rounded-full bg-white border border-line transform transition-transform duration-200 ease-in-out ${shuffleCards && aiCredits?.isPremium ? 'translate-x-4' : 'translate-x-0'}`}
                   ></span>
                 </label>
               </div>
@@ -176,7 +176,7 @@ const PracticeOptions = ({
             <div className="flex items-center justify-between py-2">
               <label 
                 htmlFor="swap-toggle" 
-                className="text-sm text-gray-700 flex items-center cursor-pointer"
+                className="text-sm text-ink flex items-center cursor-pointer"
                 onClick={() => !aiCredits?.isPremium && onOpenPremiumModal && onOpenPremiumModal()}
               >
                 <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,7 +185,7 @@ const PracticeOptions = ({
                 <span>
                   {t('practice.swapLanguages', { defaultValue: 'Swap Languages' })}
                   {!aiCredits?.isPremium && (
-                    <span className="ml-1 text-xs text-purple-600 font-medium">
+                    <span className="ml-1 text-xs font-medium text-subtle">
                       ({t('common.premiumFeature', { defaultValue: 'Premium' })})
                     </span>
                   )}
@@ -206,10 +206,10 @@ const PracticeOptions = ({
                 />
                 <label 
                   htmlFor="swap-toggle" 
-                  className={`block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-200 ease-in-out ${swapLanguages && aiCredits?.isPremium ? 'bg-polynesian_blue' : 'bg-gray-300'}`}
+                  className={`block overflow-hidden h-6 rounded-full cursor-pointer transition-colors duration-200 ease-in-out ${swapLanguages && aiCredits?.isPremium ? 'bg-accent' : 'bg-line'}`}
                 >
                   <span 
-                    className={`block h-6 w-6 rounded-full bg-white shadow transform transition-transform duration-200 ease-in-out ${swapLanguages && aiCredits?.isPremium ? 'translate-x-4' : 'translate-x-0'}`}
+                    className={`block h-6 w-6 rounded-full bg-white border border-line transform transition-transform duration-200 ease-in-out ${swapLanguages && aiCredits?.isPremium ? 'translate-x-4' : 'translate-x-0'}`}
                   ></span>
                 </label>
               </div>
@@ -218,7 +218,7 @@ const PracticeOptions = ({
             {/* Premium upgrade message if not premium */}
             {!aiCredits?.isPremium && (
               <div 
-                className="mt-2 p-2 bg-purple-50 text-xs text-purple-700 rounded-md cursor-pointer hover:bg-purple-100 transition-colors"
+                className="mt-2 cursor-pointer rounded-control border border-line bg-page p-2 text-xs text-ink transition-colors hover:bg-line"
                 onClick={(e) => {
                   // Prevent event bubbling
                   e.stopPropagation();
@@ -244,7 +244,7 @@ const PracticeOptions = ({
             {/* Start Practice Button */}
             <button
               onClick={handleStartPractice}
-              className="mt-3 min-h-12 w-full rounded-full bg-accent px-4 font-semibold text-on-accent active:bg-accent-pressed"
+              className="mt-3 min-h-12 w-full rounded-control bg-accent px-4 font-semibold text-on-accent active:bg-accent-pressed"
             >
               {t('practice.startWithOptions', { defaultValue: 'Start Practice' })}
             </button>

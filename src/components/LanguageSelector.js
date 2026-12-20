@@ -15,7 +15,7 @@ const LanguageSelector = () => {
       <select 
         value={language} 
         onChange={(e) => setLanguage(e.target.value)}
-        className="md:hidden appearance-none bg-white border border-gray-300 rounded-md py-2 text-sm focus:outline-none focus:ring-2 focus:ring-polynesian_blue focus:border-polynesian_blue pl-2 pr-6"
+        className="md:hidden min-h-11 appearance-none rounded-control border border-line bg-card text-[15px] text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 ps-2 pe-7"
         title={availableLanguages.find(lang => lang.code === language)?.nativeName}
         aria-label="Select language"
       >
@@ -30,7 +30,8 @@ const LanguageSelector = () => {
       <select 
         value={language} 
         onChange={(e) => setLanguage(e.target.value)}
-        className="hidden md:block appearance-none bg-white border border-gray-300 rounded-md py-2 text-sm focus:outline-none focus:ring-2 focus:ring-polynesian_blue focus:border-polynesian_blue pl-3 pr-8"
+        className="hidden md:block min-h-11 appearance-none rounded-control border border-line bg-card text-[15px] text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 ps-3 pe-9"
+        aria-label="Select language"
       >
         {availableLanguages.map((lang) => (
           <option key={lang.code} value={lang.code}>
@@ -39,7 +40,7 @@ const LanguageSelector = () => {
         ))}
       </select>
       
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+      <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center px-2 text-subtle">
         <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
           <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
         </svg>

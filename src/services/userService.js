@@ -6,6 +6,8 @@ import {
   setDoc
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 // Collections
 const USERS_COLLECTION = 'users';
@@ -51,6 +53,7 @@ function daysBetween(date1, date2) {
  * @returns {Object} Object containing remaining credits and premium status
  */
 export async function getUserAICredits(userId) {
+  if (DEMO_MODE) return demo.getUserAICredits(...arguments);
   try {
     console.log('Getting AI credits for user:', userId);
     const userDocRef = doc(db, USERS_COLLECTION, userId);
@@ -87,6 +90,7 @@ export async function getUserAICredits(userId) {
  * @returns {Promise<boolean>} Success status
  */
 export async function updateUserAICredits(userId, credits) {
+  if (DEMO_MODE) return demo.updateUserAICredits(...arguments);
   try {
     const userDocRef = doc(db, USERS_COLLECTION, userId);
     
@@ -139,6 +143,7 @@ export async function updateUserAICredits(userId, credits) {
  * @returns {Promise<boolean>} Success status
  */
 export async function updateUserTextCredits(userId, credits) {
+  if (DEMO_MODE) return demo.updateUserTextCredits(...arguments);
   try {
     const userDocRef = doc(db, USERS_COLLECTION, userId);
     

@@ -27,6 +27,7 @@ const en = {
   // General UI
   app: {
     name: "Flash Cards",
+    account: "Account",
     tagline: "Learn languages effectively with AI-powered flashcards",
     loading: "Loading...",
     error: "An error occurred",

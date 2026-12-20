@@ -26,14 +26,14 @@ const SetActionButtons = ({
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     };
   }, []);
 
   return (
-    <div className="mb-4 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
+    <div className="mb-4 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-start">
       {/* Practice Options Dropdown */}
       <PracticeOptions 
         onStartPractice={onStartPractice}
@@ -107,7 +107,7 @@ const SetActionButtons = ({
           
           {/* Dropdown Menu */}
           {dropdownOpen && (
-            <div className="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+            <div className="mt-2 w-56 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5">
               <div className="py-1" role="menu" aria-orientation="vertical">
                 {/* Manual Add Option */}
                 <button
@@ -115,10 +115,10 @@ const SetActionButtons = ({
                     onAddCard();
                     setDropdownOpen(false);
                   }}
-                  className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center space-x-2"
+                  className="w-full text-left px-4 py-2 text-sm text-ink hover:bg-page flex items-center space-x-2"
                   role="menuitem"
                 >
-                  <div className="w-2 h-2 rounded-full bg-moonstone"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#afc7f6]"></div>
                   <span>{t('cards.manual', { defaultValue: 'Manual' })}</span>
                 </button>
                 
@@ -128,10 +128,10 @@ const SetActionButtons = ({
                     onShowAIGenerate();
                     setDropdownOpen(false);
                   }}
-                  className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center space-x-2"
+                  className="w-full text-left px-4 py-2 text-sm text-ink hover:bg-page flex items-center space-x-2"
                   role="menuitem"
                 >
-                  <div className="w-2 h-2 rounded-full bg-purple-600"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#e9babb]"></div>
                   <span>{t('aiGenerate.buttonText', { defaultValue: 'Generate with AI' })}</span>
                   <span className="ml-1 text-xs font-medium">
                     {`(${aiCredits?.isPremium ? aiCredits?.remaining || 30 : aiCredits?.remaining || 0})`}
@@ -144,10 +144,10 @@ const SetActionButtons = ({
                     onShowTextSelector();
                     setDropdownOpen(false);
                   }}
-                  className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center space-x-2"
+                  className="w-full text-left px-4 py-2 text-sm text-ink hover:bg-page flex items-center space-x-2"
                   role="menuitem"
                 >
-                  <div className="w-2 h-2 rounded-full bg-tekhelet"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#e8d9ad]"></div>
                   <span>{t('sets.addFromText')}</span>
                   <span className="ml-1 text-xs font-medium">
                     {`(${aiCredits?.isPremium ? aiCredits?.textCredits || 30 : aiCredits?.textCredits || 0})`}

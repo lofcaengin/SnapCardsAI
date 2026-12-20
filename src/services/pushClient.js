@@ -1,4 +1,6 @@
 import { auth } from '../firebase/config';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 export function isInstalledPwa() {
   if (typeof window === 'undefined') return false;
@@ -38,6 +40,7 @@ async function registration() {
 }
 
 export async function currentPushEndpoint() {
+  if (DEMO_MODE) return demo.currentPushEndpoint(...arguments);
   if (!('serviceWorker' in navigator)) return null;
   const ready = await navigator.serviceWorker.getRegistration('/sw.js');
   if (!ready) return null;
@@ -46,6 +49,7 @@ export async function currentPushEndpoint() {
 }
 
 export async function enableReminders() {
+  if (DEMO_MODE) return demo.enableReminders(...arguments);
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('Notifications were not allowed');
   const keyResponse = await fetch('/.netlify/functions/push');
@@ -65,6 +69,7 @@ export async function enableReminders() {
 }
 
 export async function disableReminders() {
+  if (DEMO_MODE) return demo.disableReminders(...arguments);
   const ready = await navigator.serviceWorker.getRegistration('/sw.js');
   const subscription = ready ? await ready.pushManager.getSubscription() : null;
   if (subscription) await subscription.unsubscribe();

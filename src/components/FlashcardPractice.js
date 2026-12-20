@@ -36,7 +36,7 @@ function createReviewId() {
 function AnswerBody({ answer, source, native, english, nativeLabel, englishLabel, measure = false }) {
   return (
     <div>
-      <h2 className="w-full break-words text-center text-[36px] font-semibold leading-[44px] text-ink">
+      <h2 className="w-full break-words text-center font-display text-[40px] font-normal leading-[46px] tracking-[-0.04em] text-ink">
         {answer}
       </h2>
       {source ? (
@@ -294,9 +294,9 @@ export default function FlashcardPractice({
   if (!currentCard) {
     return (
       <div className="w-full" data-set-id={setId || undefined}>
-        <div className="text-[20px] font-semibold leading-[26px] text-ink">{setName}</div>
+        <div className="font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">{setName}</div>
         <div className="mt-4 rounded-card border border-line bg-card p-6">
-          <h2 className="text-[20px] font-semibold leading-[26px] text-ink">
+          <h2 className="font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">
             {t('practice.nothingDue', { defaultValue: 'Nothing due' })}
           </h2>
           <p className="mt-2 text-[15px] leading-[22px] text-muted">
@@ -306,7 +306,7 @@ export default function FlashcardPractice({
             <button
               type="button"
               onClick={onPracticeAll}
-              className="mt-4 min-h-12 w-full rounded-full bg-accent px-6 text-base font-semibold text-on-accent active:bg-accent-pressed"
+              className="mt-4 min-h-12 w-full rounded-control bg-accent px-6 text-base font-semibold text-on-accent active:bg-accent-pressed"
             >
               {t('practice.practiceAll', { defaultValue: 'Practice all' })}
             </button>
@@ -362,7 +362,7 @@ export default function FlashcardPractice({
   return (
     <div className="w-full" data-set-id={setId || undefined}>
       <div className="flex items-baseline justify-between gap-2">
-        <div className="text-[20px] font-semibold leading-[26px] text-ink">{item.setName || setName}</div>
+        <div className="font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">{item.setName || setName}</div>
         <div className="text-[13px] leading-[18px] text-subtle">
           {currentIndex + 1} of {queue.length}
         </div>
@@ -389,7 +389,7 @@ export default function FlashcardPractice({
               className={`transform-style-preserve-3d relative h-full min-h-[240px] ${phase !== 'front' ? 'rotate-y-180' : ''} ${phase === 'flipping' || phase === 'expanding' ? 'transition-transform duration-500 ease' : ''}`}
             >
               <div className={`backface-hidden flex min-h-[240px] items-center justify-center rounded-card border border-line bg-card p-6 ${phase === 'front' ? 'relative' : 'absolute inset-0'}`}>
-                <h2 className="w-full break-words text-center text-[36px] font-semibold leading-[44px] text-ink">
+                <h2 className="w-full break-words text-center font-display text-[40px] font-normal leading-[46px] tracking-[-0.04em] text-ink">
                   {prompt}
                 </h2>
               </div>
@@ -435,7 +435,7 @@ export default function FlashcardPractice({
             type="button"
             onClick={reveal}
             disabled={phase !== 'front'}
-            className="min-h-12 w-full rounded-full bg-accent px-6 text-base font-semibold text-on-accent active:bg-accent-pressed disabled:opacity-100"
+            className="min-h-12 w-full rounded-control bg-accent px-6 text-base font-semibold text-on-accent active:bg-accent-pressed disabled:opacity-100"
           >
             {t('practice.showAnswer', { defaultValue: 'Show answer' })}
           </button>

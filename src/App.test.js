@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
 function recentReset() {
@@ -25,7 +25,7 @@ test('guest sees the landing page and cannot open the dashboard', async () => {
   window.history.pushState({}, '', '/dashboard');
   render(<App />);
 
-  expect(await screen.findByRole('button', { name: 'Signup/Login' })).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Log in' })).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'My Sets' })).not.toBeInTheDocument();
 });
 
@@ -33,10 +33,11 @@ test('logging in opens the dashboard and shows the saved set', async () => {
   seedLearner();
   render(<App />);
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Signup/Login' }));
-  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'learner@example.com' } });
-  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Log In' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Log in' }));
+  const dialog = screen.getByRole('dialog', { name: 'Log in' });
+  fireEvent.change(within(dialog).getByLabelText('Email'), { target: { value: 'learner@example.com' } });
+  fireEvent.change(within(dialog).getByLabelText('Password'), { target: { value: 'secret' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Log in' }));
 
   expect(await screen.findByRole('heading', { name: 'My Sets' })).toBeInTheDocument();
   expect(await screen.findByRole('heading', { name: 'Kitchen' })).toBeInTheDocument();
@@ -56,7 +57,8 @@ test('signing out returns to the landing page', async () => {
   seedLearner();
   render(<App />);
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Sign Out' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Account' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Sign Out' }));
 
-  expect(await screen.findByRole('button', { name: 'Signup/Login' })).toBeInTheDocument();
+  expect(await screen.findByRole('button', { name: 'Log in' })).toBeInTheDocument();
 });

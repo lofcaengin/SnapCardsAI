@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useTransitionNavigate } from '../lib/pageTransition';
 import { useTranslation } from '../contexts/TranslationContext';
 import LanguageSelector from './LanguageSelector';
 
 export default function SetHeader({ set, onUpdateSetName, cardCount }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const [isEditingSetName, setIsEditingSetName] = useState(false);
   const [setName, setSetName] = useState(set?.name || '');
 
@@ -50,12 +50,12 @@ export default function SetHeader({ set, onUpdateSetName, cardCount }) {
                 onChange={(e) => setSetName(e.target.value)}
                 onBlur={handleUpdateSetName}
                 onKeyPress={(e) => e.key === 'Enter' && handleUpdateSetName()}
-                className="w-full border-b border-line bg-transparent text-[20px] font-semibold leading-[26px] text-ink focus:outline-none"
+                className="w-full border-b border-line bg-transparent font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink focus:outline-none"
                 autoFocus
               />
             ) : (
               <div className="flex items-center gap-2">
-                <h1 className="text-[20px] font-semibold leading-[26px] text-ink">
+                <h1 className="font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">
                   {set?.name || t('sets.flashcardSet', { defaultValue: 'Flashcard Set' })}
                 </h1>
                 <button

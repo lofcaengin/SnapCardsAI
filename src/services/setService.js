@@ -13,6 +13,8 @@ import {
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { getRandomWordsForUser } from '../utils/sampleData';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 // Collections
 const SETS_COLLECTION = 'flashcard_sets';
@@ -24,6 +26,7 @@ const CARDS_COLLECTION = 'flashcards';
  * @returns {Promise<Object>} The created set
  */
 export async function createDefaultSet(userId) {
+  if (DEMO_MODE) return demo.createDefaultSet(...arguments);
   console.log("Creating default set for user:", userId);
   const randomWords = getRandomWordsForUser(userId);
   console.log("Random words selected:", randomWords.length);
@@ -73,6 +76,7 @@ export async function createDefaultSet(userId) {
  * @returns {Promise<Array>} Array of set objects
  */
 export async function getUserSets(userId) {
+  if (DEMO_MODE) return demo.getUserSets(...arguments);
   try {
     let sets = [];
     
@@ -125,6 +129,7 @@ export async function getUserSets(userId) {
  * @returns {Promise<Object>} The created set
  */
 export async function createSet(userId, setData) {
+  if (DEMO_MODE) return demo.createSet(...arguments);
   try {
     const newSet = {
       ...setData,
@@ -149,6 +154,7 @@ export async function createSet(userId, setData) {
  * @returns {Promise<void>}
  */
 export async function updateSet(setId, updates) {
+  if (DEMO_MODE) return demo.updateSet(...arguments);
   const setRef = doc(db, SETS_COLLECTION, setId);
   await updateDoc(setRef, {
     ...updates,
@@ -162,6 +168,7 @@ export async function updateSet(setId, updates) {
  * @returns {Promise<void>}
  */
 export async function deleteSet(setId) {
+  if (DEMO_MODE) return demo.deleteSet(...arguments);
   try {
     // Delete all cards in the set
     const cardsQuery = query(
@@ -187,6 +194,7 @@ export async function deleteSet(setId) {
  * @returns {Promise<Object|null>} The set object or null if not found
  */
 export async function getSetById(setId) {
+  if (DEMO_MODE) return demo.getSetById(...arguments);
   try {
     console.log('Getting set by ID:', setId);
     const setRef = doc(db, SETS_COLLECTION, setId);

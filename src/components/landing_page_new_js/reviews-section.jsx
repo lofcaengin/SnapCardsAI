@@ -1,4 +1,5 @@
 import React from 'react'
+import { card, container, section, sectionTitle } from './landing-ui'
 
 const reviews = [
   {
@@ -35,35 +36,27 @@ const reviews = [
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-polynesian_blue-900 mb-4">What Our Users Say</h2>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {reviews.map((review, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-shadow"
-            >
-              <div className="flex items-center mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+    <section id="reviews" className={`${section} scroll-mt-4`}>
+      <div className={container}>
+        <h2 className={sectionTitle}>What learners say</h2>
+        <ul className="mt-12 grid gap-3 font-text md:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((review) => (
+            <li key={review.author} className={`${card} flex flex-col p-6 md:p-8`}>
+              <div className="mb-4 flex gap-0.5 text-[#262931]" role="img" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <svg key={i} viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                    <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
                   </svg>
                 ))}
               </div>
-
-              <p className="text-gray-700 mb-6 leading-relaxed italic">"{review.text}"</p>
-
-              <div className="border-t pt-4">
-                <p className="font-semibold text-polynesian_blue-900">– {review.author}</p>
-                <p className="text-sm text-gray-600">{review.role}</p>
-              </div>
-            </div>
+              <blockquote className="flex-1 text-[17px] leading-[1.55] text-[#262931]">
+                “{review.text}”
+              </blockquote>
+              <p className="mt-8 text-[15px] font-medium leading-[22px] text-[#262931]">{review.author}</p>
+              <p className="text-[14px] leading-5 text-[#6b7079]">{review.role}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

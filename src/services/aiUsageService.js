@@ -6,6 +6,8 @@ import {
   setDoc
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 // Collections
 const AI_USAGE_COLLECTION = 'ai_usage';
@@ -16,6 +18,7 @@ const AI_USAGE_COLLECTION = 'ai_usage';
  * @returns {Object} Object containing usage status
  */
 export async function getSetAIUsage(setId) {
+  if (DEMO_MODE) return demo.getSetAIUsage(...arguments);
   try {
     const usageDocRef = doc(db, AI_USAGE_COLLECTION, setId);
     const usageDoc = await getDoc(usageDocRef);
@@ -38,6 +41,7 @@ export async function getSetAIUsage(setId) {
  * @returns {Promise<boolean>} Success status
  */
 export async function updateSetAIUsage(setId, used) {
+  if (DEMO_MODE) return demo.updateSetAIUsage(...arguments);
   try {
     const usageDocRef = doc(db, AI_USAGE_COLLECTION, setId);
     await updateDoc(usageDocRef, {

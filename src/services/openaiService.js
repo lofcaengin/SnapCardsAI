@@ -1,5 +1,7 @@
 import { auth } from '../firebase/config';
 import { browserTestMode, mockFlashcards, mockTranslation } from './browserTestMode';
+import { DEMO_MODE } from '../demo/demoMode';
+import * as demo from '../demo/demoServices';
 
 function createFallbackTranslation(word, sentence) {
   return {
@@ -52,6 +54,7 @@ async function callOpenAI(body) {
  * @returns {Promise<Array>}
  */
 export async function generateFlashcards(prompt, targetLanguage, setId) {
+  if (DEMO_MODE) return demo.generateFlashcards(...arguments);
   if (browserTestMode()) return mockFlashcards(prompt, targetLanguage);
   const payload = await callOpenAI({
     operation: 'generate',
@@ -63,6 +66,7 @@ export async function generateFlashcards(prompt, targetLanguage, setId) {
 }
 
 export async function translateWordInContext(word, sentence, targetLanguage, siteLanguage = 'English', setId) {
+  if (DEMO_MODE) return demo.translateWordInContext(...arguments);
   if (browserTestMode()) return mockTranslation(word, sentence);
   try {
     const payload = await callOpenAI({

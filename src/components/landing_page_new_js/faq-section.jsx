@@ -1,54 +1,58 @@
 import React from 'react'
+import { container, focusRing, section, sectionTitle } from './landing-ui'
 
-// SVG Icon Component
 const ChevronDown = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
     <path d="M6 9l6 6 6-6" />
   </svg>
 )
 
+// Answers follow the limits enforced in netlify/functions/usageLimits.js
+// and the schedule in src/services/reviewSchedule.js.
 const faqs = [
   {
-    question: "Can I learn any language with this app?",
-    answer: "Yes. The AI supports nearly all modern languages and dialects.",
+    question: 'Is it free?',
+    answer:
+      'Yes. On the free plan you can make as many sets and hand-written cards as you like. AI help is counted in credits: 3 AI-generated sets and 3 text imports of up to 30 words each, refilled every 30 days. Premium raises those limits.',
   },
   {
-    question: "Do I have to create all flashcards manually?",
-    answer: "Not at all. You can use our AI to generate sets by topic or extract cards from your own text.",
+    question: 'Which languages can I study?',
+    answer:
+      'German, Spanish, French, Italian, Portuguese, Russian, Chinese, Japanese, Korean, Arabic, Dutch, Swedish, Norwegian, Danish and Finnish.',
   },
   {
-    question: "Is there spaced repetition?",
-    answer: "Yes. Cards are scheduled to help you master words over time, based on your performance.",
+    question: 'Where do the translations come from?',
+    answer:
+      'An AI model translates each word together with the sentence it appears in, so you get the meaning that fits that sentence. If a card is not quite right, you can edit it.',
   },
   {
-    question: "Can I organize different sets for different topics?",
-    answer: "Absolutely. Group your vocabulary however you want—exam prep, slang, business, travel.",
+    question: 'How does the review schedule work?',
+    answer:
+      'A new card comes back the next day. Each time you rate it Knew, the gap grows to 3, 7, 14 and then 30 days. Guessed and Missed bring it back the next day, and Missed also moves it one step lower.',
   },
   {
-    question: "Will I see example sentences?",
-    answer: "Yes. AI-generated flashcards include contextual sentences in both your native and target language.",
+    question: 'Does it work on my phone?',
+    answer:
+      'Yes, in any modern browser. On iPhone you can add it to your Home Screen so it opens like an app, and turn on reminders for difficult words.',
   },
 ]
 
 export function FAQSection() {
   return (
-    <section id="faq" className="py-20 bg-gradient-to-br from-polynesian_blue-50 to-moonstone-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-polynesian_blue-900 mb-4">Frequently Asked Questions</h2>
-        </div>
-
-        <div className="max-w-3xl mx-auto space-y-6">
-          {faqs.map((faq, index) => (
-            <div key={index} className="bg-white rounded-xl shadow-lg border border-gray-100">
-              <div className="p-8">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-polynesian_blue-900 pr-8">{faq.question}</h3>
-                  <ChevronDown className="w-6 h-6 text-gray-400 flex-shrink-0" />
-                </div>
-                <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-              </div>
-            </div>
+    <section id="faq" className={`${section} scroll-mt-4`}>
+      <div className={`${container} grid gap-10 lg:grid-cols-[1fr_680px] lg:gap-16`}>
+        <h2 className={`${sectionTitle} max-w-[420px] self-start lg:sticky lg:top-8`}>Questions</h2>
+        <div className="divide-y divide-[#ececec] border-y border-[#ececec] font-text">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="group">
+              <summary
+                className={`flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-4 rounded-[10px] py-5 text-[18px] font-medium leading-[26px] text-[#262931] [&::-webkit-details-marker]:hidden ${focusRing}`}
+              >
+                {faq.question}
+                <ChevronDown className="h-5 w-5 shrink-0 text-[#6b7079] transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <p className="-mt-1 max-w-[600px] pb-6 text-[16px] leading-[1.6] text-[#5b626d]">{faq.answer}</p>
+            </details>
           ))}
         </div>
       </div>

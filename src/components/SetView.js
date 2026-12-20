@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { useTransitionNavigate } from '../lib/pageTransition';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from '../contexts/TranslationContext';
 import { useModalState } from '../hooks/useModalState';
@@ -26,7 +27,7 @@ import './FlashcardPractice.css';
 export default function SetView() {
   const { setId } = useParams();
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const { currentUser } = useAuth();
   const { t, language } = useTranslation();
   

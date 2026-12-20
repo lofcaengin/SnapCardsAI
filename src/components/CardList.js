@@ -6,7 +6,7 @@ export default function CardList({ cards, onEditCard, onDeleteCard }) {
 
   return (
     <div className="mt-8">
-      <h2 className="mb-4 text-[20px] font-semibold leading-[26px] text-ink">
+      <h2 className="mb-4 font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">
         {t('sets.cards', { defaultValue: 'Cards' })} ({cards.length})
       </h2>
       {cards.length > 0 ? (
@@ -55,13 +55,13 @@ export default function CardList({ cards, onEditCard, onDeleteCard }) {
         </div>
       ) : (
         <div className="text-center py-12">
-          <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-24 h-24 bg-page rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-12 h-12 text-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
           </div>
-          <h3 className="text-xl font-semibold text-gray-700 mb-2">{t('cards.noCards')}</h3>
-          <p className="text-gray-500 mb-4">{t('cards.addFirstCard', { defaultValue: 'Add your first flashcard to get started!' })}</p>
+          <h3 className="text-xl font-semibold text-ink mb-2">{t('cards.noCards')}</h3>
+          <p className="text-subtle mb-4">{t('cards.addFirstCard', { defaultValue: 'Add your first flashcard to get started!' })}</p>
         </div>
       )}
     </div>

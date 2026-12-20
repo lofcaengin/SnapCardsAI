@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 import { useTranslation } from '../contexts/TranslationContext';
+import {
+  modalBackdrop,
+  modalPanel,
+  modalTitle,
+  notice,
+  primaryButton,
+  textButton,
+} from './ModalParts';
 
 /**
  * Modal component for premium upgrade and credit purchase
@@ -21,24 +29,19 @@ const PremiumModal = ({ onClose, limitType }) => {
 
   if (showThankYou) {
     return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-lg p-6 w-full max-w-md">
-          <h2 className="text-2xl font-bold mb-4 text-center text-polynesian_blue-700">
+      <div className={modalBackdrop}>
+        <div className={`${modalPanel} max-w-md text-center`}>
+          <h2 className={`${modalTitle} mb-2`}>
             {t('premium.thankYou', { defaultValue: 'Thank you for your interest in Premium!' })}
           </h2>
           
-          <p className="mb-6 text-center">
+          <p className="mb-6 text-[15px] leading-[22px] text-muted">
             {t('premium.demoMessage', { defaultValue: 'This is a demo. In the full version, this would process payment.' })}
           </p>
           
-          <div className="flex justify-center">
-            <button
-              onClick={onClose}
-              className="bg-polynesian_blue-600 text-white py-2 px-6 rounded-lg hover:bg-polynesian_blue-700 transition-colors"
-            >
-              {t('app.close', { defaultValue: 'Close' })}
-            </button>
-          </div>
+          <button type="button" onClick={onClose} className={`${primaryButton} w-full sm:w-auto`}>
+            {t('app.close', { defaultValue: 'Close' })}
+          </button>
         </div>
       </div>
     );
@@ -76,99 +79,62 @@ const PremiumModal = ({ onClose, limitType }) => {
     }
   };
 
+  const features = [
+    t('premium.features.aiCredits', { defaultValue: 'Generate perfect flashcards with AI in seconds (30 uses per month)' }),
+    t('premium.features.textCredits', { defaultValue: 'Create cards from your own texts 30 times per month (10x standard)' }),
+    t('premium.features.shuffleCards', { defaultValue: 'Shuffle cards during practice to improve memory retention' }),
+    t('premium.features.swapLanguages', { defaultValue: 'Swap languages to practice translation in both directions' }),
+    t('premium.features.creditReset', { defaultValue: 'All credits reset monthly - use them or lose them!' }),
+    t('premium.features.wordSelection', { defaultValue: 'Extract up to 300 words from a single text (10x more)' }),
+    t('premium.features.promptLength', { defaultValue: 'Create complex AI prompts up to 50 words for better results' }),
+    t('premium.features.multipleGenerations', { defaultValue: 'Use AI multiple times on the same set for perfect results' }),
+    t('premium.features.prioritySupport', { defaultValue: 'Get priority support when you need help' }),
+  ];
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg p-6 w-full max-w-md max-h-[90vh] overflow-y-auto">
-        <h2 className="text-2xl font-bold mb-2 text-polynesian_blue-700">
+    <div className={modalBackdrop}>
+      <div className={`${modalPanel} max-w-md`}>
+        <h2 className={`${modalTitle} mb-1`}>
           {t('premium.title', { defaultValue: 'Upgrade to Premium' })}
         </h2>
-        
-        {limitType && limitType !== 'upgrade' && (
-          <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-            <h3 className="font-bold text-amber-700 mb-1">{t('premium.limitReached.title', { defaultValue: 'Limit Reached' })}</h3>
-            <p>{getLimitMessage()}</p>
-          </div>
-        )}
-        
-        <p className="mb-4">
+        <p className="mb-4 text-[15px] leading-[22px] text-muted">
           {t('premium.description', { defaultValue: 'Get more features and higher limits with Premium membership' })}
         </p>
         
-        <div className="mb-6 p-4 bg-polynesian_blue-50 rounded-lg">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-lg">{t('premium.monthlyPrice', { defaultValue: '€4,99/month' })}</h3>
+        {limitType && limitType !== 'upgrade' && (
+          <div className={`${notice} mb-4`}>
+            <h3 className="mb-1 font-semibold">{t('premium.limitReached.title', { defaultValue: 'Limit Reached' })}</h3>
+            <p className="text-muted">{getLimitMessage()}</p>
           </div>
+        )}
+        
+        <div className="rounded-card border border-line bg-page p-4">
+          <h3 className="mb-3 font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">
+            {t('premium.monthlyPrice', { defaultValue: '€4,99/month' })}
+          </h3>
           
-          <ul className="space-y-2 mb-4">
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.aiCredits', { defaultValue: 'Generate perfect flashcards with AI in seconds (30 uses per month)' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.textCredits', { defaultValue: 'Create cards from your own texts 30 times per month (10x standard)' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.shuffleCards', { defaultValue: 'Shuffle cards during practice to improve memory retention' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.swapLanguages', { defaultValue: 'Swap languages to practice translation in both directions' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.creditReset', { defaultValue: 'All credits reset monthly - use them or lose them!' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.wordSelection', { defaultValue: 'Extract up to 300 words from a single text (10x more)' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.promptLength', { defaultValue: 'Create complex AI prompts up to 50 words for better results' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.multipleGenerations', { defaultValue: 'Use AI multiple times on the same set for perfect results' })}
-            </li>
-            <li className="flex items-start">
-              <svg className="h-5 w-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              {t('premium.features.prioritySupport', { defaultValue: 'Get priority support when you need help' })}
-            </li>
+          <ul className="mb-4 space-y-2">
+            {features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2 text-[15px] leading-[22px] text-ink">
+                <svg className="mt-0.5 h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                {feature}
+              </li>
+            ))}
           </ul>
           
           <button
+            type="button"
             onClick={() => handlePurchaseClick('premium')}
-            className="w-full bg-polynesian_blue-600 text-white py-3 px-4 rounded-lg hover:bg-polynesian_blue-700 transition-colors mb-4"
+            className={`${primaryButton} w-full`}
           >
             {t('premium.subscribe', { defaultValue: 'Subscribe Now' })}
           </button>
         </div>
         
-        <div className="flex justify-end">
-          <button
-            onClick={onClose}
-            className="text-gray-600 hover:text-gray-800 transition-colors"
-          >
+        <div className="mt-2 flex justify-center">
+          <button type="button" onClick={onClose} className={textButton}>
             {t('premium.notNow', { defaultValue: 'Not Now' })}
           </button>
         </div>

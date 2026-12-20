@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
 import { languages } from '../utils/languageUtils';
 import { useTranslation } from '../contexts/TranslationContext';
+import {
+  ModalHeader,
+  field,
+  fieldLabel,
+  modalBackdrop,
+  modalFooter,
+  modalPanel,
+  primaryButton,
+  secondaryButton,
+} from './ModalParts';
 
 export default function CreateSetModal({ onClose, onCreateSet }) {
   const { t } = useTranslation();
@@ -29,23 +39,13 @@ export default function CreateSetModal({ onClose, onCreateSet }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg max-w-md w-full p-6">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-polynesian_blue">{t('sets.createNewSet')}</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
+    <div className={modalBackdrop}>
+      <div className={`${modalPanel} max-w-md`}>
+        <ModalHeader title={t('sets.createNewSet')} onClose={onClose} />
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="setName" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="setName" className={fieldLabel}>
               {t('sets.setName')}
             </label>
             <input
@@ -54,13 +54,13 @@ export default function CreateSetModal({ onClose, onCreateSet }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-polynesian_blue"
+              className={field}
               placeholder={t('sets.setNamePlaceholder', { defaultValue: 'Enter set name' })}
             />
           </div>
 
           <div>
-            <label htmlFor="language" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="language" className={fieldLabel}>
               {t('sets.targetLanguage')}
             </label>
             <select
@@ -70,7 +70,7 @@ export default function CreateSetModal({ onClose, onCreateSet }) {
                 const lang = languages.find(l => l.code === e.target.value);
                 setSelectedLanguage(lang);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-polynesian_blue"
+              className={field}
             >
               {languages.map((lang) => (
                 <option key={lang.code} value={lang.code}>
@@ -80,18 +80,14 @@ export default function CreateSetModal({ onClose, onCreateSet }) {
             </select>
           </div>
 
-          <div className="flex space-x-3 pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-            >
+          <div className={modalFooter}>
+            <button type="button" onClick={onClose} className={secondaryButton}>
               {t('app.cancel')}
             </button>
             <button
               type="submit"
               disabled={loading || !name.trim()}
-              className="flex-1 px-4 py-2 bg-polynesian_blue text-white rounded-md hover:bg-polynesian_blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className={primaryButton}
             >
               {loading ? t('sets.creating', { defaultValue: 'Creating...' }) : t('sets.createSet')}
             </button>

@@ -1,19 +1,19 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useTransitionNavigate } from '../lib/pageTransition';
 import { useAuth } from '../contexts/AuthContext';
 import { getUserSets, createSet, deleteSet, createDefaultSet } from '../services/firebaseService';
 import { getUserAICredits } from '../services/userService';
 import SetCard from './SetCard';
 import CreateSetModal from './CreateSetModal';
 import PremiumModal from './PremiumModal';
-import LanguageSelector from './LanguageSelector';
+import AppHeader from './AppHeader';
 import { useTranslation } from '../contexts/TranslationContext';
 import { currentPushEndpoint, disableReminders, enableReminders, isInstalledPwa } from '../services/pushClient';
 
 export default function Dashboard() {
   const { currentUser, logout } = useAuth();
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
   const [sets, setSets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -188,47 +188,12 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-page">
-      <header>
-        <div className="mx-auto flex max-w-[720px] items-center justify-between px-4 py-4 md:px-8">
-          <h1 className="text-[20px] font-semibold leading-[26px] text-ink">{t('app.name')}</h1>
-          <div className="flex items-center space-x-4">
-            {/* Premium Button with Crown Icon - Only show if user is not premium */}
-            {!isPremium && (
-              <button
-                onClick={() => setShowPremiumModal(true)}
-                className="flex min-h-11 items-center gap-1 rounded-control border border-line bg-card px-3 text-ink"
-                title={t('premium.buttonText', { defaultValue: 'Premium' })}
-              >
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477 6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" clipRule="evenodd" />
-                </svg>
-                <span className="hidden md:inline">{t('premium.buttonText', { defaultValue: 'Premium' })}</span>
-              </button>
-            )}
-            
-            {/* Language Selector Component */}
-            <LanguageSelector />
-            <div className="flex items-center">
-              {isPremium && (
-                <svg className="w-5 h-5 text-yellow-500 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477 6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" clipRule="evenodd" />
-                </svg>
-              )}
-              <span className="hidden text-[13px] text-subtle md:inline">{t('app.welcome', { email: currentUser.email })}</span>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="flex min-h-11 items-center justify-center rounded-control border border-line bg-card px-3 text-ink"
-              title={t('auth.signOut')}
-            >
-              <span className="hidden md:inline">{t('auth.signOut')}</span>
-              <svg className="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </header>
+      <AppHeader
+        email={currentUser.email}
+        isPremium={isPremium}
+        onPremium={() => setShowPremiumModal(true)}
+        onSignOut={handleLogout}
+      />
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[720px] px-4 py-6 md:px-8">
@@ -247,7 +212,7 @@ export default function Dashboard() {
                 type="button"
                 onClick={handleReminders}
                 disabled={reminderBusy}
-                className="min-h-11 rounded-full border border-line bg-card px-4 text-[13px] font-semibold text-ink"
+                className="min-h-11 rounded-control border border-line bg-card px-4 text-[13px] font-semibold text-ink"
               >
                 {remindersOn
                   ? t('dashboard.disableReminders', { defaultValue: 'Turn off' })
@@ -260,12 +225,12 @@ export default function Dashboard() {
 
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-[20px] font-semibold leading-[26px] text-ink">{t('sets.mySets')}</h2>
+            <h2 className="font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">{t('sets.mySets')}</h2>
             <p className="mt-1 text-[15px] leading-[22px] text-muted">{t('sets.description', { defaultValue: 'Organize and study your vocabulary with custom flashcard sets' })}</p>
           </div>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="min-h-12 rounded-full bg-accent px-6 font-semibold text-on-accent active:bg-accent-pressed"
+            className="min-h-12 rounded-control bg-accent px-6 font-semibold text-on-accent active:bg-accent-pressed"
             title={t('sets.createSet')}
           >
             {t('sets.createSet')}
@@ -285,16 +250,16 @@ export default function Dashboard() {
 
         {sets.length === 0 && (
           <div className="text-center py-12">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-24 h-24 bg-page rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-12 h-12 text-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
-            <h3 className="mb-2 text-[20px] font-semibold leading-[26px] text-ink">{t('dashboard.noSetsYet', { defaultValue: 'No flashcard sets yet' })}</h3>
+            <h3 className="mb-2 font-display text-[24px] font-normal leading-[30px] tracking-[-0.035em] text-ink">{t('dashboard.noSetsYet', { defaultValue: 'No flashcard sets yet' })}</h3>
             <p className="mb-4 text-[15px] leading-[22px] text-muted">{t('dashboard.createFirstSetPrompt', { defaultValue: 'Create your first set to start learning!' })}</p>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="min-h-12 rounded-full bg-accent px-6 font-semibold text-on-accent"
+              className="min-h-12 rounded-control bg-accent px-6 font-semibold text-on-accent"
             >
               {t('dashboard.createFirstSet', { defaultValue: 'Create Your First Set' })}
             </button>

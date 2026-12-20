@@ -1,0 +1,86 @@
+/* Page transitions between routes: the transitions-ds "Page side-by-side"
+   recipe (recipes/navigation/page-side-by-side.md), run through the View
+   Transitions API as its Radix / shadcn note suggests. Going deeper
+   (landing -> dashboard -> set) the old page leaves left and the new one
+   comes in from the right; going back reverses it. */
+:root {
+  --page-slide-dur: var(--motion-slide); /* 250ms */
+  --page-fade-dur: var(--motion-slide); /* 250ms */
+  --page-slide-distance: 8px;
+  --page-blur: 3px;
+  --page-slide-ease: var(--motion-ease); /* cubic-bezier(0.22, 1, 0.36, 1) */
+  --page-fade-ease: var(--motion-ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--page-slide-dur);
+  animation-timing-function: var(--page-slide-ease);
+  animation-fill-mode: both;
+}
+::view-transition-old(root) { animation-name: t-page-out-left; }
+::view-transition-new(root) { animation-name: t-page-in-right; }
+html[data-nav-dir='back']::view-transition-old(root) { animation-name: t-page-out-right; }
+html[data-nav-dir='back']::view-transition-new(root) { animation-name: t-page-in-left; }
+
+@keyframes t-page-out-left {
+  to { opacity: 0; transform: translateX(calc(var(--page-slide-distance) * -1)); filter: blur(var(--page-blur)); }
+}
+@keyframes t-page-out-right {
+  to { opacity: 0; transform: translateX(var(--page-slide-distance)); filter: blur(var(--page-blur)); }
+}
+@keyframes t-page-in-right {
+  from { opacity: 0; transform: translateX(var(--page-slide-distance)); filter: blur(var(--page-blur)); }
+}
+@keyframes t-page-in-left {
+  from { opacity: 0; transform: translateX(calc(var(--page-slide-distance) * -1)); filter: blur(var(--page-blur)); }
+}
+
+/* Fallback for changes the View Transitions API cannot wrap (browser back
+   and forward, the redirect after signing in, browsers without the API):
+   the new page plays the same enter on its own. */
+.t-route[data-enter='forward'] { animation: t-page-in-right var(--page-slide-dur) var(--page-slide-ease) backwards; }
+.t-route[data-enter='back'] { animation: t-page-in-left var(--page-slide-dur) var(--page-slide-ease) backwards; }
+
+/* Reduced motion (rule 13): keep the cross-fade, drop the slide and blur. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --page-slide-distance: 0px;
+    --page-blur: 0px;
+  }
+}
+
+/* Landing navbar: the active section's pill, from the transitions-ds
+   "Tabs sliding" recipe (recipes/navigation/tabs.md). JS writes transform,
+   width and opacity; the pill sits under the links. */
+:root {
+  --tabs-dur: var(--motion-slide); /* 250ms */
+  --tabs-ease: var(--motion-ease); /* cubic-bezier(0.22, 1, 0.36, 1) */
+}
+.nav-pill {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 36px;
+  width: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(22 23 26 / 0.06);
+  opacity: 0;
+  transform: translateX(0);
+  transition:
+    transform var(--tabs-dur) var(--tabs-ease),
+    width var(--tabs-dur) var(--tabs-ease),
+    opacity var(--motion-swap) var(--motion-ease-swap);
+  will-change: transform, width;
+  pointer-events: none;
+  z-index: 0;
+}
+.nav-link { transition: color var(--tabs-dur) var(--tabs-ease); }
+
+/* Sections land below the sticky landing navbar (72px) when scrolled to. */
+.landing-root [id] { scroll-margin-top: 80px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill, .nav-link { transition: none !important; }
+}
