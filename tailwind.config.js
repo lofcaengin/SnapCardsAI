@@ -6,8 +6,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Bklit chart classes; values live in index.css.
+        'chart-tooltip-background': 'var(--chart-tooltip-background)',
+        'chart-tooltip-foreground': 'var(--chart-tooltip-foreground)',
+        'chart-tooltip-muted': 'var(--chart-tooltip-muted)',
+        'chart-label': 'var(--chart-label)',
+        'chart-line-primary': 'var(--chart-line-primary)',
+        'chart-line-secondary': 'var(--chart-line-secondary)',
         polynesian_blue: {
-          DEFAULT: '#1E3A8A',
+          DEFAULT: '#16171A',
           50: '#E6F0FF',
           100: '#CCE1FF',
           200: '#99C3FF',
@@ -71,16 +78,20 @@ module.exports = {
           800: '#4C4F1D',
           900: '#28270F'
         },
-        page: '#EEF2F8',
+        // DESIGN.md tokens, uiarc-style neutrals: near-black actions on light grey.
+        page: '#F7F7F7',
         card: '#FFFFFF',
-        ink: '#0F172A',
-        muted: '#475569',
-        subtle: '#64748B',
-        line: '#E2E8F0',
-        track: '#E8EEF6',
-        accent: '#2563EB',
-        'accent-pressed': '#1D4ED8',
+        ink: '#262931',
+        muted: '#5B626D',
+        subtle: '#6B7079',
+        line: '#ECECEC',
+        track: '#ECECEC',
+        accent: '#16171A',
+        'accent-pressed': '#2C2D31',
         'on-accent': '#FFFFFF',
+        // Tappable words in a text (word picker and the landing demo).
+        mark: '#2F5FD0',
+        'mark-bg': '#DCE7FC',
         knew: '#047857',
         'knew-bg': '#ECFDF5',
         'knew-border': '#6EE7B7',
@@ -98,12 +109,27 @@ module.exports = {
         'missed-pressed-border': '#FB7185'
       },
       borderRadius: {
-        control: '12px',
-        card: '16px'
+        control: '14px',
+        card: '20px'
       },
       fontFamily: {
-        'sans': ['Roboto', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Arial', 'sans-serif'],
-        'roboto': ['Roboto', 'sans-serif']
+        'sans': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Arial', 'sans-serif'],
+        // Landing page type: Geist for headings, Inter for text.
+        'display': ['Geist', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        'text': ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+      },
+      keyframes: {
+        // Landing hero: each headline word rises out of a blur.
+        'word-in': {
+          '0%': { transform: 'translateY(0.62em)', opacity: '0', filter: 'blur(8px)' }
+        },
+        'fade-up': {
+          '0%': { transform: 'translateY(16px)', opacity: '0' }
+        }
+      },
+      animation: {
+        'word-in': 'word-in 0.76s cubic-bezier(0.16, 1, 0.3, 1) backwards',
+        'fade-up': 'fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards'
       }
     },
   },
