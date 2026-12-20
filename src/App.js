@@ -6,6 +6,7 @@ import LandingPage from './components/landing_page_new_js/page.jsx';
 import Dashboard from './components/Dashboard';
 import SetView from './components/SetView';
 import ReminderPractice from './components/ReminderPractice';
+import BackofficeLink from './components/BackofficeLink';
 import PrivateRoute from './components/PrivateRoute';
 import { peekReturnTo } from './services/returnTo';
 import { RouteTransition } from './lib/pageTransition';
@@ -62,6 +63,7 @@ function App() {
           <div className="App">
             {/* Key addition: Adding a key to AppRoutes forces a remount when routes change */}
             <AppRoutes key={window.location.pathname} />
+            <BackofficeLink />
           </div>
         </TranslationProvider>
       </AuthProvider>

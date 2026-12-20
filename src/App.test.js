@@ -41,6 +41,21 @@ test('logging in opens the dashboard and shows the saved set', async () => {
 
   expect(await screen.findByRole('heading', { name: 'My Sets' })).toBeInTheDocument();
   expect(await screen.findByRole('heading', { name: 'Kitchen' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Backoffice' })).not.toBeInTheDocument();
+});
+
+test('the admin account can open the backoffice', async () => {
+  global.__authUser = { uid: 'foeOfqLP9FgBUZp27RxeWM429xf1', email: 'admin@example.com' };
+  global.__seedDoc('users', 'foeOfqLP9FgBUZp27RxeWM429xf1', {
+    aiCredits: 3,
+    textCredits: 3,
+    isPremium: false,
+    lastCreditReset: recentReset(),
+  });
+  render(<App />);
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Backoffice' }));
+  expect(screen.getByRole('dialog', { name: 'Premium Status Manager' })).toBeInTheDocument();
 });
 
 test('a signed-in visit to the home page goes to the dashboard', async () => {
